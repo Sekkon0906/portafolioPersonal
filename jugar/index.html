@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>JMO — Consola (en construcción)</title>
+  <meta name="description" content="Portafolio dinámico de Juan Felipe Medina: una consola propia en pixel art, en construcción." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090909;
+      --bg2: #141414;
+      --white: #ede9e0;
+      --gray: #787470;
+      --accent: #E10600;
+      --border: rgba(237,233,224,0.12);
+      --pixel: 'Press Start 2P', monospace;
+      --mono: 'Space Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%;
+      background: var(--bg); color: var(--white);
+      font-family: var(--mono);
+    }
+    .screen {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.6rem;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      background-image:
+        linear-gradient(rgba(237,233,224,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(237,233,224,.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .console-logo {
+      font-family: var(--pixel);
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+    .console-logo span { color: var(--accent); }
+    .status {
+      font-family: var(--pixel);
+      font-size: 0.6rem;
+      line-height: 2;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+    .bar {
+      width: min(280px, 70vw);
+      height: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar::after {
+      content: '';
+      position: absolute; inset: 0;
+      width: 62%;
+      background: var(--accent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar::after { animation: load 2.4s ease-in-out infinite alternate; }
+    }
+    @keyframes load { from { width: 20%; } to { width: 85%; } }
+    .msg {
+      max-width: 440px;
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: var(--gray);
+    }
+    .actions {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+      margin-top: 0.6rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--border);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color .25s, color .25s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="console-logo">JM<span>O</span></div>
+    <div class="status">CARGANDO · FASE 1 DE 5</div>
+    <div class="bar" role="img" aria-label="Progreso de construcción: fase 1 de 5"></div>
+    <p class="msg">
+      La consola dinámica está en construcción: arranque, ficha de jugador y biblioteca de
+      proyectos llegan en las próximas fases. Mientras tanto, el portafolio de siempre sigue
+      disponible completo.
+    </p>
+    <div class="actions">
+      <a class="btn" href="../home.html">Ir a la versión rápida</a>
+      <a class="btn" href="../index.html">Volver</a>
+    </div>
+  </main>
+</body>
+</html>
