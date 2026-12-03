@@ -43,6 +43,7 @@ window.I18N = {
     'index.noAnim': 'Sin animación',
 
     /* ---- home.html ---- */
+    'home.bigWord': 'PORTAFOLIO',
     'home.tag': 'Co-founder &amp; CEO @ Hytrex · Listo para contratar',
     'home.heroRole1': 'Co-founder & CEO @ Hytrex.',
     'home.heroRole2': 'Full-Stack Developer.',
@@ -347,6 +348,7 @@ window.I18N = {
     'index.skip': 'Skip ⏎',
     'index.noAnim': 'No animation',
 
+    'home.bigWord': 'PORTFOLIO',
     'home.tag': 'Co-founder &amp; CEO @ Hytrex · Ready to hire',
     'home.heroRole1': 'Co-founder & CEO @ Hytrex.',
     'home.heroRole2': 'Full-Stack Developer.',

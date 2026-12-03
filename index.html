@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/" />
-  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <script>(function(){var d=document.documentElement,off=false;try{if(localStorage.getItem('jfd_theme')==='light')d.setAttribute('data-theme','light');off=localStorage.getItem('jfd_skipBuildAnim')==='1';}catch(e){}if(!off&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('swarm-boot');var s=document.createElement('style');s.textContent='html.swarm-boot body{visibility:hidden}';document.head.appendChild(s);setTimeout(function(){d.classList.remove('swarm-boot')},4000);}})();</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
   <title>Juan Felipe Medina — ¿Qué quieres conocer?</title>
   <meta name="description" content="Juan Felipe Medina — desarrollador full-stack y cofundador de Hytrex. Portafolio, proyectos en producción y contacto." />
@@ -84,38 +84,6 @@
       z-index: 0; opacity: 0.22;
       pointer-events: none;
     }
-
-    /* ==========================================
-       SWARM BUILD — la página se "arma" sola
-       ========================================== */
-    .swarm-cursor {
-      position: fixed; top: 0; left: 0;
-      width: 0; height: 0;
-      z-index: 600;
-      pointer-events: none;
-      transition: left 0.3s cubic-bezier(.4,0,.2,1), top 0.3s cubic-bezier(.4,0,.2,1), opacity 0.4s;
-      filter: drop-shadow(0 0 6px var(--c));
-    }
-    .swarm-cursor svg { display: block; transform: translate(-2px,-2px); }
-
-    .sketch-box {
-      position: fixed;
-      border: 1.5px dashed var(--c);
-      border-radius: 3px;
-      background: rgba(237,233,224,0.03);
-      opacity: 0;
-      transition: opacity 0.2s;
-      pointer-events: none;
-      z-index: 550;
-    }
-
-    /* Bloques que se van "construyendo" */
-    .build-item {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .build-item.is-in { opacity: 1; transform: none; }
 
     .build-controls {
       position: fixed;
@@ -294,7 +262,6 @@
       box-shadow: 0 0 28px rgba(225,6,0,0.10);
       transform: translateX(4px);
     }
-    .btn-card.is-in:hover { transform: translateX(4px); }
 
     .btn-icon {
       width: 32px; height: 32px;
@@ -462,21 +429,10 @@
     }
   </style>
 </head>
-<body>
+<body data-swarm=".build-item">
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <canvas id="canvas"></canvas>
-
-  <!-- Cursores del "swarm" que arma la página -->
-  <div class="swarm-cursor" id="swarmCursor0" style="--c:#E10600;">
-    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#E10600"/></svg>
-  </div>
-  <div class="swarm-cursor" id="swarmCursor1" style="--c:#4a9eff;">
-    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#4a9eff"/></svg>
-  </div>
-  <div class="swarm-cursor" id="swarmCursor2" style="--c:#39d98a;">
-    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#39d98a"/></svg>
-  </div>
 
   <!-- Controles de la animación de construcción -->
   <div class="build-controls" id="buildControls">
@@ -652,6 +608,7 @@
 
   <script src="js/i18n-data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/swarm.js"></script>
   <script>
     /* Cursor */
     const cursor = document.getElementById('cursor');
@@ -702,86 +659,6 @@
     closeBtn.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if(e.target===modal) modal.classList.remove('open'); });
     document.addEventListener('keydown', e => { if(e.key==='Escape') modal.classList.remove('open'); });
-
-    /* ==========================================
-       SWARM BUILD
-       La página "se arma sola": varios cursores de
-       colores (un enjambre) recorren el documento y
-       van dibujando cada bloque — foto, identidad,
-       botones — como si se estuviera renderizando
-       en vivo. Con botón de saltar, con casilla para
-       no volver a verla (persistida) y respeta
-       prefers-reduced-motion.
-       ========================================== */
-    (function swarmBuild(){
-      const STORAGE_KEY = 'jfd_skipBuildAnim';
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const skipStored   = localStorage.getItem(STORAGE_KEY) === '1';
-
-      const items    = Array.from(document.querySelectorAll('.build-item'));
-      const cursors  = Array.from(document.querySelectorAll('.swarm-cursor'));
-      const controls = document.getElementById('buildControls');
-      const toggle   = document.getElementById('noAnimToggle');
-      const skipBtn  = document.getElementById('skipBuild');
-
-      toggle.checked = skipStored;
-
-      function showAllInstant(){
-        items.forEach(el => el.classList.add('is-in'));
-        cursors.forEach(c => { c.style.opacity = '0'; c.style.display = 'none'; });
-        document.querySelectorAll('.sketch-box').forEach(b => b.remove());
-      }
-
-      toggle.addEventListener('change', () => {
-        if (toggle.checked) localStorage.setItem(STORAGE_KEY, '1');
-        else localStorage.removeItem(STORAGE_KEY);
-      });
-      skipBtn.addEventListener('click', showAllInstant);
-
-      if (reduceMotion || skipStored) { showAllInstant(); return; }
-
-      const wait = ms => new Promise(r => setTimeout(r, ms));
-
-      // Reparte los bloques entre los cursores (round robin) para que
-      // "trabajen" en paralelo, como un enjambre.
-      const lanes = cursors.map(() => []);
-      items.forEach((el, i) => lanes[i % cursors.length].push(el));
-
-      const sketchBoxes = cursors.map(c => {
-        const b = document.createElement('div');
-        b.className = 'sketch-box';
-        b.style.setProperty('--c', c.style.getPropertyValue('--c'));
-        document.body.appendChild(b);
-        return b;
-      });
-
-      async function runLane(cursor, box, targets){
-        for (const el of targets){
-          const r = el.getBoundingClientRect();
-          cursor.style.left = (r.left - 6) + 'px';
-          cursor.style.top  = (r.top - 4) + 'px';
-          box.style.left   = r.left + 'px';
-          box.style.top    = r.top + 'px';
-          box.style.width  = r.width + 'px';
-          box.style.height = r.height + 'px';
-          box.style.opacity = '1';
-          await wait(320);
-          el.classList.add('is-in');
-          box.style.opacity = '0';
-          await wait(90);
-        }
-      }
-
-      Promise.all(lanes.map((lane, i) => runLane(cursors[i], sketchBoxes[i], lane)))
-        .then(() => {
-          cursors.forEach(c => c.style.opacity = '0');
-          sketchBoxes.forEach(b => b.style.opacity = '0');
-          setTimeout(() => {
-            cursors.forEach(c => c.style.display = 'none');
-            sketchBoxes.forEach(b => b.remove());
-          }, 450);
-        });
-    })();
   </script>
 </body>
 </html>
