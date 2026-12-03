@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/projects.html" />
+  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <link rel="stylesheet" href="css/styles.css" />
   <style>
 
@@ -258,13 +259,17 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="home.html">Inicio</a></li>
-      <li><a href="about.html">Sobre mí</a></li>
-      <li><a href="skills.html">Stack</a></li>
-      <li><a href="projects.html">Proyectos</a></li>
-      <li><a href="contact.html">Contacto</a></li>
-      <li><a href="cv-juan-felipe-medina.html">CV</a></li>
-      <li><a href="index.html" style="color:var(--white2);">↗ Card</a></li>
+      <li><a href="home.html" data-i18n="nav.inicio">Inicio</a></li>
+      <li><a href="about.html" data-i18n="nav.about">Sobre mí</a></li>
+      <li><a href="skills.html" data-i18n="nav.stack">Stack</a></li>
+      <li><a href="projects.html" data-i18n="nav.proyectos">Proyectos</a></li>
+      <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+      <li><a href="cv-juan-felipe-medina-es.html" data-cv-link data-i18n="nav.cv">CV</a></li>
+      <li><a href="index.html" style="color:var(--white2);" data-i18n="nav.card">↗ Card</a></li>
+      <li class="pref-toggles">
+        <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+        <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+      </li>
     </ul>
   </nav>
 
@@ -272,28 +277,28 @@
     <div class="grid-bg"></div>
 
     <div class="section-header reveal">
-      <span class="section-num">03 —</span>
-      <h2 class="section-title">Proyectos</h2>
+      <span class="section-num" data-i18n="projects.sectionNum">03 —</span>
+      <h2 class="section-title" data-i18n="projects.sectionTitle">Proyectos</h2>
       <div class="section-line"></div>
     </div>
 
-    <p class="skills-subtitle reveal" style="margin-bottom:2rem;">
+    <p class="skills-subtitle reveal" style="margin-bottom:2rem;" data-i18n-html="projects.subtitle">
       Primero la <span>experiencia certificada</span>, después los proyectos propios y para
       clientes. Cada tarjeta enlaza al deploy o al repositorio cuando es público; las que no
       tienen enlace lo indican.
     </p>
 
     <div class="filter-bar reveal">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="prod">En producción</button>
-      <button class="filter-btn" data-filter="ia">IA · Agentes</button>
-      <button class="filter-btn" data-filter="dev">En desarrollo</button>
-      <button class="filter-btn" data-filter="open">Abiertos a venta</button>
+      <button class="filter-btn active" data-filter="all" data-i18n="projects.filter.all">Todos</button>
+      <button class="filter-btn" data-filter="prod" data-i18n="projects.filter.prod">En producción</button>
+      <button class="filter-btn" data-filter="ia" data-i18n="projects.filter.ia">IA · Agentes</button>
+      <button class="filter-btn" data-filter="dev" data-i18n="projects.filter.dev">En desarrollo</button>
+      <button class="filter-btn" data-filter="open" data-i18n="projects.filter.open">Abiertos a venta</button>
     </div>
 
     <!-- ═══ GRUPO · EXPERIENCIA ═══ -->
     <div class="project-group" data-group="exp" style="margin-bottom:3.5rem;">
-      <div class="group-label reveal">Experiencia · certificada</div>
+      <div class="group-label reveal" data-i18n="projects.group.exp">Experiencia · certificada</div>
       <div class="projects-grid">
 
       <!-- ═══ PRJ 001 — GESTEK Event OS ═══ -->
@@ -307,21 +312,21 @@
             <span class="preview-placeholder-label">gestekeventost.dpdns.org</span>
           </div>
           <a href="https://gestekeventost.dpdns.org/" target="_blank" rel="noopener" class="project-deploy-badge" style="border-color:rgba(225,6,0,.35);color:var(--accent-soft);">
-            <span class="deploy-dot" style="background:var(--accent);box-shadow:0 0 6px rgba(225,6,0,.6);"></span>En producción
+            <span class="deploy-dot" style="background:var(--accent);box-shadow:0 0 6px rgba(225,6,0,.6);"></span><span data-i18n="projects.gestek.badge">En producción</span>
           </a>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 001 · React · Node.js · 2026 · Develovers Group · Experiencia certificada</div>
-          <span class="status status-prod">Producción · FESTECH Ibagué 2026</span>
-          <h3 class="project-title">GESTEK — Plataforma de eventos de marca blanca</h3>
-          <p class="project-arch" style="border-left-color:var(--accent);">
+          <div class="project-id" data-i18n="projects.gestek.id">PRJ — 001 · React · Node.js · 2026 · Develovers Group · Experiencia certificada</div>
+          <span class="status status-prod" data-i18n="projects.gestek.status">Producción · FESTECH Ibagué 2026</span>
+          <h3 class="project-title" data-i18n="projects.gestek.title">GESTEK — Plataforma de eventos de marca blanca</h3>
+          <p class="project-arch" style="border-left-color:var(--accent);" data-i18n-html="projects.gestek.highlight">
             <b>Experiencia más destacada — FESTECH Ibagué 2026:</b> GESTEK gestionó todo el proceso
             del evento de la Alcaldía de Ibagué (17–19 sep.), desde el registro y la emisión de
             boletas hasta el control de acceso en puerta: <b>4.485 boletas</b>, <b>3.334 ingresos</b>,
             <b>1.555 personas en el día pico</b> y picos de <b>67 ingresos en 5 minutos</b> por una
             sola puerta.
           </p>
-          <p class="project-desc">
+          <p class="project-desc" data-i18n-html="projects.gestek.desc">
             <strong>Mi rol:</strong> análisis técnico, diseño, implementación e integración de
             funcionalidades con flujos de desarrollo agéntico supervisados, definiendo la arquitectura
             según las necesidades de crecimiento del producto. La plataforma organiza eventos de punta
@@ -333,14 +338,14 @@
             diarias. Un conector OAuth2 (PKCE) + MCP permite operarla desde un asistente de IA, y la
             respaldan más de 1.800 pruebas automatizadas.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.gestek.arch">
             <b>Arquitectura:</b> SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel →
             PostgreSQL en Supabase (Auth, Storage, Realtime, RLS). Build en GitHub Actions publicado a
             una rama <code>deploy</code>. <b>Antes:</b> Vercel + Render (hasta sep. 2026). Salida de
             Supabase a una base propia en curso.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">React 18 · Vite</span>
             <span class="project-tag">Express 5</span>
             <span class="project-tag">Supabase</span>
@@ -355,9 +360,9 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://gestekeventost.dpdns.org/" target="_blank" rel="noopener" class="project-link">↗ Ver en vivo</a>
+              <a href="https://gestekeventost.dpdns.org/" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
               <div class="project-link-sep"></div>
-              <a href="https://github.com/BBMC-S-S-A/gestor-eventos-frontend" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/BBMC-S-S-A/gestor-eventos-frontend" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -374,14 +379,14 @@
             <span class="preview-placeholder-label">consultorio-estetico-vm.vercel.app</span>
           </div>
           <a href="https://consultorio-estetico-vm.vercel.app/" target="_blank" rel="noopener" class="project-deploy-badge">
-            <span class="deploy-dot"></span>En producción
+            <span class="deploy-dot"></span><span data-i18n="projects.consultorio.badge">En producción</span>
           </a>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 002 · Next.js 16 · TypeScript · 2023–2026 · Experiencia certificada</div>
-          <span class="status status-prod">Producción · Cliente real</span>
-          <h3 class="project-title">Consultorio Estético — Dra. Julieth Vanessa Medina</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.consultorio.id">PRJ — 002 · Next.js 16 · TypeScript · 2023–2026 · Experiencia certificada</div>
+          <span class="status status-prod" data-i18n="projects.consultorio.status">Producción · Cliente real</span>
+          <h3 class="project-title" data-i18n="projects.consultorio.title">Consultorio Estético — Dra. Julieth Vanessa Medina</h3>
+          <p class="project-desc" data-i18n-html="projects.consultorio.desc">
             <strong>Mi rol:</strong> a cargo del análisis, diseño, desarrollo, puesta en
             funcionamiento y mantenimiento de toda la plataforma.
             Plataforma para un consultorio de medicina estética en Ibagué: sitio público bilingüe
@@ -392,14 +397,14 @@
             integración: servidor MCP con OAuth y confirmación humana, CSP con CI y la autorización de
             datos de salud de la Ley 1581.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.consultorio.arch">
             <b>Arquitectura:</b> Next.js 16 en Vercel → API Express en Railway → PostgreSQL 18 en Neon
             con SQL directo (sin SDK de proveedor) + archivos en Cloudflare R2. Auth propia: JWT en
             memoria, refresh rotativo en cookie httpOnly, argon2id y Google OAuth, por unos 5 USD/mes.
             <b>Antes:</b> Supabase (base, auth y storage) hasta sep. 2026.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Next.js 16</span>
             <span class="project-tag">React 19</span>
             <span class="project-tag">Express</span>
@@ -413,9 +418,9 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://consultorio-estetico-vm.vercel.app/" target="_blank" rel="noopener" class="project-link">↗ Ver en vivo</a>
+              <a href="https://consultorio-estetico-vm.vercel.app/" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
               <div class="project-link-sep"></div>
-              <a href="https://github.com/Sekkon0906/consultorioEstetico-vm" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/consultorioEstetico-vm" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -426,7 +431,7 @@
 
     <!-- ═══ GRUPO · PROYECTOS ═══ -->
     <div class="project-group" data-group="prj">
-      <div class="group-label reveal">Proyectos</div>
+      <div class="group-label reveal" data-i18n="projects.group.prj">Proyectos</div>
       <div class="projects-grid">
 
       <!-- ═══ PRJ 003 — New Blood Premium BARF ═══ -->
@@ -437,14 +442,14 @@
             <span class="preview-placeholder-label">Sistema interno · Sin URL pública</span>
           </div>
           <span class="project-deploy-badge" style="border-color:rgba(225,6,0,.35);color:var(--accent-soft);">
-            <span class="deploy-dot" style="background:var(--accent);box-shadow:0 0 6px rgba(225,6,0,.6);"></span>En producción
+            <span class="deploy-dot" style="background:var(--accent);box-shadow:0 0 6px rgba(225,6,0,.6);"></span><span data-i18n="projects.barf.badge">En producción</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 003 · React · 2026</div>
-          <span class="status status-prod">Producción · Clientes reales</span>
-          <h3 class="project-title">New Blood Premium BARF — Panel admin + agente de ventas IA</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.barf.id">PRJ — 003 · React · 2026</div>
+          <span class="status status-prod" data-i18n="projects.barf.status">Producción · Clientes reales</span>
+          <h3 class="project-title" data-i18n="projects.barf.title">New Blood Premium BARF — Panel admin + agente de ventas IA</h3>
+          <p class="project-desc" data-i18n-html="projects.barf.desc">
             Automatización de punta a punta para una empresa colombiana de alimentación canina natural.
             Panel administrativo con métricas en tiempo real, ciclo de vida completo
             del pedido (pendiente → pagado → enviado → entregado), descuento automático de stock al
@@ -465,7 +470,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <span class="no-link-badge" style="color:var(--gray);">Proyecto privado · Cliente real en Colombia</span>
+              <span class="no-link-badge" style="color:var(--gray);" data-i18n="projects.barf.noLink">Proyecto privado · Cliente real en Colombia</span>
             </div>
           </div>
         </div>
@@ -482,27 +487,27 @@
             <span class="preview-placeholder-label">caballoscolombianosymas.com</span>
           </div>
           <a href="https://caballoscolombianosymas.com/" target="_blank" rel="noopener" class="project-deploy-badge">
-            <span class="deploy-dot"></span>En producción
+            <span class="deploy-dot"></span><span data-i18n="projects.sorteos.badge">En producción</span>
           </a>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 004 · Angular 21 · TypeScript · 2026</div>
-          <span class="status status-prod">Producción · Dominio propio</span>
-          <h3 class="project-title">SorteosCCM — Caballos Colombianos y Más</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.sorteos.id">PRJ — 004 · Angular 21 · TypeScript · 2026</div>
+          <span class="status status-prod" data-i18n="projects.sorteos.status">Producción · Dominio propio</span>
+          <h3 class="project-title" data-i18n="projects.sorteos.title">SorteosCCM — Caballos Colombianos y Más</h3>
+          <p class="project-desc" data-i18n="projects.sorteos.desc">
             Plataforma de rifas online para la comunidad del Caballo Colombiano de Paso, en
             producción bajo dominio propio: paquetes de boletas, doble modo de sorteo, reserva de
             números, comprobante de pago por WhatsApp con confirmación del administrador y
             liberación automática de reservas vencidas.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.sorteos.arch">
             <b>Arquitectura:</b> SPA Angular 21 servida como estático en Hostinger → Supabase:
             PostgreSQL con RLS y funciones RPC, Auth, Edge Functions en Deno y <code>pg_cron</code>;
             correo con Resend. <b>Antes:</b> Angular 17 con SSR y checkout de Stripe, reemplazados
             por la confirmación manual del pago.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Angular 21</span>
             <span class="project-tag">TypeScript</span>
             <span class="project-tag">Supabase</span>
@@ -514,7 +519,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://caballoscolombianosymas.com/" target="_blank" rel="noopener" class="project-link">↗ Ver en vivo</a>
+              <a href="https://caballoscolombianosymas.com/" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
             </div>
           </div>
         </div>
@@ -528,14 +533,14 @@
             <span class="preview-placeholder-label">Microservicio de IA · Repo privado</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Sin URL pública
+            <span class="deploy-dot"></span><span data-i18n="projects.atenea.noDeploy">Sin URL pública</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 005 · Node.js · TypeScript · 2026</div>
-          <span class="status status-dev">Repo privado · Primer cliente: MeDinero</span>
-          <h3 class="project-title">Atenea — Microservicio de agentes de IA para cualquier negocio</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.atenea.id">PRJ — 005 · Node.js · TypeScript · 2026</div>
+          <span class="status status-dev" data-i18n="projects.atenea.status">Repo privado · Primer cliente: MeDinero</span>
+          <h3 class="project-title" data-i18n="projects.atenea.title">Atenea — Microservicio de agentes de IA para cualquier negocio</h3>
+          <p class="project-desc" data-i18n-html="projects.atenea.desc">
             Asistente conversacional que se adapta a cada negocio: la app cliente define perfil,
             contexto y herramientas, y el agente las ejecuta por <strong>webhook firmado con HMAC</strong>,
             sin tocar la base del negocio. Modelo de respaldo, notas de voz con Whisper, cupo de
@@ -543,7 +548,7 @@
             Primer cliente: <strong>MeDinero</strong>.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Node.js</span>
             <span class="project-tag">TypeScript</span>
             <span class="project-tag">Hono</span>
@@ -556,7 +561,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <span class="no-link-badge">Repositorio privado · Sin URL pública</span>
+              <span class="no-link-badge" data-i18n="projects.atenea.noLink">Repositorio privado · Sin URL pública</span>
             </div>
           </div>
         </div>
@@ -570,21 +575,21 @@
             <span class="preview-placeholder-label">PWA para iPhone · Repo privado</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Sin URL pública
+            <span class="deploy-dot"></span><span data-i18n="projects.medinero.noDeploy">Sin URL pública</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 006 · Next.js 15 · PWA · 2026</div>
-          <span class="status status-dev">Repo privado · Asistente sobre Atenea</span>
-          <h3 class="project-title">MeDinero — App de finanzas personales con asistente de IA</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.medinero.id">PRJ — 006 · Next.js 15 · PWA · 2026</div>
+          <span class="status status-dev" data-i18n="projects.medinero.status">Repo privado · Asistente sobre Atenea</span>
+          <h3 class="project-title" data-i18n="projects.medinero.title">MeDinero — App de finanzas personales con asistente de IA</h3>
+          <p class="project-desc" data-i18n-html="projects.medinero.desc">
             PWA para iPhone que registra gastos por voz (Siri), a mano, con foto del recibo y desde
             los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y
             lee desprendibles de nómina. Aislamiento por usuario con <strong>RLS</strong>. Asistente
             con voz y <strong>avatar 3D</strong> sobre Atenea.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Next.js 15</span>
             <span class="project-tag">Tailwind v4</span>
             <span class="project-tag">PostgreSQL · RLS</span>
@@ -596,7 +601,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <span class="no-link-badge">Repositorio privado · Sin URL pública</span>
+              <span class="no-link-badge" data-i18n="projects.medinero.noLink">Repositorio privado · Sin URL pública</span>
             </div>
           </div>
         </div>
@@ -610,26 +615,26 @@
             <span class="preview-placeholder-label">devup.hytrex.co</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>En desarrollo · uso interno
+            <span class="deploy-dot"></span><span data-i18n="projects.devup.badge">En desarrollo · uso interno</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 007 · Fastify · Next.js 15 · 2026</div>
-          <span class="status status-dev">En desarrollo · Lo usa el equipo de GESTEK</span>
-          <h3 class="project-title">DevUP — Centro de mando para equipos de software</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.devup.id">PRJ — 007 · Fastify · Next.js 15 · 2026</div>
+          <span class="status status-dev" data-i18n="projects.devup.status">En desarrollo · Lo usa el equipo de GESTEK</span>
+          <h3 class="project-title" data-i18n="projects.devup.title">DevUP — Centro de mando para equipos de software</h3>
+          <p class="project-desc" data-i18n-html="projects.devup.desc">
             Espacio de trabajo para equipos de desarrollo: canales, voz y video cifrados de extremo a
             extremo (malla WebRTC), tareas, ventas, bóveda de credenciales y un <strong>servidor MCP</strong>
             para que agentes de IA trabajen directamente sobre el tablero. Cada organización queda
             aislada en la base con Row Level Security, con pruebas de fugas entre organizaciones en CI.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.devup.arch">
             <b>Arquitectura:</b> monorepo npm → API Fastify + WebSocket propio en Railway → PostgreSQL 17
             con RLS (rol de aplicación sin privilegios de dueño) y almacenamiento S3/MinIO; web Next.js 15
             en Cloudflare Workers. Docker para el entorno local y migraciones con checksum.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Fastify</span>
             <span class="project-tag">Next.js 15</span>
             <span class="project-tag">PostgreSQL 17 · RLS</span>
@@ -643,7 +648,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/BBMC-S-S-A/DevUP" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/BBMC-S-S-A/DevUP" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -657,27 +662,27 @@
             <span class="preview-placeholder-label">App móvil · BBMC S.S.A · Repo privado</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Desarrollo en pausa
+            <span class="deploy-dot"></span><span data-i18n="projects.wallnut.badge">Desarrollo en pausa</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 008 · React Native · Expo · 2025</div>
-          <span class="status status-open">Abierto a venta o continuación</span>
-          <h3 class="project-title">Wallnut — Campus digital y economía de puntos</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.wallnut.id">PRJ — 008 · React Native · Expo · 2025</div>
+          <span class="status status-open" data-i18n="projects.wallnut.status">Abierto a venta o continuación</span>
+          <h3 class="project-title" data-i18n="projects.wallnut.title">Wallnut — Campus digital y economía de puntos</h3>
+          <p class="project-desc" data-i18n-html="projects.wallnut.desc">
             Plataforma móvil para una institución universitaria que digitaliza las actividades del
             campus (charlas, debates, laboratorios, eventos de la comunidad) y plantea una nueva
             economía basada en <strong>puntos positivos</strong>: quien participa los gana, los
             acumula en su billetera y compite en un ranking. Incluye registro de asistencia por QR,
             billetera con historial y el asistente <em>Ardy</em>.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.wallnut.arch">
             <b>Arquitectura:</b> app Expo / React Native con Expo Router (Android, iOS y web) →
             API Express. Cada movimiento de puntos se registra en un libro encadenado por hash
             (blockchain simulada) para que el historial no se pueda alterar sin que se note.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">React Native</span>
             <span class="project-tag">Expo Router</span>
             <span class="project-tag">TypeScript</span>
@@ -688,9 +693,9 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/Sekkon0906/wallnut" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/wallnut" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
               <div class="project-link-sep"></div>
-              <a href="mailto:juan.medina@hytrex.co?subject=Wallnut" class="project-link">↗ Hablemos</a>
+              <a href="mailto:juan.medina@hytrex.co?subject=Wallnut" class="project-link" data-i18n="projects.talk">↗ Hablemos</a>
             </div>
           </div>
         </div>
@@ -704,25 +709,25 @@
             <span class="preview-placeholder-label">Local · despliegue pendiente</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>En desarrollo
+            <span class="deploy-dot"></span><span data-i18n="projects.ablaze.badge">En desarrollo</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 009 · Expo · TypeScript · 2026</div>
-          <span class="status status-dev">En desarrollo</span>
-          <h3 class="project-title">Ablaze — PWA de entrenamiento offline-first</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.ablaze.id">PRJ — 009 · Expo · TypeScript · 2026</div>
+          <span class="status status-dev" data-i18n="projects.ablaze.status">En desarrollo</span>
+          <h3 class="project-title" data-i18n="projects.ablaze.title">Ablaze — PWA de entrenamiento offline-first</h3>
+          <p class="project-desc" data-i18n="projects.ablaze.desc">
             Registro de entrenamiento que cruza la semana del usuario con su gimnasio y representa la
             constancia con una llama. Funciona sin conexión, busca sin tildes en un catálogo de 136
             ejercicios y sugiere con un motor de reglas determinista, sin modelo de lenguaje.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.ablaze.arch">
             <b>Arquitectura:</b> Expo Router con salida web + React 19 → SQLite WASM sobre OPFS como fuente
             de verdad ("el teléfono manda, la nube copia") → API Express 5 + Zod → PostgreSQL como copia.
             Esquema en Drizzle para los dos dialectos, verificado con <code>db:check</code>.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Expo</span>
             <span class="project-tag">React 19</span>
             <span class="project-tag">SQLite WASM · OPFS</span>
@@ -734,7 +739,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/BBMC-S-S-A/Ablaze" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/BBMC-S-S-A/Ablaze" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -748,25 +753,25 @@
             <span class="preview-placeholder-label">FastAPI · Groq · RAG</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Sin deploy público
+            <span class="deploy-dot"></span><span data-i18n="projects.ardy.noDeploy">Sin deploy público</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 010 · Python · 2025</div>
-          <span class="status status-live">Público · Prototipo</span>
-          <h3 class="project-title">Ardy-IA — Tutor de idiomas con IA</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.ardy.id">PRJ — 010 · Python · 2025</div>
+          <span class="status status-live" data-i18n="projects.ardy.status">Público · Prototipo</span>
+          <h3 class="project-title" data-i18n="projects.ardy.title">Ardy-IA — Tutor de idiomas con IA</h3>
+          <p class="project-desc" data-i18n="projects.ardy.desc">
             Tutor conversacional para practicar español, inglés y francés: corrige dentro de la
             conversación, recuerda la sesión, busca en la web para responder con contexto y acepta
             voz como entrada. La respuesta se lee en voz alta desde el navegador.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.ardy.arch">
             <b>Arquitectura:</b> página HTML → API FastAPI → Groq (Llama 3.1 8B) con un prompt de
             tutor por idioma; RAG con búsqueda web guardada en ChromaDB (sentence-transformers);
             memoria de conversación en SQLite; voz con faster-whisper local (opcional).
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Python</span>
             <span class="project-tag">FastAPI</span>
             <span class="project-tag">Groq · Llama 3.1</span>
@@ -776,7 +781,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/Sekkon0906/Ardy-IA" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/Ardy-IA" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -790,25 +795,25 @@
             <span class="preview-placeholder-label">Propuesta · Fase beta</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Beta · no se desarrolló
+            <span class="deploy-dot"></span><span data-i18n="projects.coffeeops.badge">Beta · no se desarrolló</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 011 · React · Express · MySQL · 2025</div>
-          <span class="status status-dev">Propuesta de desarrollo · Beta</span>
-          <h3 class="project-title">CoffeeOps — Trazabilidad y calidad de café</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.coffeeops.id">PRJ — 011 · React · Express · MySQL · 2025</div>
+          <span class="status status-dev" data-i18n="projects.coffeeops.status">Propuesta de desarrollo · Beta</span>
+          <h3 class="project-title" data-i18n="projects.coffeeops.title">CoffeeOps — Trazabilidad y calidad de café</h3>
+          <p class="project-desc" data-i18n="projects.coffeeops.desc">
             Propuesta de desarrollo para un procesador de café que quedó en fase beta: maestro de lotes, proveedores, trazabilidad en 7
             etapas (ingreso, trilla, tueste, cata, empaque, despacho e inspección) con un PDF por
             etapa y otro completo, inventario por movimientos y ranking de calidad de taza por lote
             y proveedor.
           </p>
-          <p class="project-arch">
+          <p class="project-arch" data-i18n-html="projects.coffeeops.arch">
             <b>Arquitectura:</b> SPA React 19 + Vite → API REST Express → MySQL; reportes en PDF
             generados en el servidor con pdfkit.
           </p>
           <div class="project-tags">
-            <span class="tags-label">Herramientas</span>
+            <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">React 19</span>
             <span class="project-tag">Vite</span>
             <span class="project-tag">Express</span>
@@ -817,9 +822,9 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/Sekkon0906/Coffee-management" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/Coffee-management" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
               <div class="project-link-sep"></div>
-              <a href="mailto:juan.medina@hytrex.co?subject=CoffeeOps" class="project-link">↗ Hablemos</a>
+              <a href="mailto:juan.medina@hytrex.co?subject=CoffeeOps" class="project-link" data-i18n="projects.talk">↗ Hablemos</a>
             </div>
           </div>
         </div>
@@ -833,14 +838,14 @@
             <span class="preview-placeholder-label">API REST · viba-beta.vercel.app</span>
           </div>
           <a href="https://viba-beta.vercel.app" target="_blank" rel="noopener" class="project-deploy-badge">
-            <span class="deploy-dot"></span>Desplegado
+            <span class="deploy-dot"></span><span data-i18n="projects.viba.badge">Desplegado</span>
           </a>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 012 · Node.js · MongoDB · 2026</div>
-          <span class="status status-live">Público · API desplegada</span>
-          <h3 class="project-title">ViBa — Backend para videojuegos</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.viba.id">PRJ — 012 · Node.js · MongoDB · 2026</div>
+          <span class="status status-live" data-i18n="projects.viba.status">Público · API desplegada</span>
+          <h3 class="project-title" data-i18n="projects.viba.title">ViBa — Backend para videojuegos</h3>
+          <p class="project-desc" data-i18n-html="projects.viba.desc">
             API REST modular para videojuegos bajo <em>Screaming Architecture</em>: el código se
             organiza por módulos de dominio (auth, inventario, progreso) y no por capas técnicas.
             Autenticación JWT, inventario con ítems únicos y apilables, historial de niveles y
@@ -856,9 +861,9 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://viba-beta.vercel.app" target="_blank" rel="noopener" class="project-link">↗ Ver API</a>
+              <a href="https://viba-beta.vercel.app" target="_blank" rel="noopener" class="project-link" data-i18n="projects.viewApi">↗ Ver API</a>
               <div class="project-link-sep"></div>
-              <a href="https://github.com/Sekkon0906/viba" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/viba" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -872,14 +877,14 @@
             <span class="preview-placeholder-label">Microservicio · Render</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Sin uso en producción
+            <span class="deploy-dot"></span><span data-i18n="projects.mail.noDeploy">Sin uso en producción</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 013 · Node.js · Docker · 2026</div>
-          <span class="status status-dev">Prototipo · GESTEK</span>
-          <h3 class="project-title">GESTEK Mail — Microservicio de correo</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.mail.id">PRJ — 013 · Node.js · Docker · 2026</div>
+          <span class="status status-dev" data-i18n="projects.mail.status">Prototipo · GESTEK</span>
+          <h3 class="project-title" data-i18n="projects.mail.title">GESTEK Mail — Microservicio de correo</h3>
+          <p class="project-desc" data-i18n-html="projects.mail.desc">
             Servicio independiente que renderiza y envía las plantillas de correo diseñadas dentro
             de GESTEK. El backend delega vía clave compartida (<code>x-gestek-key</code>) y el
             servicio resuelve plantilla + entrega SMTP. Campañas segmentadas por equipo o tipo de
@@ -897,7 +902,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/Sekkon0906/microservice-mail" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/microservice-mail" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -911,14 +916,14 @@
             <span class="preview-placeholder-label">Sistema de inventario</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span>Sin deploy público
+            <span class="deploy-dot"></span><span data-i18n="projects.piel.noDeploy">Sin deploy público</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id">PRJ — 014 · Vue 3 · Node.js · 2026</div>
-          <span class="status status-dev">Público · En desarrollo</span>
-          <h3 class="project-title">Piel Canela Store — Inventario para boutique</h3>
-          <p class="project-desc">
+          <div class="project-id" data-i18n="projects.piel.id">PRJ — 014 · Vue 3 · Node.js · 2026</div>
+          <span class="status status-dev" data-i18n="projects.piel.status">Público · En desarrollo</span>
+          <h3 class="project-title" data-i18n="projects.piel.title">Piel Canela Store — Inventario para boutique</h3>
+          <p class="project-desc" data-i18n="projects.piel.desc">
             Plataforma de gestión de inventario para la boutique Piel Canela, construida sobre
             Clean Architecture: backend Node/Express con MongoDB y frontend Vue 3 separados, para
             que el dominio no dependa del framework.
@@ -932,7 +937,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <a href="https://github.com/Sekkon0906/pielCanelaStore" target="_blank" rel="noopener" class="project-link">↗ GitHub</a>
+              <a href="https://github.com/Sekkon0906/pielCanelaStore" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
@@ -942,19 +947,21 @@
     </div><!-- /grupo proyectos -->
 
     <div style="margin-top:3rem; text-align:center; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;" class="reveal">
-      <a href="https://github.com/Sekkon0906" target="_blank" rel="noopener" class="btn-ghost">
+      <a href="https://github.com/Sekkon0906" target="_blank" rel="noopener" class="btn-ghost" data-i18n="projects.btnGithub">
         Ver perfil completo en GitHub ↗
       </a>
-      <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="btn-primary">
+      <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="btn-primary" data-i18n="projects.btnHytrex">
         Conocer Hytrex ↗
       </a>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Juan Felipe Medina O. — Sekkon0906</p>
-    <p>Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
+    <p data-i18n="footer.copy">© 2026 Juan Felipe Medina O. — Sekkon0906</p>
+    <p data-i18n-html="footer.made">Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
   </footer>
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
     /* Filtros de proyectos */

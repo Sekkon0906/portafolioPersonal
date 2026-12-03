@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/skills.html" />
+  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -27,32 +28,36 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="home.html">Inicio</a></li>
-      <li><a href="about.html">Sobre mí</a></li>
-      <li><a href="skills.html">Stack</a></li>
-      <li><a href="projects.html">Proyectos</a></li>
-      <li><a href="contact.html">Contacto</a></li>
-      <li><a href="cv-juan-felipe-medina.html">CV</a></li>
-      <li><a href="index.html" style="color:var(--white2);">↗ Card</a></li>
+      <li><a href="home.html" data-i18n="nav.inicio">Inicio</a></li>
+      <li><a href="about.html" data-i18n="nav.about">Sobre mí</a></li>
+      <li><a href="skills.html" data-i18n="nav.stack">Stack</a></li>
+      <li><a href="projects.html" data-i18n="nav.proyectos">Proyectos</a></li>
+      <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+      <li><a href="cv-juan-felipe-medina-es.html" data-cv-link data-i18n="nav.cv">CV</a></li>
+      <li><a href="index.html" style="color:var(--white2);" data-i18n="nav.card">↗ Card</a></li>
+      <li class="pref-toggles">
+        <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+        <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+      </li>
     </ul>
   </nav>
 
   <section id="skills" style="padding-top:9rem;">
     <div class="section-header reveal">
-      <span class="section-num">02 —</span>
-      <h2 class="section-title">Tech Stack</h2>
+      <span class="section-num" data-i18n="skills.sectionNum">02 —</span>
+      <h2 class="section-title" data-i18n="skills.sectionTitle">Tech Stack</h2>
       <div class="section-line"></div>
     </div>
-    <p class="skills-subtitle reveal">
+    <p class="skills-subtitle reveal" data-i18n-html="skills.subtitle">
       Tecnologías con las que he <span>trabajado y construido</span> proyectos reales —
       no solo en papel, sino en producción, con clientes y deadlines. Primero lo que uso a
       diario; después, otras herramientas que he usado en proyectos.
     </p>
 
-    <h3 class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:0 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">A —</span>Stack principal</h3>
+    <h3 class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:0 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">A —</span><span data-i18n="skills.h3.a">Stack principal</span></h3>
     <div class="skills-container">
       <div class="reveal">
-        <div class="group-label">Lenguajes</div>
+        <div class="group-label" data-i18n="skills.group.lang">Lenguajes</div>
         <div class="badges">
           <span class="badge">TypeScript</span>
           <span class="badge">JavaScript</span>
@@ -61,7 +66,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Frontend</div>
+        <div class="group-label" data-i18n="skills.group.front">Frontend</div>
         <div class="badges">
           <span class="badge">React 18 · 19</span>
           <span class="badge">Next.js 15 · 16</span>
@@ -70,7 +75,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Backend</div>
+        <div class="group-label" data-i18n="skills.group.back">Backend</div>
         <div class="badges">
           <span class="badge">Node.js</span>
           <span class="badge">Express</span>
@@ -82,7 +87,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Bases de datos</div>
+        <div class="group-label" data-i18n="skills.group.db">Bases de datos</div>
         <div class="badges">
           <span class="badge">PostgreSQL · SQL directo</span>
           <span class="badge">RLS</span>
@@ -93,7 +98,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">IA y agentes</div>
+        <div class="group-label" data-i18n="skills.group.ia">IA y agentes</div>
         <div class="badges">
           <span class="badge">Claude · Claude Code</span>
           <span class="badge">Ollama · modelos locales</span>
@@ -106,7 +111,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Nube y despliegue</div>
+        <div class="group-label" data-i18n="skills.group.cloud">Nube y despliegue</div>
         <div class="badges">
           <span class="badge">Railway</span>
           <span class="badge">Vercel</span>
@@ -116,10 +121,10 @@
       </div>
     </div>
 
-    <h3 class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">B —</span>Otras herramientas que he usado</h3>
+    <h3 class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">B —</span><span data-i18n="skills.h3.b">Otras herramientas que he usado</span></h3>
     <div class="skills-container">
       <div class="reveal">
-        <div class="group-label">Frontend y móvil</div>
+        <div class="group-label" data-i18n="skills.group.frontMobile">Frontend y móvil</div>
         <div class="badges">
           <span class="badge">Angular 17 · 21</span>
           <span class="badge">Vite</span>
@@ -129,7 +134,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Backend y datos</div>
+        <div class="group-label" data-i18n="skills.group.backData">Backend y datos</div>
         <div class="badges">
           <span class="badge">FastAPI</span>
           <span class="badge">WebSocket</span>
@@ -143,7 +148,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">IA y automatización</div>
+        <div class="group-label" data-i18n="skills.group.iaAuto">IA y automatización</div>
         <div class="badges">
           <span class="badge">OpenAI · GPT · Codex</span>
           <span class="badge">Gemini</span>
@@ -156,7 +161,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Infraestructura</div>
+        <div class="group-label" data-i18n="skills.group.infra">Infraestructura</div>
         <div class="badges">
           <span class="badge">Docker</span>
           <span class="badge">Render</span>
@@ -169,7 +174,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Pagos y mensajería</div>
+        <div class="group-label" data-i18n="skills.group.pagos">Pagos y mensajería</div>
         <div class="badges">
           <span class="badge">Mercado Pago</span>
           <span class="badge">Stripe</span>
@@ -181,7 +186,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="group-label">Otros lenguajes</div>
+        <div class="group-label" data-i18n="skills.group.otrosLang">Otros lenguajes</div>
         <div class="badges">
           <span class="badge">Java</span>
           <span class="badge">C#</span>
@@ -189,40 +194,42 @@
       </div>
     </div>
 
-    <h3 id="certificaciones" class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">C —</span>Certificaciones e insignias</h3>
+    <h3 id="certificaciones" class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">C —</span><span data-i18n="skills.h3.c">Certificaciones e insignias</span></h3>
     <div class="timeline reveal" style="max-width:760px;">
       <div class="tl-item">
-        <span class="tl-date">Nov. 2026 · 40 horas</span>
-        <div class="tl-title">AWS Academy Graduate — Cloud Developing</div>
-        <p class="tl-desc">Amazon Web Services · <a href="https://www.credly.com/go/V1s0sIQN" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
+        <span class="tl-date" data-i18n="about.cert1.date">Nov. 2026 · 40 horas</span>
+        <div class="tl-title" data-i18n="about.cert1.title">AWS Academy Graduate — Cloud Developing</div>
+        <p class="tl-desc" data-i18n-html="about.cert1.desc">Amazon Web Services · <a href="https://www.credly.com/go/V1s0sIQN" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
       </div>
       <div class="tl-item">
-        <span class="tl-date">Ago. 2025 · 6 horas</span>
-        <div class="tl-title">Introduction to Scrum Master Training</div>
-        <p class="tl-desc">Coursera · LearnQuest · <a href="https://coursera.org/verify/EB0KJ675QA3E" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Coursera ↗</a></p>
+        <span class="tl-date" data-i18n="about.cert2.date">Ago. 2025 · 6 horas</span>
+        <div class="tl-title" data-i18n="about.cert2.title">Introduction to Scrum Master Training</div>
+        <p class="tl-desc" data-i18n-html="about.cert2.desc">Coursera · LearnQuest · <a href="https://coursera.org/verify/EB0KJ675QA3E" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Coursera ↗</a></p>
       </div>
       <div class="tl-item">
-        <span class="tl-date">Abr. 2025 · 20 horas</span>
-        <div class="tl-title">AWS Academy Graduate — Cloud Foundations</div>
-        <p class="tl-desc">Amazon Web Services · <a href="https://www.credly.com/go/rGBo51yY" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
+        <span class="tl-date" data-i18n="about.cert3.date">Abr. 2025 · 20 horas</span>
+        <div class="tl-title" data-i18n="about.cert3.title">AWS Academy Graduate — Cloud Foundations</div>
+        <p class="tl-desc" data-i18n-html="about.cert3.desc">Amazon Web Services · <a href="https://www.credly.com/go/rGBo51yY" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
       </div>
       <div class="tl-item">
-        <span class="tl-date">Abr. 2025</span>
-        <div class="tl-title">Google Cloud — 6 insignias de finalización</div>
-        <p class="tl-desc">Digital Transformation with Google Cloud · Exploring Data Transformation with Google Cloud · Innovating with Google Cloud Artificial Intelligence · Infrastructure and Application Modernization with Google Cloud · Trust and Security with Google Cloud · Scaling with Google Cloud Operations · <a href="https://www.skills.google/public_profiles/ca1e6001-8392-4f69-8495-a233333f2fcd" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Ver perfil público ↗</a></p>
+        <span class="tl-date" data-i18n="about.cert4.date">Abr. 2025</span>
+        <div class="tl-title" data-i18n="about.cert4.title">Google Cloud — 6 insignias de finalización</div>
+        <p class="tl-desc" data-i18n-html="about.cert4.desc">Digital Transformation with Google Cloud · Exploring Data Transformation with Google Cloud · Innovating with Google Cloud Artificial Intelligence · Infrastructure and Application Modernization with Google Cloud · Trust and Security with Google Cloud · Scaling with Google Cloud Operations · <a href="https://www.skills.google/public_profiles/ca1e6001-8392-4f69-8495-a233333f2fcd" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Ver perfil público ↗</a></p>
       </div>
     </div>
 
     <div style="margin-top:4rem; display:flex; gap:1rem; flex-wrap:wrap;" class="reveal">
-      <a href="projects.html" class="btn-primary">Ver proyectos →</a>
-      <a href="about.html" class="btn-ghost">Sobre mí</a>
+      <a href="projects.html" class="btn-primary" data-i18n="skills.btnProjects">Ver proyectos →</a>
+      <a href="about.html" class="btn-ghost" data-i18n="skills.btnAbout">Sobre mí</a>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Juan Felipe Medina O. — Sekkon0906</p>
-    <p>Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
+    <p data-i18n="footer.copy">© 2026 Juan Felipe Medina O. — Sekkon0906</p>
+    <p data-i18n-html="footer.made">Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
   </footer>
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

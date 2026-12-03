@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/contact.html" />
+  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -29,27 +30,31 @@
   </button>
 
   <ul class="nav-links" id="navLinks">
-    <li><a href="home.html">Inicio</a></li>
-    <li><a href="about.html">Sobre mí</a></li>
-    <li><a href="skills.html">Stack</a></li>
-    <li><a href="projects.html">Proyectos</a></li>
-    <li><a href="contact.html">Contacto</a></li>
-    <li><a href="cv-juan-felipe-medina.html">CV</a></li>
-    <li><a href="index.html" style="color:var(--white2);">↗ Card</a></li>
+    <li><a href="home.html" data-i18n="nav.inicio">Inicio</a></li>
+    <li><a href="about.html" data-i18n="nav.about">Sobre mí</a></li>
+    <li><a href="skills.html" data-i18n="nav.stack">Stack</a></li>
+    <li><a href="projects.html" data-i18n="nav.proyectos">Proyectos</a></li>
+    <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+    <li><a href="cv-juan-felipe-medina-es.html" data-cv-link data-i18n="nav.cv">CV</a></li>
+    <li><a href="index.html" style="color:var(--white2);" data-i18n="nav.card">↗ Card</a></li>
+    <li class="pref-toggles">
+      <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+      <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+    </li>
   </ul>
 </nav>
-  
+
   <section id="contact" style="padding-top:9rem;">
     <div class="section-header reveal">
-      <span class="section-num">04 —</span>
-      <h2 class="section-title">Contacto</h2>
+      <span class="section-num" data-i18n="contact.sectionNum">04 —</span>
+      <h2 class="section-title" data-i18n="contact.sectionTitle">Contacto</h2>
       <div class="section-line"></div>
     </div>
     <div class="contact-grid">
       <div class="reveal">
         <div class="contact-info">
-          <h3>¿Trabajamos juntos?</h3>
-          <p>Estoy listo para sumarme a un equipo de desarrollo, ya sea en un empleo de tiempo
+          <h3 data-i18n="contact.workTitle">¿Trabajamos juntos?</h3>
+          <p data-i18n="contact.workP">Estoy listo para sumarme a un equipo de desarrollo, ya sea en un empleo de tiempo
              completo o en proyectos freelance, y con ganas de seguir aprendiendo. También puedes escribirme por Hytrex si buscas un equipo completo:
              estrategia, diseño e ingeniería.</p>
         </div>
@@ -57,49 +62,49 @@
           <a href="mailto:juan.medina@hytrex.co" class="contact-link">
             <div class="link-icon">✉</div>
             <div class="link-meta">
-              <span>Email · Hytrex</span>
+              <span data-i18n="contact.linkEmail">Email · Hytrex</span>
               <p>juan.medina@hytrex.co</p>
             </div>
           </a>
           <a href="https://www.linkedin.com/in/juan-felipe-medina-orjuela-40b3ba269" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">in</div>
             <div class="link-meta">
-              <span>LinkedIn</span>
+              <span data-i18n="contact.linkLinkedin">LinkedIn</span>
               <p>in/juan-medina-40b3ba269</p>
             </div>
           </a>
           <a href="https://github.com/Sekkon0906" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">⌥</div>
             <div class="link-meta">
-              <span>GitHub</span>
+              <span data-i18n="contact.linkGithub">GitHub</span>
               <p>github.com/Sekkon0906</p>
             </div>
           </a>
           <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">▲</div>
             <div class="link-meta">
-              <span>Hytrex · Mi grupo de desarrollo</span>
+              <span data-i18n="contact.linkHytrex">Hytrex · Mi grupo de desarrollo</span>
               <p>hytrex-landing.vercel.app</p>
             </div>
           </a>
           <a href="https://wa.me/573160480641" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">◎</div>
             <div class="link-meta">
-              <span>WhatsApp</span>
+              <span data-i18n="contact.linkWhatsapp">WhatsApp</span>
               <p>+57 316 048 0641</p>
             </div>
           </a>
           <a href="https://t.me/juanf0906" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">▷</div>
             <div class="link-meta">
-              <span>Telegram</span>
+              <span data-i18n="contact.linkTelegram">Telegram</span>
               <p>@juanf0906</p>
             </div>
           </a>
           <a href="https://instagram.com/felipe_medina_9" target="_blank" rel="noopener" class="contact-link">
             <div class="link-icon">◈</div>
             <div class="link-meta">
-              <span>Instagram</span>
+              <span data-i18n="contact.linkInstagram">Instagram</span>
               <p>@felipe_medina_9</p>
             </div>
           </a>
@@ -108,25 +113,25 @@
       <div class="reveal">
         <form class="contact-form" id="contactForm">
           <div class="form-field">
-            <label for="name">Nombre</label>
-            <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+            <label for="name" data-i18n="contact.formName">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre" data-i18n-attr="placeholder:contact.formNamePh" required />
           </div>
           <div class="form-field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="tu@email.com" required />
+            <label for="email" data-i18n="contact.formEmail">Email</label>
+            <input id="email" name="email" type="email" placeholder="tu@email.com" data-i18n-attr="placeholder:contact.formEmailPh" required />
           </div>
           <div class="form-field">
-            <label for="subject">Asunto</label>
-            <input id="subject" name="subject" type="text" placeholder="Asunto del mensaje" />
+            <label for="subject" data-i18n="contact.formSubject">Asunto</label>
+            <input id="subject" name="subject" type="text" placeholder="Asunto del mensaje" data-i18n-attr="placeholder:contact.formSubjectPh" />
           </div>
           <div class="form-field">
-            <label for="message">Mensaje</label>
-            <textarea id="message" name="message" rows="5" placeholder="Cuéntame sobre tu proyecto o propuesta..." required></textarea>
+            <label for="message" data-i18n="contact.formMessage">Mensaje</label>
+            <textarea id="message" name="message" rows="5" placeholder="Cuéntame sobre tu proyecto o propuesta..." data-i18n-attr="placeholder:contact.formMessagePh" required></textarea>
           </div>
-          <button type="submit" class="btn-primary" style="width:100%;">
+          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="contact.formSubmit">
             Escribirme por correo →
           </button>
-          <p class="form-note">
+          <p class="form-note" data-i18n="contact.formNote">
             El formulario abre tu cliente de correo con el mensaje ya redactado hacia
             juan.medina@hytrex.co. Si prefieres, escríbeme directo por WhatsApp o LinkedIn.
           </p>
@@ -136,8 +141,10 @@
   </section>
 
   <footer>
-    <p>© 2026 Juan Felipe Medina O. — Sekkon0906</p>
+    <p data-i18n="footer.copy">© 2026 Juan Felipe Medina O. — Sekkon0906</p>
   </footer>
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

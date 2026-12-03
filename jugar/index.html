@@ -7,6 +7,7 @@
   <title>JMO — Consola (en construcción)</title>
   <meta name="description" content="Portafolio dinámico de Juan Felipe Medina: una consola propia en pixel art, en construcción." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
+  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -92,22 +93,47 @@
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .pref-toggles { position: fixed; top: 1.2rem; right: 1.2rem; display: flex; gap: .5rem; }
+    .pref-btn {
+      font-family: var(--mono); font-size: .56rem; letter-spacing: .1em;
+      color: var(--gray); background: transparent;
+      border: 1px solid var(--border); padding: .35rem .6rem;
+      cursor: pointer; transition: all .25s;
+    }
+    .pref-btn:hover { border-color: var(--accent); color: var(--white); }
+
+    [data-theme="light"] {
+      --bg:    #f5f3ee;
+      --bg2:   #e2ddd0;
+      --white: #16140f;
+      --gray:  #6b665d;
+      --border: rgba(22,20,15,0.15);
+    }
   </style>
 </head>
 <body>
+  <div class="pref-toggles">
+    <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+    <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+  </div>
+
   <main class="screen">
     <div class="console-logo">JM<span>O</span></div>
-    <div class="status">CARGANDO · FASE 1 DE 5</div>
-    <div class="bar" role="img" aria-label="Progreso de construcción: fase 1 de 5"></div>
-    <p class="msg">
+    <div class="status" data-i18n="jugar.status">CARGANDO · FASE 1 DE 5</div>
+    <div class="bar" role="img" data-i18n-attr="aria-label:jugar.aria" aria-label="Progreso de construcción: fase 1 de 5"></div>
+    <p class="msg" data-i18n="jugar.msg">
       La consola dinámica está en construcción: arranque, ficha de jugador y biblioteca de
       proyectos llegan en las próximas fases. Mientras tanto, el portafolio de siempre sigue
       disponible completo.
     </p>
     <div class="actions">
-      <a class="btn" href="../home.html">Ir a la versión rápida</a>
-      <a class="btn" href="../index.html">Volver</a>
+      <a class="btn" href="../home.html" data-i18n="jugar.fast">Ir a la versión rápida</a>
+      <a class="btn" href="../index.html" data-i18n="jugar.back">Volver</a>
     </div>
   </main>
+
+  <script src="../js/i18n-data.js"></script>
+  <script src="../js/i18n.js"></script>
 </body>
 </html>

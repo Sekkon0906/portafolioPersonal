@@ -221,7 +221,9 @@ if (contactForm) {
 
     const btn = contactForm.querySelector('button[type="submit"]');
     const original = btn.textContent;
-    btn.textContent = 'Abriendo tu correo ✓';
+    const lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
+    const dict = (window.I18N && window.I18N[lang]) || {};
+    btn.textContent = dict['contact.formSending'] || 'Abriendo tu correo ✓';
     btn.style.opacity = '0.7';
     setTimeout(() => {
       btn.textContent = original;

@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/" />
+  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
   <title>Juan Felipe Medina — ¿Qué quieres conocer?</title>
   <meta name="description" content="Juan Felipe Medina — desarrollador full-stack y cofundador de Hytrex. Portafolio, proyectos en producción y contacto." />
@@ -27,9 +28,11 @@
       --white2:  #b8b4ac;
       --gray:    #787470;
       --dgray:   #3a3836;
+      --label:   #a5a099;
       --border:  rgba(237,233,224,0.10);
       --border2: rgba(237,233,224,0.22);
       --glow:    0 0 36px rgba(237,233,224,0.07);
+      --accent:  #E10600;
       --mono:    'Space Mono', monospace;
       --sans:    'Syne', sans-serif;
     }
@@ -56,9 +59,8 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-      .btn-card, .photo-wrap, .name, .handle, .tagline, .question, .sig, .page-label { opacity: 1 !important; }
     }
-    a:focus-visible, button:focus-visible { outline: 2px solid #ff3b32; outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* ---- Cursor ---- */
     .cursor {
@@ -76,22 +78,76 @@
       transition: all 0.15s ease;
     }
 
-    /* ---- Canvas ---- */
+    /* ---- Canvas de fondo (partículas) ---- */
     #canvas {
       position: fixed; inset: 0;
       z-index: 0; opacity: 0.22;
       pointer-events: none;
     }
 
+    /* ==========================================
+       SWARM BUILD — la página se "arma" sola
+       ========================================== */
+    .swarm-cursor {
+      position: fixed; top: 0; left: 0;
+      width: 0; height: 0;
+      z-index: 600;
+      pointer-events: none;
+      transition: left 0.3s cubic-bezier(.4,0,.2,1), top 0.3s cubic-bezier(.4,0,.2,1), opacity 0.4s;
+      filter: drop-shadow(0 0 6px var(--c));
+    }
+    .swarm-cursor svg { display: block; transform: translate(-2px,-2px); }
+
+    .sketch-box {
+      position: fixed;
+      border: 1.5px dashed var(--c);
+      border-radius: 3px;
+      background: rgba(237,233,224,0.03);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 550;
+    }
+
+    /* Bloques que se van "construyendo" */
+    .build-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .build-item.is-in { opacity: 1; transform: none; }
+
+    .build-controls {
+      position: fixed;
+      bottom: 1.6rem; right: 1.6rem;
+      z-index: 610;
+      display: flex; align-items: center; gap: 0.9rem;
+      font-family: var(--mono); font-size: 0.56rem;
+      color: var(--label); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .build-controls label {
+      display: flex; align-items: center; gap: 0.4rem;
+      cursor: none;
+    }
+    .build-controls input { accent-color: var(--accent); cursor: none; }
+    .skip-build {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--label);
+      font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit;
+      padding: 0.45rem 0.85rem;
+      cursor: none;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .skip-build:hover { border-color: var(--border2); color: var(--white); }
+
     /* ---- Layout ---- */
     .page {
       position: relative; z-index: 1;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1.5rem;
+      padding: 3rem 1.5rem;
     }
 
     /* ---- Top label ---- */
@@ -101,107 +157,105 @@
       transform: translateX(-50%);
       font-family: var(--mono);
       font-size: 0.56rem;
-      color: var(--dgray);
+      color: var(--label);
       letter-spacing: 0.28em;
       text-transform: uppercase;
       z-index: 10;
-      opacity: 0;
       animation: fadeIn 0.8s 0.1s forwards;
+      opacity: 0;
     }
 
-    /* ---- Card ---- */
-    .card {
+    /* ---- Tarjeta de entrada ---- */
+    .entry-card {
       width: 100%;
-      max-width: 400px;
-      display: flex;
-      flex-direction: column;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 3rem;
       align-items: center;
     }
 
-    .photo-wrap {
-      position: relative;
-      margin-bottom: 1.8rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.2s forwards;
+    /* Foto — grande, a la izquierda */
+    .entry-photo-frame { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+    .entry-photo-frame::before {
+      content: '';
+      position: absolute; top: -14px; left: -14px; right: 14px; bottom: 14px;
+      border: 1px solid var(--border2);
+      pointer-events: none; z-index: 2;
     }
-    .photo-ring-outer {
-      position: absolute;
-      inset: -18px; border-radius: 50%;
-      border: 1px solid rgba(237,233,224,0.04);
-      pointer-events: none;
+    .entry-photo-frame::after {
+      content: '';
+      position: absolute; top: 14px; left: 14px; right: -14px; bottom: -14px;
+      background: var(--bg3);
+      z-index: -1;
     }
-    .photo-ring-inner {
-      position: absolute;
-      inset: -8px; border-radius: 50%;
-      border: 1px solid var(--border);
-      pointer-events: none;
-    }
-    .photo {
-      width: 152px; height: 152px;
+    .entry-photo {
+      width: 100%; height: 100%;
       object-fit: cover; object-position: top;
-      border-radius: 50%;
       display: block;
-      filter: grayscale(100%) contrast(1.12);
+      filter: grayscale(100%) contrast(1.1);
       border: 1px solid var(--border2);
       transition: filter 0.5s;
     }
-    .photo:hover { filter: grayscale(40%) contrast(1.05); }
+    .entry-photo-frame:hover .entry-photo { filter: grayscale(55%) contrast(1.05); }
     .online-dot {
       position: absolute;
-      bottom: 8px; right: 8px;
-      width: 16px; height: 16px;
+      bottom: -8px; right: -8px;
+      width: 18px; height: 18px;
       background: var(--bg3);
       border-radius: 50%;
       border: 2px solid var(--bg);
       display: flex; align-items: center; justify-content: center;
+      z-index: 3;
     }
     .online-dot::after {
       content: '';
-      width: 5px; height: 5px;
+      width: 6px; height: 6px;
       border-radius: 50%;
-      background: #E10600;
+      background: var(--accent);
       box-shadow: 0 0 6px rgba(225,6,0,.6);
       animation: pulse 2s infinite;
     }
 
-    /* Identity */
-    .name {
-      font-size: 1.55rem; font-weight: 800;
-      letter-spacing: -0.04em;
-      text-align: center;
-      margin-bottom: 0.3rem;
-      opacity: 0; animation: fadeUp 0.7s 0.32s forwards;
+    /* Identidad */
+    .entry-info { display: flex; flex-direction: column; align-items: flex-start; }
+    .entry-name {
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.05;
+      margin-bottom: 0.4rem;
     }
-    .handle {
+    .entry-handle {
       font-family: var(--mono);
-      font-size: 0.6rem; color: var(--gray);
+      font-size: 0.64rem; color: var(--label);
       letter-spacing: 0.18em; text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 0.45rem;
-      opacity: 0; animation: fadeUp 0.7s 0.42s forwards;
+      margin-bottom: 0.9rem;
     }
-    .tagline {
+    .entry-role {
       display: flex; align-items: center; gap: 0.6rem;
       font-family: var(--mono);
-      font-size: 0.6rem; color: var(--dgray);
-      letter-spacing: 0.1em;
-      text-align: center;
-      margin-bottom: 2.6rem;
-      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+      font-size: 0.68rem; color: var(--white2);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.1rem;
     }
-    .tagline::before, .tagline::after {
-      content: ''; flex: 1; height: 1px;
-      background: var(--border);
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(225,6,0,.5);
+      animation: pulse 2s infinite;
+    }
+    .entry-desc {
+      font-size: 0.86rem; color: var(--white2);
+      line-height: 1.75;
+      max-width: 48ch;
+      margin-bottom: 2rem;
     }
 
     /* Pregunta */
     .question {
       font-family: var(--mono);
-      font-size: 0.58rem; color: var(--gray);
+      font-size: 0.58rem; color: var(--label);
       letter-spacing: 0.2em; text-transform: uppercase;
-      text-align: center;
       margin-bottom: 1rem;
-      opacity: 0; animation: fadeUp 0.6s 0.56s forwards;
     }
 
     /* Buttons */
@@ -221,22 +275,15 @@
       color: var(--white2);
       text-decoration: none;
       cursor: none;
-      transition: all 0.28s;
+      transition: border-color 0.28s, color 0.28s, box-shadow 0.28s, transform 0.28s,
+                  opacity 0.45s ease, transform 0.45s ease;
       position: relative; overflow: hidden;
-      opacity: 0;
     }
-    .btn-card:nth-child(1) { animation: fadeUp 0.6s 0.62s forwards; }
-    .btn-card:nth-child(2) { animation: fadeUp 0.6s 0.71s forwards; }
-    .btn-card:nth-child(3) { animation: fadeUp 0.6s 0.80s forwards; }
-    .btn-card:nth-child(4) { animation: fadeUp 0.6s 0.89s forwards; }
-    .btn-card:nth-child(5) { animation: fadeUp 0.6s 0.98s forwards; }
-    .btn-card:nth-child(6) { animation: fadeUp 0.6s 1.07s forwards; }
-    .btn-card:nth-child(7) { animation: fadeUp 0.6s 1.16s forwards; }
 
     .btn-card::before {
       content: '';
       position: absolute; left: 0; top: 0; bottom: 0;
-      width: 2px; background: #E10600;
+      width: 2px; background: var(--accent);
       transform: scaleY(0); transform-origin: bottom;
       transition: transform 0.3s;
     }
@@ -247,6 +294,7 @@
       box-shadow: 0 0 28px rgba(225,6,0,0.10);
       transform: translateX(4px);
     }
+    .btn-card.is-in:hover { transform: translateX(4px); }
 
     .btn-icon {
       width: 32px; height: 32px;
@@ -258,10 +306,10 @@
     }
     .btn-card:hover .btn-icon { border-color: var(--border2); }
 
-    .btn-text { display: flex; flex-direction: column; gap: 0.08rem; }
+    .btn-text { display: flex; flex-direction: column; gap: 0.1rem; }
     .btn-sub {
       font-family: var(--mono);
-      font-size: 0.56rem; color: var(--dgray);
+      font-size: 0.58rem; color: var(--label);
       letter-spacing: 0.15em; text-transform: uppercase;
     }
     .btn-label { font-size: 0.88rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -269,18 +317,17 @@
     .btn-arrow {
       margin-left: auto;
       font-family: var(--mono);
-      font-size: 0.7rem; color: var(--dgray);
+      font-size: 0.7rem; color: var(--label);
       transition: color 0.28s, transform 0.28s;
     }
     .btn-card:hover .btn-arrow { color: var(--white2); transform: translateX(3px); }
 
     /* Sig */
     .sig {
-      margin-top: 2.2rem;
+      margin-top: 1.8rem;
       font-family: var(--mono);
-      font-size: 0.52rem; color: var(--dgray);
+      font-size: 0.54rem; color: var(--label);
       letter-spacing: 0.15em; text-transform: uppercase;
-      opacity: 0; animation: fadeIn 1s 1s forwards;
     }
 
     /* Modal contacto */
@@ -315,11 +362,11 @@
     }
     .modal-title {
       font-family: var(--mono); font-size: 0.6rem;
-      color: var(--gray); letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--label); letter-spacing: 0.2em; text-transform: uppercase;
     }
     .modal-close {
       background: none; border: 1px solid var(--border);
-      color: var(--gray);
+      color: var(--label);
       width: 28px; height: 28px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1rem; cursor: none;
@@ -349,23 +396,19 @@
     }
     .modal-info { display: flex; flex-direction: column; gap: 0.06rem; }
     .modal-platform {
-      font-family: var(--mono); font-size: 0.52rem;
-      color: var(--dgray); letter-spacing: 0.15em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 0.54rem;
+      color: var(--label); letter-spacing: 0.15em; text-transform: uppercase;
     }
     .modal-handle { font-size: 0.82rem; color: var(--white2); }
     .modal-link:hover .modal-handle { color: var(--white); }
     .modal-arrow {
       margin-left: auto;
-      font-family: var(--mono); font-size: 0.62rem; color: var(--dgray);
+      font-family: var(--mono); font-size: 0.62rem; color: var(--label);
       transition: all 0.25s;
     }
     .modal-link:hover .modal-arrow { color: var(--white2); transform: translateX(3px); }
 
     /* Animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
     @keyframes fadeIn {
       from { opacity: 0; } to { opacity: 1; }
     }
@@ -373,10 +416,49 @@
       0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
     }
 
-    /* Mobile */
+    /* Mobile — foto arriba, centrada */
+    @media (max-width: 760px) {
+      .entry-card {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 2rem;
+        justify-items: center;
+      }
+      .entry-photo-frame { width: 200px; margin: 0 auto; }
+      .entry-info { align-items: center; text-align: center; }
+      .entry-role { justify-content: center; }
+      .entry-desc { max-width: 100%; }
+      .page { padding: 4.5rem 1.2rem 2rem; }
+      .build-controls { right: 1rem; bottom: 1rem; }
+    }
     @media (max-width: 480px) {
-      .name { font-size: 1.3rem; }
-      .page { padding: 4rem 1.2rem 2rem; }
+      .entry-name { font-size: 1.6rem; }
+    }
+
+    /* Preferencias — tema claro/oscuro + idioma */
+    .pref-toggles { display: flex; align-items: center; gap: .5rem; }
+    .pref-btn {
+      font-family: var(--mono); font-size: .58rem; letter-spacing: .1em;
+      color: var(--label); background: transparent;
+      border: 1px solid var(--border); padding: .4rem .7rem;
+      cursor: none; transition: all .25s;
+    }
+    .pref-btn:hover { border-color: var(--border2); color: var(--white); }
+
+    /* Tema claro */
+    [data-theme="light"] {
+      --bg:      #f5f3ee;
+      --bg2:     #ece7dd;
+      --bg3:     #e2ddd0;
+      --bg4:     #d6d0bf;
+      --white:   #16140f;
+      --white2:  #433f38;
+      --gray:    #6b665d;
+      --dgray:   #a39d8f;
+      --label:   #5c584f;
+      --border:  rgba(22,20,15,0.12);
+      --border2: rgba(22,20,15,0.26);
+      --glow:    0 0 36px rgba(22,20,15,0.08);
     }
   </style>
 </head>
@@ -385,11 +467,32 @@
   <div class="cursor-ring" id="cursorRing"></div>
   <canvas id="canvas"></canvas>
 
+  <!-- Cursores del "swarm" que arma la página -->
+  <div class="swarm-cursor" id="swarmCursor0" style="--c:#E10600;">
+    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#E10600"/></svg>
+  </div>
+  <div class="swarm-cursor" id="swarmCursor1" style="--c:#4a9eff;">
+    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#4a9eff"/></svg>
+  </div>
+  <div class="swarm-cursor" id="swarmCursor2" style="--c:#39d98a;">
+    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M1 1l6.2 16.5 2.4-6.9 6.9-2.4z" fill="#39d98a"/></svg>
+  </div>
+
+  <!-- Controles de la animación de construcción -->
+  <div class="build-controls" id="buildControls">
+    <label><input type="checkbox" id="noAnimToggle" /> <span data-i18n="index.noAnim">Sin animación</span></label>
+    <button class="skip-build" id="skipBuild" type="button" data-i18n="index.skip">Saltar ⏎</button>
+    <div class="pref-toggles">
+      <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+      <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+    </div>
+  </div>
+
   <!-- Modal de redes -->
   <div class="modal-overlay" id="modalRedes">
     <div class="modal-panel">
       <div class="modal-header">
-        <span class="modal-title">05 — Contacto directo</span>
+        <span class="modal-title" data-i18n="index.modal.title">06 — Contacto directo</span>
         <button class="modal-close" id="modalClose">×</button>
       </div>
       <div class="modal-links">
@@ -438,106 +541,117 @@
   </div>
 
   <!-- Etiqueta superior -->
-  <span class="page-label">JF.dev — Portfolio</span>
+  <span class="page-label" data-i18n="index.pageLabel">JF.dev — Portfolio</span>
 
   <main class="page">
-    <div class="card">
+    <div class="entry-card">
 
-      <!-- Foto -->
-      <div class="photo-wrap">
-        <div class="photo-ring-outer"></div>
-        <div class="photo-ring-inner"></div>
-        <img src="assets/fotoCV.jpg" alt="Juan Felipe Medina O." class="photo" />
-        <div class="online-dot"></div>
+      <!-- Foto — grande, a la izquierda -->
+      <div class="build-item entry-photo-wrap">
+        <div class="entry-photo-frame">
+          <img src="assets/fotoCV.jpg" alt="Juan Felipe Medina O." class="entry-photo" />
+          <div class="online-dot"></div>
+        </div>
       </div>
 
       <!-- Identidad -->
-      <h1 class="name">Juan Felipe Medina</h1>
-      <p class="handle">@Sekkon0906</p>
-      <p class="tagline">Co-founder &amp; CEO @ Hytrex · Ibagué, CO 🇨🇴</p>
+      <div class="entry-info">
+        <h1 class="build-item entry-name" data-i18n="index.entryName">Juan Felipe Medina</h1>
+        <p class="build-item entry-handle" data-i18n="index.entryHandle">@Sekkon0906</p>
+        <p class="build-item entry-role">
+          <span class="status-dot"></span>
+          <span data-i18n-html="index.entryRole">Co-founder &amp; CEO @ Hytrex · Ibagué, CO 🇨🇴</span>
+        </p>
+        <p class="build-item entry-desc" data-i18n="index.entryDesc">
+          Desarrollador full-stack. Construyo productos con arquitectura backend limpia,
+          agentes de IA y servidores MCP, y los llevo hasta producción.
+        </p>
 
-      <!-- Pregunta -->
-      <p class="question">¿Qué quieres conocer?</p>
+        <!-- Pregunta -->
+        <p class="build-item question" data-i18n="index.question">¿Qué quieres conocer?</p>
 
-      <!-- Botones -->
-      <div class="buttons">
+        <!-- Botones -->
+        <div class="buttons">
 
-        <!-- 01 — Portfolio -->
-        <a href="home.html" class="btn-card">
-          <div class="btn-icon">⬡</div>
-          <div class="btn-text">
-            <span class="btn-sub">01 — Web</span>
-            <span class="btn-label">Ver portafolio</span>
-          </div>
-          <span class="btn-arrow">→</span>
-        </a>
+          <!-- 01 — Portfolio -->
+          <a href="home.html" class="build-item btn-card">
+            <div class="btn-icon">⬡</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn01.sub">01 — Web</span>
+              <span class="btn-label" data-i18n="index.btn01.label">Ver portafolio</span>
+            </div>
+            <span class="btn-arrow">→</span>
+          </a>
 
-        <!-- 02 — Consola (dinámico) -->
-        <a href="jugar/index.html" class="btn-card">
-          <div class="btn-icon">▮</div>
-          <div class="btn-text">
-            <span class="btn-sub">02 — Experimental</span>
-            <span class="btn-label">Encender consola</span>
-          </div>
-          <span class="btn-arrow">→</span>
-        </a>
+          <!-- 02 — Consola (dinámico) -->
+          <a href="jugar/index.html" class="build-item btn-card">
+            <div class="btn-icon">▮</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn02.sub">02 — Experimental</span>
+              <span class="btn-label" data-i18n="index.btn02.label">Encender consola</span>
+            </div>
+            <span class="btn-arrow">→</span>
+          </a>
 
-        <!-- 03 — Hytrex -->
-        <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="btn-card">
-          <div class="btn-icon">▲</div>
-          <div class="btn-text">
-            <span class="btn-sub">03 — Mi grupo de desarrollo</span>
-            <span class="btn-label">Hytrex</span>
-          </div>
-          <span class="btn-arrow">↗</span>
-        </a>
+          <!-- 03 — Hytrex -->
+          <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="build-item btn-card">
+            <div class="btn-icon">▲</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn03.sub">03 — Mi grupo de desarrollo</span>
+              <span class="btn-label" data-i18n="index.btn03.label">Hytrex</span>
+            </div>
+            <span class="btn-arrow">↗</span>
+          </a>
 
-        <!-- 04 — GitHub -->
-        <a href="https://github.com/Sekkon0906" target="_blank" rel="noopener" class="btn-card">
-          <div class="btn-icon">⌥</div>
-          <div class="btn-text">
-            <span class="btn-sub">04 — Código</span>
-            <span class="btn-label">GitHub</span>
-          </div>
-          <span class="btn-arrow">↗</span>
-        </a>
+          <!-- 04 — GitHub -->
+          <a href="https://github.com/Sekkon0906" target="_blank" rel="noopener" class="build-item btn-card">
+            <div class="btn-icon">⌥</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn04.sub">04 — Código</span>
+              <span class="btn-label" data-i18n="index.btn04.label">GitHub</span>
+            </div>
+            <span class="btn-arrow">↗</span>
+          </a>
 
-        <!-- 05 — LinkedIn -->
-        <a href="https://www.linkedin.com/in/juan-felipe-medina-orjuela-40b3ba269" target="_blank" rel="noopener" class="btn-card">
-          <div class="btn-icon">in</div>
-          <div class="btn-text">
-            <span class="btn-sub">05 — Profesional</span>
-            <span class="btn-label">LinkedIn</span>
-          </div>
-          <span class="btn-arrow">↗</span>
-        </a>
+          <!-- 05 — LinkedIn -->
+          <a href="https://www.linkedin.com/in/juan-felipe-medina-orjuela-40b3ba269" target="_blank" rel="noopener" class="build-item btn-card">
+            <div class="btn-icon">in</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn05.sub">05 — Profesional</span>
+              <span class="btn-label" data-i18n="index.btn05.label">LinkedIn</span>
+            </div>
+            <span class="btn-arrow">↗</span>
+          </a>
 
-        <!-- 06 — Redes (abre modal) -->
-        <button class="btn-card" id="openModal" style="font-family:inherit; background:var(--bg3);">
-          <div class="btn-icon">◈</div>
-          <div class="btn-text">
-            <span class="btn-sub">06 — Redes</span>
-            <span class="btn-label">Contacto directo</span>
-          </div>
-          <span class="btn-arrow">↓</span>
-        </button>
+          <!-- 06 — Redes (abre modal) -->
+          <button class="build-item btn-card" id="openModal" style="font-family:inherit; background:var(--bg3);">
+            <div class="btn-icon">◈</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn06.sub">06 — Redes</span>
+              <span class="btn-label" data-i18n="index.btn06.label">Contacto directo</span>
+            </div>
+            <span class="btn-arrow">↓</span>
+          </button>
 
-        <!-- 07 — Mail -->
-        <a href="mailto:juan.medina@hytrex.co" class="btn-card">
-          <div class="btn-icon">✉</div>
-          <div class="btn-text">
-            <span class="btn-sub">07 — Email</span>
-            <span class="btn-label">juan.medina@hytrex.co</span>
-          </div>
-          <span class="btn-arrow">→</span>
-        </a>
+          <!-- 07 — Mail -->
+          <a href="mailto:juan.medina@hytrex.co" class="build-item btn-card">
+            <div class="btn-icon">✉</div>
+            <div class="btn-text">
+              <span class="btn-sub" data-i18n="index.btn07.sub">07 — Email</span>
+              <span class="btn-label" data-i18n="index.btn07.label">Correo profesional</span>
+            </div>
+            <span class="btn-arrow">→</span>
+          </a>
 
+        </div>
+
+        <p class="build-item sig" data-i18n="index.sig">© 2026 · Hytrex · Ibagué, Colombia</p>
       </div>
-
-      <p class="sig">© 2026 · Hytrex · Ibagué, Colombia</p>
     </div>
   </main>
 
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
   <script>
     /* Cursor */
     const cursor = document.getElementById('cursor');
@@ -555,7 +669,7 @@
       el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.transform='scale(1)'; ring.style.borderColor='rgba(237,233,224,.35)'; });
     });
 
-    /* Canvas partículas */
+    /* Canvas partículas de fondo */
     const cv=document.getElementById('canvas');
     const ctx=cv.getContext('2d');
     let W,H,dots=[];
@@ -588,6 +702,86 @@
     closeBtn.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if(e.target===modal) modal.classList.remove('open'); });
     document.addEventListener('keydown', e => { if(e.key==='Escape') modal.classList.remove('open'); });
+
+    /* ==========================================
+       SWARM BUILD
+       La página "se arma sola": varios cursores de
+       colores (un enjambre) recorren el documento y
+       van dibujando cada bloque — foto, identidad,
+       botones — como si se estuviera renderizando
+       en vivo. Con botón de saltar, con casilla para
+       no volver a verla (persistida) y respeta
+       prefers-reduced-motion.
+       ========================================== */
+    (function swarmBuild(){
+      const STORAGE_KEY = 'jfd_skipBuildAnim';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const skipStored   = localStorage.getItem(STORAGE_KEY) === '1';
+
+      const items    = Array.from(document.querySelectorAll('.build-item'));
+      const cursors  = Array.from(document.querySelectorAll('.swarm-cursor'));
+      const controls = document.getElementById('buildControls');
+      const toggle   = document.getElementById('noAnimToggle');
+      const skipBtn  = document.getElementById('skipBuild');
+
+      toggle.checked = skipStored;
+
+      function showAllInstant(){
+        items.forEach(el => el.classList.add('is-in'));
+        cursors.forEach(c => { c.style.opacity = '0'; c.style.display = 'none'; });
+        document.querySelectorAll('.sketch-box').forEach(b => b.remove());
+      }
+
+      toggle.addEventListener('change', () => {
+        if (toggle.checked) localStorage.setItem(STORAGE_KEY, '1');
+        else localStorage.removeItem(STORAGE_KEY);
+      });
+      skipBtn.addEventListener('click', showAllInstant);
+
+      if (reduceMotion || skipStored) { showAllInstant(); return; }
+
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+
+      // Reparte los bloques entre los cursores (round robin) para que
+      // "trabajen" en paralelo, como un enjambre.
+      const lanes = cursors.map(() => []);
+      items.forEach((el, i) => lanes[i % cursors.length].push(el));
+
+      const sketchBoxes = cursors.map(c => {
+        const b = document.createElement('div');
+        b.className = 'sketch-box';
+        b.style.setProperty('--c', c.style.getPropertyValue('--c'));
+        document.body.appendChild(b);
+        return b;
+      });
+
+      async function runLane(cursor, box, targets){
+        for (const el of targets){
+          const r = el.getBoundingClientRect();
+          cursor.style.left = (r.left - 6) + 'px';
+          cursor.style.top  = (r.top - 4) + 'px';
+          box.style.left   = r.left + 'px';
+          box.style.top    = r.top + 'px';
+          box.style.width  = r.width + 'px';
+          box.style.height = r.height + 'px';
+          box.style.opacity = '1';
+          await wait(320);
+          el.classList.add('is-in');
+          box.style.opacity = '0';
+          await wait(90);
+        }
+      }
+
+      Promise.all(lanes.map((lane, i) => runLane(cursors[i], sketchBoxes[i], lane)))
+        .then(() => {
+          cursors.forEach(c => c.style.opacity = '0');
+          sketchBoxes.forEach(b => b.style.opacity = '0');
+          setTimeout(() => {
+            cursors.forEach(c => c.style.display = 'none');
+            sketchBoxes.forEach(b => b.remove());
+          }, 450);
+        });
+    })();
   </script>
 </body>
 </html>

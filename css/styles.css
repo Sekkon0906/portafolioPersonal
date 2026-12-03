@@ -780,3 +780,58 @@ input:focus-visible, textarea:focus-visible {
 
 /* El placeholder usa display:flex, así que [hidden] necesita ganarle */
 .preview-placeholder[hidden] { display: none !important; }
+
+/* ==========================================
+   PREFERENCIAS — tema claro/oscuro + idioma
+   ========================================== */
+.pref-toggles {
+  display: flex; align-items: center; gap: .5rem;
+  margin-left: 1.2rem;
+}
+.pref-btn {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em;
+  color: var(--gray); background: transparent;
+  border: 1px solid var(--border); padding: .35rem .6rem;
+  cursor: none; transition: all .25s;
+}
+.pref-btn:hover { border-color: var(--border2); color: var(--white); }
+
+@media (max-width: 960px) {
+  .pref-toggles { margin-left: 0; order: -1; margin-right: auto; }
+}
+
+/* ==========================================
+   TEMA CLARO
+   ========================================== */
+[data-theme="light"] {
+  --bg:      #f5f3ee;
+  --bg2:     #ece7dd;
+  --bg3:     #e2ddd0;
+  --bg4:     #d6d0bf;
+  --white:   #16140f;
+  --white2:  #433f38;
+  --gray:    #6b665d;
+  --dgray:   #a39d8f;
+  --border:  rgba(22,20,15,0.12);
+  --border2: rgba(22,20,15,0.26);
+  --glow:    0 0 36px rgba(22,20,15,0.08);
+}
+[data-theme="light"] nav { background: rgba(245,243,238,.9); }
+[data-theme="light"] .cursor-ring { border-color: rgba(22,20,15,.35); }
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(22,20,15,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,20,15,.04) 1px,transparent 1px);
+}
+[data-theme="light"] .hero-name .outline { -webkit-text-stroke-color: rgba(22,20,15,.22); }
+[data-theme="light"] .section-line { background: rgba(22,20,15,0.14); }
+[data-theme="light"] .stat-card,
+[data-theme="light"] .stack-item,
+[data-theme="light"] .teaser-card { border-color: rgba(22,20,15,0.12); }
+[data-theme="light"] .nav-links a:hover { background: rgba(22,20,15,.04); }
+[data-theme="light"] .project-preview,
+[data-theme="light"] .preview-placeholder {
+  background: repeating-linear-gradient(45deg, var(--bg4) 0px, var(--bg4) 14px, var(--bg3) 14px, var(--bg3) 28px);
+}
+[data-theme="light"] .project-deploy-badge,
+[data-theme="light"] a.project-deploy-badge { background: rgba(245,243,238,0.9); }
