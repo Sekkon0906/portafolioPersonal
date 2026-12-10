@@ -430,7 +430,7 @@ body[data-screen="boot"] .controls { visibility: hidden; }
 /* Perrita del menú, a la derecha (misma escala de píxel que el personaje) */
 .menu-dog {
   position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
-  width: calc(clamp(130px, 14vw, 190px) * 170 / 70);
+  width: calc(clamp(130px, 14vw, 190px) * 180 / 70);
   image-rendering: pixelated;
 }
 @media (max-width: 900px) { .menu-dog { display: none; } }
