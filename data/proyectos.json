@@ -12,7 +12,7 @@
       "cliente": "Develovers Group S.A.S.",
       "sinopsis": "Plataforma que organiza eventos de punta a punta: página pública por organizador, boletas con QR firmado (JWT), control de puerta con reingreso y motivos de rechazo, prellenado del registro por cédula, impresión de escarapelas, carné digital, equipos con roles, pagos con Mercado Pago y registro embebible por iframe.",
       "rol": "Análisis técnico, diseño, implementación e integración de funcionalidades con flujos de desarrollo agéntico supervisados, definiendo la arquitectura según las necesidades de crecimiento del producto.",
-      "stack": ["React 18", "Vite", "Express 5", "Supabase", "PostgreSQL", "cPanel", "GitHub Actions", "Sentry", "MCP · OAuth2", "Mercado Pago", "Turnstile", "Playwright"],
+      "stack": ["React 18", "Vite", "Express 5", "MySQL 8", "cPanel", "GitHub Actions", "Sentry", "MCP · OAuth2", "Mercado Pago", "Turnstile", "Playwright"],
       "logros": [
         "4.485 boletas en FESTECH Ibagué 2026",
         "Más de 7.000 ingresos en los 3 días",
@@ -30,7 +30,7 @@
         "Local JWT verification: more than 100,000 daily calls saved"
       ],
       "arquitectura": {
-        "resumen": "SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → PostgreSQL en Supabase (Auth, Storage, Realtime, RLS). Build en GitHub Actions publicado a una rama deploy. Antes: Vercel + Render (hasta sep. 2026).",
+        "resumen": "SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → MySQL 8 en cPanel. Autenticación propia con JWT y archivos en el propio servidor. Build en GitHub Actions publicado a una rama deploy. Antes: Vercel + Render (hasta sep. 2026) y Supabase para base, auth y archivos (hasta dic. 2026).",
         "diagrama": null
       },
       "caratula": null,
@@ -268,7 +268,7 @@
       "rol": null,
       "stack": ["Node.js", "Docker", "Supabase", "SMTP", "Render", "Microservicios"],
       "logros": [],
-      "arquitectura": { "resumen": "backend de GESTEK (clave x-gestek-key) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee eventos y destinatarios de Supabase; /healthz responde siempre para Render y /salud prueba el SMTP de verdad.", "diagrama": null },
+      "arquitectura": { "resumen": "backend de GESTEK (clave x-gestek-key) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee los eventos y destinatarios de la base de GESTEK; /healthz responde siempre para Render y /salud prueba el SMTP de verdad.", "diagrama": null },
       "caratula": null,
       "demo": null,
       "codigo": "https://github.com/Sekkon0906/microservice-mail"

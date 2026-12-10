@@ -35,7 +35,10 @@
   <p id="announce" class="sr-only" aria-live="polite"></p>
 
   <header class="hud">
-    <span class="hud-logo" aria-hidden="true">JM<span>O</span></span>
+    <div class="hud-left">
+      <span class="hud-logo" aria-hidden="true">JM<span>O</span></span>
+      <button type="button" id="hudBack" class="hud-btn hud-back"><span aria-hidden="true">◀</span> <span data-i18n="jugar.back">Volver</span></button>
+    </div>
     <div class="hud-actions">
       <button type="button" id="soundBtn" class="hud-btn" aria-pressed="false"><span data-i18n="jugar.sound">Sonido</span> <b id="soundState">OFF</b></button>
       <button type="button" id="crtBtn" class="hud-btn" aria-pressed="true">CRT <b id="crtState">ON</b></button>
@@ -53,6 +56,7 @@
   <!-- Menú principal -->
   <section id="menu" class="screen menu" hidden>
     <h1 class="logo-big" aria-label="JMO">JM<span>O</span></h1>
+    <p class="logo-sub">Hytrex Leader</p>
     <p class="menu-sub" data-i18n="jugar.menuSub">Elige una opción</p>
     <nav class="menu-list" aria-label="Menú principal">
       <button type="button" class="menu-item" data-item data-go="jugador">
