@@ -7,9 +7,10 @@ import { drawCover, theme } from './covers.js';
 // id del JSON -> prefijo de sus textos en el diccionario
 const KEY = {
   gestek: 'gestek', 'consultorio-estetico': 'consultorio', 'new-blood-premium-barf': 'barf',
-  sorteosccm: 'sorteos', atenea: 'atenea', medinero: 'medinero', devup: 'devup', wallnut: 'wallnut',
+  sorteosccm: 'sorteos', sekkon: 'sekkon', medinero: 'medinero', devup: 'devup', wallnut: 'wallnut',
   ablaze: 'ablaze', 'ardy-ia': 'ardy', coffeeops: 'coffeeops', viba: 'viba', 'gestek-mail': 'mail',
   'piel-canela-store': 'piel',
+  "atenea": 'atenea', "trackit": 'trackit', "k-crunch-pos": 'kcrunch', "andruss-pos": 'andruss', "mesarol": 'mesarol', "hytrex-landing": 'hytrex', "regalo-flor": 'flor', "taller-arquitectura": 'taller', "microservices-app": 'micro',
 };
 const SHOTS = { gestek: '../assets/previews/gestek.jpg' };
 const FILTERS = ['all', 'prod', 'ia', 'web', 'movil', 'back'];

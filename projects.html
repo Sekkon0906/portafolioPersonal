@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
   <title>Proyectos — Juan Felipe Medina</title>
-  <meta name="description" content="Experiencia y proyectos de Juan Felipe Medina: GESTEK (FESTECH Ibagué 2026), Consultorio Estético, New Blood Premium BARF, SorteosCCM, Atenea, MeDinero, DevUP y más, con su arquitectura y enlaces." />
+  <meta name="description" content="Experiencia y proyectos de Juan Felipe Medina: GESTEK (FESTECH Ibagué 2026), Consultorio Estético, New Blood Premium BARF, SorteosCCM, Sekkon, Atenea, MeDinero, DevUP y más, con su arquitectura y enlaces." />
   <meta name="author" content="Juan Felipe Medina Orjuela" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Juan Felipe Medina — Full-Stack Developer &amp; Co-founder de Hytrex" />
-  <meta property="og:description" content="Experiencia y proyectos de Juan Felipe Medina: GESTEK (FESTECH Ibagué 2026), Consultorio Estético, New Blood Premium BARF, SorteosCCM, Atenea, MeDinero, DevUP y más, con su arquitectura y enlaces." />
+  <meta property="og:description" content="Experiencia y proyectos de Juan Felipe Medina: GESTEK (FESTECH Ibagué 2026), Consultorio Estético, New Blood Premium BARF, SorteosCCM, Sekkon, Atenea, MeDinero, DevUP y más, con su arquitectura y enlaces." />
   <meta property="og:url" content="https://portafoliojmo.vercel.app/projects.html" />
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -562,7 +562,7 @@
         </div>
       </div>
 
-      <!-- ═══ PRJ 005 — Atenea ═══ -->
+      <!-- ═══ PRJ 005 — Sekkon ═══ -->
       <div class="project-card reveal" data-tags="ia">
         <div class="project-preview">
           <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
@@ -570,21 +570,21 @@
             <span class="preview-placeholder-label">Microservicio de IA · Repo privado</span>
           </div>
           <span class="project-deploy-badge no-deploy-badge">
-            <span class="deploy-dot"></span><span data-i18n="projects.atenea.noDeploy">Sin URL pública</span>
+            <span class="deploy-dot"></span><span data-i18n="projects.sekkon.noDeploy">Sin URL pública</span>
           </span>
         </div>
         <div class="project-body">
-          <div class="project-id" data-i18n="projects.atenea.id">PRJ — 005 · Node.js · TypeScript · 2026</div>
-          <span class="status status-dev" data-i18n="projects.atenea.status">Repo privado · Primer cliente: MeDinero</span>
-          <h3 class="project-title" data-i18n="projects.atenea.title">Atenea — Microservicio de agentes de IA para cualquier negocio</h3>
-          <p class="project-desc" data-i18n-html="projects.atenea.desc">
+          <div class="project-id" data-i18n="projects.sekkon.id">PRJ — 005 · Node.js · TypeScript · 2026</div>
+          <span class="status status-dev" data-i18n="projects.sekkon.status">Repo privado · Primer cliente: MeDinero</span>
+          <h3 class="project-title" data-i18n="projects.sekkon.title">Sekkon — Microservicio de agentes de IA para cualquier negocio</h3>
+          <p class="project-desc" data-i18n-html="projects.sekkon.desc">
             Asistente conversacional que se adapta a cada negocio: la app cliente define perfil,
             contexto y herramientas, y el agente las ejecuta por <strong>webhook firmado con HMAC</strong>,
             sin tocar la base del negocio. Modelo de respaldo, notas de voz con Whisper, cupo de
             tokens por cliente, historial por usuario y panel para elegir modelo y apariencia.
             Primer cliente: <strong>MeDinero</strong>.
           </p>
-          <p class="project-arch" data-i18n-html="projects.atenea.arch">
+          <p class="project-arch" data-i18n-html="projects.sekkon.arch">
             <b>Arquitectura:</b> app cliente (perfil, contexto y herramientas, con su API key) → API Hono <code>/v1/conversar</code> en Railway → modelo (Groq por defecto, Ollama o Claude) → webhook firmado con HMAC hacia la app cliente. Un PostgreSQL opcional guarda clientes, llaves, cupo de tokens y auditoría; las notas de voz se transcriben con Whisper en Groq y hay un panel de administración propio.
           </p>
           <div class="project-tags">
@@ -601,7 +601,7 @@
           </div>
           <div class="project-footer">
             <div class="project-links">
-              <span class="no-link-badge" data-i18n="projects.atenea.noLink">Repositorio privado · Sin URL pública</span>
+              <span class="no-link-badge" data-i18n="projects.sekkon.noLink">Repositorio privado · Sin URL pública</span>
             </div>
           </div>
         </div>
@@ -620,16 +620,16 @@
         </div>
         <div class="project-body">
           <div class="project-id" data-i18n="projects.medinero.id">PRJ — 006 · Next.js 15 · PWA · 2026</div>
-          <span class="status status-dev" data-i18n="projects.medinero.status">Repo privado · Asistente sobre Atenea</span>
+          <span class="status status-dev" data-i18n="projects.medinero.status">Repo privado · Asistente sobre Sekkon</span>
           <h3 class="project-title" data-i18n="projects.medinero.title">MeDinero — App de finanzas personales con asistente de IA</h3>
           <p class="project-desc" data-i18n-html="projects.medinero.desc">
             PWA para iPhone que registra gastos por voz (Siri), a mano, con foto del recibo y desde
             los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y
             lee desprendibles de nómina. Aislamiento por usuario con <strong>RLS</strong>. Asistente
-            con voz y <strong>avatar 3D</strong> sobre Atenea.
+            con voz y <strong>avatar 3D</strong> sobre Sekkon.
           </p>
           <p class="project-arch" data-i18n-html="projects.medinero.arch">
-            <b>Arquitectura:</b> PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Atenea y vuelve por webhook HMAC a <code>/api/herramientas</code>; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.
+            <b>Arquitectura:</b> PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Sekkon y vuelve por webhook HMAC a <code>/api/herramientas</code>; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.
           </p>
           <div class="project-tags">
             <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
@@ -990,6 +990,340 @@
           <div class="project-footer">
             <div class="project-links">
               <a href="https://github.com/Sekkon0906/pielCanelaStore" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 015 — Atenea ═══ -->
+      <div class="project-card reveal" data-tags="ia">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">◉</span>
+            <span class="preview-placeholder-label">App de escritorio · Repo privado</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.atenea.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.atenea.id">PRJ — 015 · Electron · TypeScript · Ollama · 2026</div>
+          <span class="status status-dev" data-i18n="projects.atenea.status">Repo privado · En desarrollo</span>
+          <h3 class="project-title" data-i18n="projects.atenea.title">Atenea — Asistente personal de IA en tu PC</h3>
+          <p class="project-desc" data-i18n-html="projects.atenea.desc">
+            Asistente de escritorio que corre en local: conversa por voz, abre tu entorno de trabajo, lleva agenda y sprints y delega tareas a agentes de código como Claude Code o Codex. El modelo corre en la propia máquina con <strong>Ollama</strong>, y la voz con Whisper y Piper.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.atenea.arch">
+            <b>Arquitectura:</b> voz (Whisper) → ventana Electron con el orbe → servidor local de Atenea → Ollama (gemma). Un proceso de voz aparte en Python (Whisper y Piper) y sus «manos» (apps, git, bóveda y agentes) envían paneles en vivo por SSE.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Electron</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Ollama</span>
+            <span class="project-tag">Whisper</span>
+            <span class="project-tag">Piper</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">SSE</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="no-link-badge" data-i18n="projects.atenea.noLink">Repositorio privado · App de escritorio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 016 — TrackIt ═══ -->
+      <div class="project-card reveal" data-tags="dev">
+        <div class="project-preview">
+          <div class="preview-placeholder">
+            <span class="preview-placeholder-icon">▦</span>
+            <span class="preview-placeholder-label">Calendario · trackit-sage-eta.vercel.app</span>
+          </div>
+          <a href="https://trackit-sage-eta.vercel.app" target="_blank" rel="noopener" class="project-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.trackit.badge">Desplegado</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.trackit.id">PRJ — 016 · Next.js 15 · PostgreSQL · 2026</div>
+          <span class="status status-live" data-i18n="projects.trackit.status">Repo privado · Desplegado</span>
+          <h3 class="project-title" data-i18n="projects.trackit.title">TrackIt — Calendario y registro de tiempo</h3>
+          <p class="project-desc" data-i18n-html="projects.trackit.desc">
+            Calendario privado para planear el día y la semana, reunir las actividades de DevUP y registrar el tiempo por área. Las actividades se agregan escribiendo o dictando en español, en <strong>lenguaje natural</strong>.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.trackit.arch">
+            <b>Arquitectura:</b> navegador → Next.js 15 (App Router) → intérprete de lenguaje natural → PostgreSQL con RLS. Acceso por enlace mágico de un solo uso (15 min), sesión de 30 días y eventos recurrentes con rrule; desplegado en Vercel.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js 15</span>
+            <span class="project-tag">React 19</span>
+            <span class="project-tag">Tailwind 4</span>
+            <span class="project-tag">PostgreSQL · RLS</span>
+            <span class="project-tag">rrule</span>
+            <span class="project-tag">Vercel</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://trackit-sage-eta.vercel.app" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 017 — K-Crunch POS ═══ -->
+      <div class="project-card reveal" data-tags="prod">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">▣</span>
+            <span class="preview-placeholder-label">Punto de venta · Uso interno</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.kcrunch.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.kcrunch.id">PRJ — 017 · Node.js · PostgreSQL · PWA · 2026</div>
+          <span class="status status-live" data-i18n="projects.kcrunch.status">En producción · Repo privado</span>
+          <h3 class="project-title" data-i18n="projects.kcrunch.title">K-Crunch POS — Caja, cocina e inventario</h3>
+          <p class="project-desc" data-i18n-html="projects.kcrunch.desc">
+            Punto de venta en producción para K-Crunch: pedidos, cocina, caja, inventario y turnos, con ingreso por PIN según el rol. <strong>Sigue funcionando sin internet</strong>: los pedidos quedan en cola en el navegador y se envían cuando vuelve la conexión.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.kcrunch.arch">
+            <b>Arquitectura:</b> PWA (caja y cocina) → API Express → PostgreSQL → respaldo diario. Cola sin conexión en el navegador que reintenta lo pendiente; corre en Docker sobre Railway.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Node.js 22</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">PostgreSQL</span>
+            <span class="project-tag">PWA</span>
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Railway</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="no-link-badge" data-i18n="projects.kcrunch.noLink">Repositorio privado · Uso interno del cliente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 018 — Andruss POS ═══ -->
+      <div class="project-card reveal" data-tags="dev">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">◍</span>
+            <span class="preview-placeholder-label">Punto de venta · Repo privado</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.andruss.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.andruss.id">PRJ — 018 · Node.js · Express · PostgreSQL · 2026</div>
+          <span class="status status-dev" data-i18n="projects.andruss.status">Repo privado · Para un cliente</span>
+          <h3 class="project-title" data-i18n="projects.andruss.title">Andruss POS — Punto de venta de pizzería</h3>
+          <p class="project-desc" data-i18n-html="projects.andruss.desc">
+            Punto de venta para la Pizzería Andruss con vistas para meseros, cocina y administración: salón por mesas, <strong>comandas en vivo</strong> en la cocina, inventario, un QR para que el cliente deje su opinión y exportación a Excel y PDF.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.andruss.arch">
+            <b>Arquitectura:</b> mesero → API Express (valida rol y PIN) → cocina (avisos en vivo) → PostgreSQL. En local usa PGlite y en la nube PostgreSQL en Railway.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">PostgreSQL</span>
+            <span class="project-tag">PGlite</span>
+            <span class="project-tag">Railway</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="no-link-badge" data-i18n="projects.andruss.noLink">Repositorio privado · Sin URL pública</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 019 — MesaRol ═══ -->
+      <div class="project-card reveal" data-tags="dev">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">⚄</span>
+            <span class="preview-placeholder-label">Juego 3D · Demo local</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.mesarol.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.mesarol.id">PRJ — 019 · Java 21 · Spring Boot · Keycloak · 2026</div>
+          <span class="status status-dev" data-i18n="projects.mesarol.status">Público · Proyecto académico</span>
+          <h3 class="project-title" data-i18n="projects.mesarol.title">MesaRol — Taberna 3D para partidas de rol</h3>
+          <p class="project-desc" data-i18n-html="projects.mesarol.desc">
+            Taberna en 3D donde la directora de juego publica partidas y los jugadores reservan su cupo; incluye un encuentro táctico por turnos para practicar. Inicio de sesión con <strong>Keycloak</strong> y despliegue preparado para Docker Compose y Kubernetes con CI/CD.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.mesarol.arch">
+            <b>Arquitectura:</b> navegador (escena 3D) → API Spring Boot (Java 21) → Keycloak (OIDC) → base de datos. Manifiestos de Kubernetes, Docker Compose y CI en GitHub Actions.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Java 21</span>
+            <span class="project-tag">Spring Boot</span>
+            <span class="project-tag">Keycloak</span>
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Kubernetes</span>
+            <span class="project-tag">GitHub Actions</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Sekkon0906/dungeonAndDragons" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 020 — Hytrex ═══ -->
+      <div class="project-card reveal" data-tags="prod">
+        <div class="project-preview">
+          <div class="preview-placeholder">
+            <span class="preview-placeholder-icon">◆</span>
+            <span class="preview-placeholder-label">Landing · hytrex-landing.vercel.app</span>
+          </div>
+          <a href="https://hytrex-landing.vercel.app" target="_blank" rel="noopener" class="project-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.hytrex.badge">Desplegado</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.hytrex.id">PRJ — 020 · Next.js 16 · React 19 · 2026</div>
+          <span class="status status-live" data-i18n="projects.hytrex.status">Público · En línea</span>
+          <h3 class="project-title" data-i18n="projects.hytrex.title">Hytrex — Landing del estudio</h3>
+          <p class="project-desc" data-i18n-html="projects.hytrex.desc">
+            Sitio de <strong>Hytrex</strong>, el estudio de ingeniería digital que cofundé: portada con el orbe de la marca animado, un pasillo con el equipo y una ficha por integrante.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.hytrex.arch">
+            <b>Arquitectura:</b> portada → pasillo del equipo → ficha de cada integrante. Next.js 16 con React 19 y animaciones con motion, desplegado en Vercel.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js 16</span>
+            <span class="project-tag">React 19</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Tailwind 4</span>
+            <span class="project-tag">motion</span>
+            <span class="project-tag">Vercel</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://hytrex-landing.vercel.app" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
+              <div class="project-link-sep"></div>
+              <a href="https://github.com/Sekkon0906/Hytrex-landing" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 021 — Regalo Flor ═══ -->
+      <div class="project-card reveal" data-tags="prod">
+        <div class="project-preview">
+          <div class="preview-placeholder">
+            <span class="preview-placeholder-icon">✿</span>
+            <span class="preview-placeholder-label">Página 3D · regalo-flor.vercel.app</span>
+          </div>
+          <a href="https://regalo-flor.vercel.app" target="_blank" rel="noopener" class="project-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.flor.badge">Desplegado</span>
+          </a>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.flor.id">PRJ — 021 · HTML · CSS · JavaScript · 2026</div>
+          <span class="status status-live" data-i18n="projects.flor.status">Público · En línea</span>
+          <h3 class="project-title" data-i18n="projects.flor.title">Regalo Flor — Girasoles en 3D</h3>
+          <p class="project-desc" data-i18n-html="projects.flor.desc">
+            Página de regalo de cumpleaños: un campo de girasoles en 3D, un guion que se cuenta paso a paso y un minijuego para sembrar recuerdos en orden. Todo el contenido se cambia desde <strong>un solo archivo de configuración</strong>.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.flor.arch">
+            <b>Arquitectura:</b> bienvenida → guion → minijuego → felicitación. HTML, CSS y JavaScript sin frameworks, en Vercel.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">3D</span>
+            <span class="project-tag">Vercel</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://regalo-flor.vercel.app" target="_blank" rel="noopener" class="project-link" data-i18n="projects.liveDemo">↗ Ver en vivo</a>
+              <div class="project-link-sep"></div>
+              <a href="https://github.com/Sekkon0906/regaloFlor" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 022 — Taller de Arquitectura ═══ -->
+      <div class="project-card reveal" data-tags="dev">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">⌗</span>
+            <span class="preview-placeholder-label">API REST · Académico</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.taller.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.taller.id">PRJ — 022 · Node.js · Express 5 · MongoDB · 2026</div>
+          <span class="status status-dev" data-i18n="projects.taller.status">Público · Académico</span>
+          <h3 class="project-title" data-i18n="projects.taller.title">Taller de Arquitectura — API con Clean Architecture</h3>
+          <p class="project-desc" data-i18n-html="projects.taller.desc">
+            Taller de clase: API de ejemplo para manejar puntos de juego (Riot Points y Radianite) separando controladores, casos de uso y repositorios según <em>Clean Architecture</em>.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.taller.arch">
+            <b>Arquitectura:</b> controlador → caso de uso → repositorio → MongoDB. Express 5 con Mongoose.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Express 5</span>
+            <span class="project-tag">MongoDB · Mongoose</span>
+            <span class="project-tag">Clean Architecture</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Sekkon0906/TallerArquitectura" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRJ 023 — Microservices App ═══ -->
+      <div class="project-card reveal" data-tags="dev">
+        <div class="project-preview">
+          <div class="preview-placeholder" style="background:repeating-linear-gradient(45deg,var(--bg4) 0px,var(--bg4) 14px,#1a0f0f 14px,#1a0f0f 28px);">
+            <span class="preview-placeholder-icon" style="opacity:.2;">⧉</span>
+            <span class="preview-placeholder-label">Microservicios · Académico</span>
+          </div>
+          <span class="project-deploy-badge no-deploy-badge">
+            <span class="deploy-dot"></span><span data-i18n="projects.micro.noDeploy">Sin URL pública</span>
+          </span>
+        </div>
+        <div class="project-body">
+          <div class="project-id" data-i18n="projects.micro.id">PRJ — 023 · Python · Flask · PostgreSQL · 2025</div>
+          <span class="status status-dev" data-i18n="projects.micro.status">Público · Académico</span>
+          <h3 class="project-title" data-i18n="projects.micro.title">Microservices App — Usuarios y pedidos</h3>
+          <p class="project-desc" data-i18n-html="projects.micro.desc">
+            Trabajo académico: dos microservicios, usuarios con JWT y pedidos, cada uno con su propia interfaz web y su base de datos, orquestados con <strong>Docker Compose</strong> y <strong>Kubernetes</strong>.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.micro.arch">
+            <b>Arquitectura:</b> interfaz Jinja → servicio de usuarios o de pedidos (Flask) → PostgreSQL. Docker Compose en local y manifiestos de Kubernetes.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Flask</span>
+            <span class="project-tag">Jinja2</span>
+            <span class="project-tag">PostgreSQL</span>
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Kubernetes</span>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/Sekkon0906/microservices-app" target="_blank" rel="noopener" class="project-link" data-i18n="projects.github">↗ GitHub</a>
             </div>
           </div>
         </div>
