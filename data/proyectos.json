@@ -386,36 +386,6 @@
       "nota": "Repositorio privado · Uso interno del cliente"
     },
     {
-      "id": "andruss-pos",
-      "titulo": "Andruss POS — Punto de venta de pizzería",
-      "grupo": "proyecto",
-      "genero": [
-        "Web",
-        "POS"
-      ],
-      "estado": "Repo privado · Para un cliente",
-      "anio": "2026",
-      "cliente": null,
-      "sinopsis": "Punto de venta para la Pizzería Andruss con vistas para meseros, cocina y administración: salón por mesas, comandas en vivo en la cocina, inventario, un QR para que el cliente deje su opinión y exportación a Excel y PDF.",
-      "rol": null,
-      "stack": [
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "PGlite",
-        "Railway"
-      ],
-      "logros": [],
-      "arquitectura": {
-        "resumen": "mesero → API Express (valida rol y PIN) → cocina (avisos en vivo) → PostgreSQL. En local usa PGlite y en la nube PostgreSQL en Railway.",
-        "diagrama": null
-      },
-      "caratula": null,
-      "demo": null,
-      "codigo": null,
-      "nota": "Repositorio privado · Sin URL pública"
-    },
-    {
       "id": "mesarol",
       "titulo": "MesaRol — Taberna 3D para partidas de rol",
       "grupo": "proyecto",
@@ -477,36 +447,6 @@
       "codigo": "https://github.com/Sekkon0906/Hytrex-landing"
     },
     {
-      "id": "regalo-flor",
-      "titulo": "Regalo Flor — Girasoles en 3D",
-      "grupo": "proyecto",
-      "genero": [
-        "Producción",
-        "Web",
-        "Creativo"
-      ],
-      "estado": "Público · En línea",
-      "anio": "2026",
-      "cliente": null,
-      "sinopsis": "Página de regalo de cumpleaños: un campo de girasoles en 3D, un guion que se cuenta paso a paso y un minijuego para sembrar recuerdos en orden. Todo el contenido se cambia desde un solo archivo de configuración.",
-      "rol": null,
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "3D",
-        "Vercel"
-      ],
-      "logros": [],
-      "arquitectura": {
-        "resumen": "bienvenida → guion → minijuego → felicitación. HTML, CSS y JavaScript sin frameworks, en Vercel.",
-        "diagrama": null
-      },
-      "caratula": null,
-      "demo": "https://regalo-flor.vercel.app",
-      "codigo": "https://github.com/Sekkon0906/regaloFlor"
-    },
-    {
       "id": "taller-arquitectura",
       "titulo": "Taller de Arquitectura — API con Clean Architecture",
       "grupo": "proyecto",
@@ -563,6 +503,34 @@
       "caratula": null,
       "demo": null,
       "codigo": "https://github.com/Sekkon0906/microservices-app"
+    },
+    {
+      "id": "thinkin",
+      "titulo": "Thinkin — App de estudio con repaso espaciado",
+      "grupo": "proyecto",
+      "genero": [
+        "Web",
+        "Productividad"
+      ],
+      "estado": "Planteamiento · Sin código aún",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Planteamiento de una app de estudio: notas por materia enlazadas entre sí, tarjetas con repaso espaciado (SM-2) y seguimiento de cursos y certificaciones. Está pensada como parte del ecosistema de TrackIt; por ahora es solo el plan.",
+      "rol": null,
+      "stack": [
+        "Planteamiento",
+        "SM-2",
+        "TrackIt"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "notas por materia → tarjetas de repaso → algoritmo SM-2 → TrackIt. Arquitectura prevista; el stack aún está por definir.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": null,
+      "nota": "Repositorio privado · En planteamiento"
     }
   ]
 }
