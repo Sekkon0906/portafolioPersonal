@@ -386,6 +386,7 @@ window.I18N = {
     "jugar.p.l.es": "Español",
     "jugar.p.l.en": "Inglés",
     "jugar.p.l.native": "Nativo",
+    "jugar.hello": "¡Hola!",
     'jugar.fast': 'Ir a la versión rápida',
     'jugar.back': 'Volver'
   },
@@ -764,6 +765,7 @@ window.I18N = {
     "jugar.p.l.es": "Spanish",
     "jugar.p.l.en": "English",
     "jugar.p.l.native": "Native",
+    "jugar.hello": "Hi!",
     'jugar.fast': 'Go to the fast version',
     'jugar.back': 'Back'
   }

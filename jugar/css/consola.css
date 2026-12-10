@@ -158,12 +158,12 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 .slot.is-sel .slot-n { color: var(--green); }
 
 /* ---- Personaje ---- */
-.hero { image-rendering: pixelated; aspect-ratio: 40 / 58; display: block; }
-.hero.big { width: clamp(160px, 22vw, 240px); }
-.hero.mid { width: clamp(96px, 14vw, 140px); }
+.hero { image-rendering: pixelated; aspect-ratio: 70 / 158; display: block; }
+.hero.big { width: clamp(130px, 14vw, 180px); }
+.hero.mid { width: clamp(84px, 10vw, 118px); }
 .menu-hero {
   position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
-  width: clamp(140px, 17vw, 220px);
+  width: clamp(130px, 14vw, 190px);
 }
 .screen.entering .hero { animation: hop .55s steps(6) both; }
 @keyframes hop {
@@ -172,9 +172,22 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
   100% { transform: translateY(0); }
 }
 @media (max-width: 900px) { .menu-hero { display: none; } }
+.hero-wrap { position: relative; display: grid; justify-items: center; }
+.bubble {
+  position: absolute; top: -.2rem; left: calc(50% + 2.2rem); white-space: nowrap;
+  font-family: var(--pixel); font-size: .55rem; color: #0b0b0b; background: var(--ink);
+  padding: .5rem .6rem;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+  animation: bubble 2.4s steps(1) infinite;
+}
+.bubble::after {
+  content: ''; position: absolute; left: -3px; bottom: -9px; width: 6px; height: 6px;
+  background: var(--ink); box-shadow: -3px 3px 0 0 var(--ink);
+}
+@keyframes bubble { 0%, 8% { opacity: 0; transform: translateY(4px); } 10%, 80% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; } }
 
 /* ---- Ficha de jugador ---- */
-.player { align-content: start; overflow-y: auto; padding-top: 4.6rem; }
+.player { align-content: start; overflow-y: auto; padding-top: 4.6rem; padding-bottom: 6.5rem; }
 .card {
   display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
   width: min(980px, 100%); text-align: left;
@@ -245,7 +258,7 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 @media (max-width: 760px) {
   .card { grid-template-columns: 1fr; gap: 1.4rem; }
   .card-hero { grid-template-columns: auto 1fr; align-items: center; }
-  .hero.big { width: 120px; }
+  .hero.big { width: 104px; }
   .stats li { grid-template-columns: 1fr; gap: .4rem; }
   .item { grid-template-columns: auto 1fr; }
   .rarity, .verify { grid-column: 2; justify-self: start; }
@@ -255,7 +268,8 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 .controls {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap;
-  padding: 1rem; font-family: var(--pixel); font-size: .5rem; color: var(--dim);
+  padding: 1.4rem 1rem 1rem; font-family: var(--pixel); font-size: .5rem; color: var(--dim);
+  background: linear-gradient(to top, rgba(7,7,13,.96) 55%, transparent);
 }
 body[data-screen="boot"] .controls { visibility: hidden; }
 .controls kbd {
