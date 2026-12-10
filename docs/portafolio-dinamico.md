@@ -33,7 +33,7 @@ La versión dinámica nunca es obligatoria: siempre hay un botón "Ir a la versi
    - **Portada y sinopsis** (qué problema resuelve y para quién).
    - **Mapa del nivel:** el diagrama de arquitectura en SVG animado (cliente → API → base de datos → servicios externos), con cada pieza explicada al pasar el cursor o tocarla.
    - **Requisitos del sistema:** el stack.
-   - **Logros:** cifras reales (por ejemplo, FESTECH: 4.485 boletas y 3.334 ingresos).
+   - **Logros:** cifras reales (por ejemplo, FESTECH: 4.485 boletas y más de 7.000 ingresos).
    - **Capturas o tráiler:** imágenes o GIF.
    - **Botones:** *Jugar* (demo en vivo, si existe), *Código* (GitHub, si es público), *Volver*.
 5. **Contacto:** "Guardar partida": correo, LinkedIn, GitHub y descarga del CV.
@@ -70,7 +70,7 @@ Un solo archivo `data/proyectos.json` alimenta las dos versiones (estática y di
   "anio": "2026",
   "sinopsis": "…",
   "stack": ["React", "Express", "PostgreSQL", "GitHub Actions"],
-  "logros": ["4.485 boletas", "3.334 ingresos"],
+  "logros": ["4.485 boletas", "más de 7.000 ingresos"],
   "arquitectura": "diagramas/gestek.svg",
   "caratula": "caratulas/gestek.png",
   "demo": "https://…",
