@@ -139,18 +139,24 @@
     </div>
   </section>
 
-  <!-- Biblioteca (Fase 4) -->
-  <section id="biblioteca" class="screen sub" hidden>
-    <h2 class="sub-title" data-i18n="jugar.opt.library">Biblioteca</h2>
-    <canvas class="hero mid" data-hero="type" aria-hidden="true"></canvas>
-    <div class="panel">
-      <p class="panel-text" data-i18n="jugar.soon.library">Cada proyecto será un juego con su carátula, su mapa de arquitectura y sus logros. Mientras tanto, la lista completa está en la versión rápida.</p>
-      <div class="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <!-- Biblioteca: cada proyecto es un juego -->
+  <section id="biblioteca" class="screen sub library" hidden>
+    <div class="lib-grid-view">
+      <div class="lib-head">
+        <canvas class="hero mid" data-hero="type" aria-hidden="true"></canvas>
+        <div>
+          <h2 class="sub-title" data-i18n="jugar.opt.library">Biblioteca</h2>
+          <p class="lib-count menu-sub"></p>
+        </div>
+      </div>
+      <div class="lib-filters" role="toolbar"></div>
+      <ul class="games"></ul>
+      <div class="sub-actions">
+        <a class="pix-btn ghost" href="../projects.html" data-item data-i18n="jugar.goProjects">Ver proyectos ↗</a>
+        <button type="button" class="pix-btn ghost" data-item data-back data-i18n="jugar.back">Volver</button>
+      </div>
     </div>
-    <div class="sub-actions">
-      <a class="pix-btn" href="../projects.html" data-item data-i18n="jugar.goProjects">Ver proyectos ↗</a>
-      <button type="button" class="pix-btn ghost" data-item data-back data-i18n="jugar.back">Volver</button>
-    </div>
+    <article class="lib-detail" hidden></article>
   </section>
 
   <!-- Contacto: Guardar partida -->
