@@ -90,9 +90,14 @@ function back() {
 }
 
 /* Ratón y toque: pasar por encima selecciona; clic/tap activa */
-document.querySelectorAll('[data-item]').forEach(el => {
-  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(el); });
-  el.addEventListener('focus', () => items().forEach(i => i.classList.toggle('is-sel', i === el)));
+// Delegado: también vale para lo que se genera después (medallas, juegos)
+document.addEventListener('pointerover', e => {
+  const el = e.target.closest('[data-item]');
+  if (el && e.pointerType === 'mouse' && !el.classList.contains('is-sel')) select(el);
+});
+document.addEventListener('focusin', e => {
+  const el = e.target.closest('[data-item]');
+  if (el) items().forEach(i => i.classList.toggle('is-sel', i === el));
 });
 document.querySelectorAll('[data-go]').forEach(el => {
   el.addEventListener('click', () => { sound.select(); show(el.dataset.go); });

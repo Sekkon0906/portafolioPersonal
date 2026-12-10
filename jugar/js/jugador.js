@@ -1,6 +1,48 @@
 /* Ficha de jugador: nivel = años construyendo productos (desde 2023),
-   pestañas y barras de atributos que se llenan por bloques. */
+   pestañas, barras de atributos que se llenan por bloques y medallas. */
+import { MEDALLAS } from './medallas.js';
+
 const START = new Date('2023-01-01T00:00:00');
+const RARITY_ORDER = ['legend', 'epic', 'rare', 'common'];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function paintMedals() {
+  const d = dict();
+  const lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
+  const rarity = r => d['jugar.p.r.' + r] || r;
+  const list = document.getElementById('medals');
+  const count = r => MEDALLAS.filter(m => m.r === r).length;
+
+  const cards = [...MEDALLAS]
+    .sort((a, b) => RARITY_ORDER.indexOf(a.r) - RARITY_ORDER.indexOf(b.r))
+    .map(m => {
+      const meta = [m.d && m.d[lang], m.h].filter(Boolean).join(' · ');
+      const body =
+        `<span class="medal-art" aria-hidden="true"><i class="ribbon"></i><b class="coin">${esc(m.coin)}</b></span>` +
+        `<span class="item-main"><b>${esc(m.t)}</b><small>${esc(m.by)}</small>${meta ? `<small>${esc(meta)}</small>` : ''}</span>` +
+        `<span class="rarity">${esc(rarity(m.r))}</span>`;
+      const inner = m.url
+        ? `<a class="medal-link" data-item href="${esc(m.url)}" target="_blank" rel="noopener" aria-label="${esc(m.t)} — ${esc(d['jugar.p.verify'] || 'Verificar')}">${body}<span class="verify">${esc(d['jugar.p.verify'] || 'Verificar ↗')}</span></a>`
+        : `<span class="medal-link" data-item tabindex="0">${body}</span>`;
+      return `<li class="medal ${m.r}">${inner}</li>`;
+    });
+
+  // Ranura legendaria bloqueada: todavía no hay ninguna
+  cards.unshift(
+    `<li class="medal legend locked"><span class="medal-link" data-item tabindex="0">` +
+    `<span class="medal-art" aria-hidden="true"><i class="ribbon"></i><b class="coin">?</b></span>` +
+    `<span class="item-main"><b>???</b><small>${esc(d['jugar.p.locked'] || 'Bloqueada')}</small></span>` +
+    `<span class="rarity">${esc(rarity('legend'))}</span></span></li>`);
+
+  list.innerHTML = cards.join('');
+  document.getElementById('medalSum').textContent =
+    `${MEDALLAS.length} ${d['jugar.p.sum.total'] || 'medallas'} · ` +
+    `${count('epic')} ${d['jugar.p.sum.epic'] || 'épicas'} · ` +
+    `${count('rare')} ${d['jugar.p.sum.rare'] || 'raras'} · ` +
+    `${count('common')} ${d['jugar.p.sum.common'] || 'comunes'} · ` +
+    `0 ${d['jugar.p.sum.legend'] || 'legendarias'}`;
+}
 const SEGMENTS = 10;
 
 const dict = () => {
@@ -76,8 +118,9 @@ export function initJugador({ onMove }) {
     onMove(next);
   });
 
-  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', paintLevel));
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => { paintLevel(); paintMedals(); }));
   paintLevel();
+  paintMedals();
 
   return {
     enter() {
