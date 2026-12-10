@@ -2,6 +2,7 @@ import { sound } from './audio.js';
 import { runBoot } from './boot.js';
 import { startBackground } from './background.js';
 import { startHeroes } from './sprite.js';
+import { startPerrita } from './perrita.js';
 import { initJugador } from './jugador.js';
 import { initBiblioteca } from './biblioteca.js';
 
@@ -170,6 +171,7 @@ addEventListener('popstate', () => show(location.hash.slice(1) || 'menu', { from
 
 /* ---------- Arranque ---------- */
 const heroes = startHeroes({ reduced });
+startPerrita({ reduced });
 const jugador = initJugador({ onMove: el => select(el) });
 const biblioteca = initBiblioteca({
   reduced,

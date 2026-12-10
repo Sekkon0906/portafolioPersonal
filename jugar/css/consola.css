@@ -180,7 +180,7 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 .hero.big { width: clamp(130px, 14vw, 180px); }
 .hero.mid { width: clamp(84px, 10vw, 118px); }
 .menu-hero {
-  position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
+  position: absolute; left: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
   width: clamp(130px, 14vw, 190px);
 }
 .screen.entering .hero { animation: hop .55s steps(6) both; }
@@ -426,3 +426,11 @@ body[data-screen="boot"] .controls { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Perrita del menú, a la derecha (misma escala de píxel que el personaje) */
+.menu-dog {
+  position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
+  width: calc(clamp(130px, 14vw, 190px) * 150 / 70);
+  image-rendering: pixelated;
+}
+@media (max-width: 900px) { .menu-dog { display: none; } }
