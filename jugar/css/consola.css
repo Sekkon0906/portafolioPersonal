@@ -180,7 +180,7 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 .hero.big { width: clamp(130px, 14vw, 180px); }
 .hero.mid { width: clamp(84px, 10vw, 118px); }
 .menu-hero {
-  position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
+  position: absolute; left: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
   width: clamp(130px, 14vw, 190px);
 }
 .screen.entering .hero { animation: hop .55s steps(6) both; }
