@@ -43,6 +43,11 @@ export const sound = {
   move()   { tone(660, 0.05, { vol: 0.035 }); },
   select() { tone(520, 0.06); tone(1040, 0.09, { at: 0.06 }); },
   back()   { tone(440, 0.1, { slide: 0.5, vol: 0.04 }); },
+  tab()    { tone(880, 0.04, { vol: 0.03, type: 'triangle' }); tone(1320, 0.05, { at: 0.04, vol: 0.03, type: 'triangle' }); },
+  open() {
+    [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.08, { at: i * 0.05, vol: 0.04 }));
+    tone(1046.5, 0.22, { at: 0.2, type: 'triangle', vol: 0.045 });
+  },
   chime() {
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.12, { at: i * 0.09, vol: 0.045 }));
     tone(1046.5, 0.5, { at: 0.36, type: 'triangle', vol: 0.05 });
