@@ -4,8 +4,9 @@
  *   npm i -D playwright && npx playwright install chromium
  *   node scripts/capturar-previews.mjs
  *
- * Escribe JPEG en assets/previews/. Las tarjetas recortan a 16/9 con
- * object-position:top, así que lo que importa es la parte de arriba.
+ * Escribe JPEG en assets/previews/. La captura es alta (hasta MAX px):
+ * la tarjeta la muestra como ventana de navegador y la recorre al pasar
+ * el mouse, así que conviene incluir varias secciones del sitio.
  *
  * Para capturar otro sitio sin tocar este archivo:
  *   node scripts/capturar-previews.mjs sorteosccm.jpg=https://ejemplo.com
@@ -19,14 +20,14 @@ import { fileURLToPath } from 'node:url';
 const RAIZ    = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DESTINO = resolve(RAIZ, 'assets/previews');
 
-/* 2x de los 680x382 que se muestran en la tarjeta */
-const ANCHO  = 1360;
-const ALTO   = 765;
-const CALIDAD = 80;
+const ANCHO   = 1280;
+const ALTO    = 800;
+const MAX     = 2600;
+const CALIDAD = 72;
 
 const OBJETIVOS = {
-  'gestek.jpg':      'https://gestor-eventos-frontend.vercel.app/',
-  'consultorio.jpg': 'https://consultorio-estetico-vm.vercel.app/',
+  'gestek.jpg':      'https://gestekeventost.dpdns.org/',
+  'consultorio.jpg': 'https://dravanessamedina.com/',
   'sorteosccm.jpg':  'https://caballoscolombianosymas.com/',
 };
 
@@ -64,8 +65,19 @@ for (const [archivo, url] of Object.entries(OBJETIVOS)) {
     }).catch(() => {});
     await pagina.waitForTimeout(600);
 
+    /* Recorre la página para disparar lazy-load y animaciones de scroll */
+    await pagina.evaluate(async max => {
+      for (let y = 0; y < max; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 180)); }
+      scrollTo(0, 0);
+    }, MAX);
+    await pagina.waitForTimeout(1200);
+
+    const alto = Math.min(MAX, await pagina.evaluate(() => document.documentElement.scrollHeight));
     const salida = resolve(DESTINO, archivo);
-    await pagina.screenshot({ path: salida, type: 'jpeg', quality: CALIDAD });
+    await pagina.screenshot({
+      path: salida, type: 'jpeg', quality: CALIDAD,
+      fullPage: true, clip: { x: 0, y: 0, width: ANCHO, height: alto },
+    });
     console.log(`  ok   ${archivo.padEnd(18)} ${url}`);
   } catch (e) {
     fallos++;

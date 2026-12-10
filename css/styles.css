@@ -780,3 +780,137 @@ input:focus-visible, textarea:focus-visible {
 
 /* El placeholder usa display:flex, así que [hidden] necesita ganarle */
 .preview-placeholder[hidden] { display: none !important; }
+
+/* ==========================================
+   PREFERENCIAS — tema claro/oscuro + idioma
+   ========================================== */
+.pref-toggles {
+  display: flex; align-items: center; gap: .5rem;
+  margin-left: 1.2rem;
+}
+.pref-btn {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em;
+  color: var(--gray); background: transparent;
+  border: 1px solid var(--border); padding: .35rem .6rem;
+  cursor: none; transition: all .25s;
+}
+.pref-btn:hover { border-color: var(--border2); color: var(--white); }
+
+@media (max-width: 960px) {
+  .pref-toggles { margin-left: 0; order: -1; margin-right: auto; }
+}
+
+/* ==========================================
+   TEMA CLARO
+   ========================================== */
+[data-theme="light"] {
+  --bg:      #f5f3ee;
+  --bg2:     #ece7dd;
+  --bg3:     #e2ddd0;
+  --bg4:     #d6d0bf;
+  --white:   #16140f;
+  --white2:  #433f38;
+  --gray:    #6b665d;
+  --dgray:   #a39d8f;
+  --border:  rgba(22,20,15,0.12);
+  --border2: rgba(22,20,15,0.26);
+  --glow:    0 0 36px rgba(22,20,15,0.08);
+}
+[data-theme="light"] nav { background: rgba(245,243,238,.9); }
+[data-theme="light"] .cursor-ring { border-color: rgba(22,20,15,.35); }
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(22,20,15,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,20,15,.04) 1px,transparent 1px);
+}
+[data-theme="light"] .hero-name .outline { -webkit-text-stroke-color: rgba(22,20,15,.22); }
+[data-theme="light"] .section-line { background: rgba(22,20,15,0.14); }
+[data-theme="light"] .stat-card,
+[data-theme="light"] .stack-item,
+[data-theme="light"] .teaser-card { border-color: rgba(22,20,15,0.12); }
+[data-theme="light"] .nav-links a:hover { background: rgba(22,20,15,.04); }
+[data-theme="light"] .project-preview,
+[data-theme="light"] .preview-placeholder {
+  background: repeating-linear-gradient(45deg, var(--bg4) 0px, var(--bg4) 14px, var(--bg3) 14px, var(--bg3) 28px);
+}
+[data-theme="light"] .project-deploy-badge,
+[data-theme="light"] a.project-deploy-badge { background: rgba(245,243,238,0.9); }
+
+/* ==========================================
+   ARQUITECTURAS EN LA NUBE (skills.html)
+   ========================================== */
+.arch {
+  max-width: 1040px;
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+.arch-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.arch-tab {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .06em;
+  color: var(--gray); background: transparent; border: 1px solid var(--border);
+  padding: .55rem .85rem; cursor: none; transition: all .25s;
+}
+.arch-tab small { opacity: .65; margin-left: .35rem; text-transform: uppercase; font-size: .5rem; letter-spacing: .12em; }
+.arch-tab:hover { color: var(--white); border-color: var(--border2); }
+.arch-tab.active { color: var(--white); border-color: var(--accent); background: var(--accent-dim); }
+
+.arch-panel { display: none; }
+.arch-panel.active { display: block; animation: archIn .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes archIn { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.arch-note {
+  font-family: var(--mono); font-size: .62rem; line-height: 1.7; color: var(--gray);
+  margin: 1.1rem 0 0; max-width: 72ch;
+}
+
+.arch-flow { display: flex; align-items: center; flex-wrap: wrap; row-gap: .8rem; margin: 1.6rem 0 .9rem; }
+.arch-node {
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: .2rem; text-align: left;
+  padding: .75rem 1rem; background: var(--bg2); color: var(--white);
+  border: 1px solid var(--border2); cursor: none; font-family: var(--sans);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.arch-node b { font-size: .86rem; font-weight: 700; letter-spacing: -.01em; }
+.arch-node span { font-family: var(--mono); font-size: .52rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
+.arch-node:hover, .arch-node:focus-visible, .arch-node.lit {
+  border-color: var(--accent); transform: translateY(-3px);
+  box-shadow: 0 0 0 3px var(--accent-dim), var(--accent-glow);
+}
+.arch-node.mini { padding: .5rem .75rem; border-style: dashed; }
+.arch-node.mini b { font-size: .74rem; }
+.arch-side { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Conectores con un "paquete" de datos que viaja */
+.arch-link {
+  flex: 1 1 28px; min-width: 22px; max-width: 64px; height: 2px; position: relative;
+  background: repeating-linear-gradient(90deg, var(--border2) 0 6px, transparent 6px 10px);
+}
+.arch-link::after {
+  content: ''; position: absolute; top: -2px; left: 0; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  animation: packet 1.6s linear infinite;
+}
+.arch-link:nth-of-type(2)::after { animation-delay: .3s; }
+.arch-link:nth-of-type(3)::after { animation-delay: .6s; }
+.arch-link:nth-of-type(4)::after { animation-delay: .9s; }
+.arch-link:nth-of-type(5)::after { animation-delay: 1.2s; }
+@keyframes packet { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 6px); opacity: 0; } }
+
+.arch-detail {
+  margin-top: 1.2rem; min-height: 2.8em;
+  font-family: var(--mono); font-size: .68rem; line-height: 1.7; color: var(--gray);
+  border-left: 2px solid var(--border2); padding-left: .85rem;
+  transition: color .25s, border-color .25s;
+}
+.arch-detail.on { color: var(--white2); border-left-color: var(--accent); }
+.arch-detail b { color: var(--white); }
+
+@media (max-width: 720px) {
+  .arch-flow { flex-direction: column; align-items: stretch; }
+  .arch-link {
+    flex: none; align-self: center; width: 2px; height: 22px; min-width: 0;
+    background: repeating-linear-gradient(180deg, var(--border2) 0 6px, transparent 6px 10px);
+  }
+  .arch-link::after { left: -2px; animation-name: packetY; }
+  @keyframes packetY { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 6px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .arch-link::after { animation: none; opacity: 0; } }
