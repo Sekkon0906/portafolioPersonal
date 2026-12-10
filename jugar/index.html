@@ -3,137 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>JMO — Consola (en construcción)</title>
-  <meta name="description" content="Portafolio dinámico de Juan Felipe Medina: una consola propia en pixel art, en construcción." />
+  <title>JMO — Consola · Juan Felipe Medina</title>
+  <meta name="description" content="Portafolio dinámico de Juan Felipe Medina: una consola propia en pixel art con ficha de jugador, biblioteca de proyectos y contacto." />
+  <meta name="theme-color" content="#07070d" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
-  <script>(function(){try{if(localStorage.getItem('jfd_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #090909;
-      --bg2: #141414;
-      --white: #ede9e0;
-      --gray: #787470;
-      --accent: #E10600;
-      --border: rgba(237,233,224,0.12);
-      --pixel: 'Press Start 2P', monospace;
-      --mono: 'Space Mono', monospace;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; min-height: 100%;
-      background: var(--bg); color: var(--white);
-      font-family: var(--mono);
-    }
-    .screen {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 1.6rem;
-      padding: 2rem 1.2rem;
-      text-align: center;
-      background-image:
-        linear-gradient(rgba(237,233,224,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(237,233,224,.03) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .console-logo {
-      font-family: var(--pixel);
-      font-size: clamp(1.4rem, 5vw, 2.2rem);
-      letter-spacing: 0.08em;
-      color: var(--white);
-    }
-    .console-logo span { color: var(--accent); }
-    .status {
-      font-family: var(--pixel);
-      font-size: 0.6rem;
-      line-height: 2;
-      color: var(--gray);
-      letter-spacing: 0.05em;
-    }
-    .bar {
-      width: min(280px, 70vw);
-      height: 10px;
-      border: 2px solid var(--border);
-      background: var(--bg2);
-      position: relative;
-      overflow: hidden;
-    }
-    .bar::after {
-      content: '';
-      position: absolute; inset: 0;
-      width: 62%;
-      background: var(--accent);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .bar::after { animation: load 2.4s ease-in-out infinite alternate; }
-    }
-    @keyframes load { from { width: 20%; } to { width: 85%; } }
-    .msg {
-      max-width: 440px;
-      font-size: 0.78rem;
-      line-height: 1.8;
-      color: var(--gray);
-    }
-    .actions {
-      display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
-      margin-top: 0.6rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.7rem 1.4rem;
-      border: 1px solid var(--border);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: border-color .25s, color .25s;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    .pref-toggles { position: fixed; top: 1.2rem; right: 1.2rem; display: flex; gap: .5rem; }
-    .pref-btn {
-      font-family: var(--mono); font-size: .56rem; letter-spacing: .1em;
-      color: var(--gray); background: transparent;
-      border: 1px solid var(--border); padding: .35rem .6rem;
-      cursor: pointer; transition: all .25s;
-    }
-    .pref-btn:hover { border-color: var(--accent); color: var(--white); }
-
-    [data-theme="light"] {
-      --bg:    #f5f3ee;
-      --bg2:   #e2ddd0;
-      --white: #16140f;
-      --gray:  #6b665d;
-      --border: rgba(22,20,15,0.15);
-    }
-  </style>
+  <link rel="stylesheet" href="css/consola.css" />
 </head>
-<body>
-  <div class="pref-toggles">
-    <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
-    <button type="button" class="pref-btn" data-lang-toggle>ES</button>
-  </div>
+<body data-screen="boot">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <p id="announce" class="sr-only" aria-live="polite"></p>
 
-  <main class="screen">
-    <div class="console-logo">JM<span>O</span></div>
-    <div class="status" data-i18n="jugar.status">CARGANDO · FASE 1 DE 5</div>
-    <div class="bar" role="img" data-i18n-attr="aria-label:jugar.aria" aria-label="Progreso de construcción: fase 1 de 5"></div>
-    <p class="msg" data-i18n="jugar.msg">
-      La consola dinámica está en construcción: arranque, ficha de jugador y biblioteca de
-      proyectos llegan en las próximas fases. Mientras tanto, el portafolio de siempre sigue
-      disponible completo.
-    </p>
-    <div class="actions">
-      <a class="btn" href="../home.html" data-i18n="jugar.fast">Ir a la versión rápida</a>
-      <a class="btn" href="../index.html" data-i18n="jugar.back">Volver</a>
+  <header class="hud">
+    <span class="hud-logo" aria-hidden="true">JM<span>O</span></span>
+    <div class="hud-actions">
+      <button type="button" id="soundBtn" class="hud-btn" aria-pressed="false"><span data-i18n="jugar.sound">Sonido</span> <b id="soundState">OFF</b></button>
+      <button type="button" class="hud-btn" data-lang-toggle>ES</button>
+      <a class="hud-btn" href="../home.html" data-i18n="jugar.fast">Ir a la versión rápida</a>
     </div>
-  </main>
+  </header>
+
+  <!-- Arranque -->
+  <section id="boot" class="screen boot active" aria-label="Arranque">
+    <canvas id="bootCanvas" aria-hidden="true"></canvas>
+    <button type="button" id="skipBoot" class="skip" data-i18n="jugar.skip">Saltar ⏎</button>
+  </section>
+
+  <!-- Menú principal -->
+  <section id="menu" class="screen menu" hidden>
+    <h1 class="logo-big" aria-label="JMO">JM<span>O</span></h1>
+    <p class="menu-sub" data-i18n="jugar.menuSub">Elige una opción</p>
+    <nav class="menu-list" aria-label="Menú principal">
+      <button type="button" class="menu-item" data-item data-go="jugador">
+        <span class="mi-cursor" aria-hidden="true">▶</span>
+        <span class="mi-label" data-i18n="jugar.opt.player">Jugador</span>
+        <small data-i18n="jugar.opt.playerSub">Quién soy</small>
+      </button>
+      <button type="button" class="menu-item" data-item data-go="biblioteca">
+        <span class="mi-cursor" aria-hidden="true">▶</span>
+        <span class="mi-label" data-i18n="jugar.opt.library">Biblioteca</span>
+        <small data-i18n="jugar.opt.librarySub">Proyectos</small>
+      </button>
+      <button type="button" class="menu-item" data-item data-go="contacto">
+        <span class="mi-cursor" aria-hidden="true">▶</span>
+        <span class="mi-label" data-i18n="jugar.opt.contact">Contacto</span>
+        <small data-i18n="jugar.opt.contactSub">Guardar partida</small>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Jugador (Fase 3) -->
+  <section id="jugador" class="screen sub" hidden>
+    <h2 class="sub-title" data-i18n="jugar.opt.player">Jugador</h2>
+    <div class="panel">
+      <p class="panel-text" data-i18n="jugar.soon.player">La ficha de jugador se está construyendo. Mientras tanto, conoce quién soy en la versión rápida.</p>
+      <div class="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sub-actions">
+      <a class="pix-btn" href="../about.html" data-item data-i18n="jugar.goAbout">Ver “Sobre mí” ↗</a>
+      <button type="button" class="pix-btn ghost" data-item data-back data-i18n="jugar.back">Volver</button>
+    </div>
+  </section>
+
+  <!-- Biblioteca (Fase 4) -->
+  <section id="biblioteca" class="screen sub" hidden>
+    <h2 class="sub-title" data-i18n="jugar.opt.library">Biblioteca</h2>
+    <div class="panel">
+      <p class="panel-text" data-i18n="jugar.soon.library">Cada proyecto será un juego con su carátula, su mapa de arquitectura y sus logros. Mientras tanto, la lista completa está en la versión rápida.</p>
+      <div class="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sub-actions">
+      <a class="pix-btn" href="../projects.html" data-item data-i18n="jugar.goProjects">Ver proyectos ↗</a>
+      <button type="button" class="pix-btn ghost" data-item data-back data-i18n="jugar.back">Volver</button>
+    </div>
+  </section>
+
+  <!-- Contacto: Guardar partida -->
+  <section id="contacto" class="screen sub" hidden>
+    <h2 class="sub-title" data-i18n="jugar.saveTitle">Guardar partida</h2>
+    <p class="menu-sub" data-i18n="jugar.saveSub">Elige una ranura para escribirme</p>
+    <div class="slots">
+      <a class="slot" data-item href="mailto:juan.medina@hytrex.co">
+        <span class="slot-n">01</span>
+        <span class="slot-name" data-i18n="jugar.slot.mail">Correo</span>
+        <span class="slot-val">juan.medina@hytrex.co</span>
+      </a>
+      <a class="slot" data-item href="https://www.linkedin.com/in/juan-felipe-medina-orjuela-40b3ba269" target="_blank" rel="noopener">
+        <span class="slot-n">02</span>
+        <span class="slot-name">LinkedIn</span>
+        <span class="slot-val">in/juan-medina-40b3ba269</span>
+      </a>
+      <a class="slot" data-item href="https://github.com/Sekkon0906" target="_blank" rel="noopener">
+        <span class="slot-n">03</span>
+        <span class="slot-name">GitHub</span>
+        <span class="slot-val">github.com/Sekkon0906</span>
+      </a>
+      <a class="slot" data-item id="cvSlot" href="../assets/cv/CV_Juan_Felipe_Medina_ES.pdf" download>
+        <span class="slot-n">04</span>
+        <span class="slot-name" data-i18n="jugar.slot.cv">Descargar CV</span>
+        <span class="slot-val">PDF</span>
+      </a>
+    </div>
+    <div class="sub-actions">
+      <button type="button" class="pix-btn ghost" data-item data-back data-i18n="jugar.back">Volver</button>
+    </div>
+  </section>
+
+  <footer class="controls" aria-hidden="true">
+    <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="jugar.ctl.move">Mover</span></span>
+    <span class="keys"><kbd>Enter</kbd> <span data-i18n="jugar.ctl.select">Elegir</span></span>
+    <span class="keys"><kbd>Esc</kbd> <span data-i18n="jugar.ctl.back">Volver</span></span>
+    <span class="touch" data-i18n="jugar.ctl.touch">Toca una opción</span>
+  </footer>
 
   <script src="../js/i18n-data.js"></script>
   <script src="../js/i18n.js"></script>
+  <script type="module" src="js/consola.js"></script>
 </body>
 </html>

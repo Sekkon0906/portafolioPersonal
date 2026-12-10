@@ -81,22 +81,23 @@ Un solo archivo `data/proyectos.json` alimenta las dos versiones (estática y di
 ## Tecnología
 
 - **Estática:** se queda en HTML/CSS como hoy, leyendo `data/proyectos.json` (o generada desde él en el build).
-- **Dinámica:** mini app en `/jugar` con **Vite + TypeScript**, sin framework pesado. Escenas en Canvas 2D para el arranque y los fondos; el resto en HTML/CSS con animaciones CSS y algo de GSAP. Sonidos cortos con Web Audio.
-- **Despliegue:** el mismo proyecto de Vercel, con build de Vite hacia `/jugar`.
+- **Dinámica:** mini app en `/jugar` con **módulos ES de JavaScript, sin build** (decidido en la Fase 2: el sitio no tiene paso de build y Vercel lo publica como archivos estáticos; Vite + TypeScript obligaría a cambiar el despliegue). Escenas en Canvas 2D para el arranque y los fondos; el resto en HTML/CSS con animaciones CSS. Sonidos cortos sintetizados con Web Audio.
+- **Despliegue:** el mismo proyecto de Vercel, sin cambios: `/jugar` se sirve como estático.
 - **Arte:** carátulas y retrato en pixel art hechos para el portafolio (propios o generados y retocados), con licencia clara.
 
 ## Fases
 
-1. **Base (½ día):** `data/proyectos.json`, puerta de entrada con las dos opciones y la estática leyendo los datos.
-2. **Consola y menú (1 día):** arranque, menú principal, controles de teclado y toque, botón de saltar y de sonido.
+1. **Base (½ día):** `data/proyectos.json`, puerta de entrada con las dos opciones y la estática leyendo los datos. *(Hecha.)*
+2. **Consola y menú (1 día):** arranque, menú principal, controles de teclado y toque, botón de saltar y de sonido. *(Hecha: además incluye la pantalla de Contacto "Guardar partida"; Jugador y Biblioteca muestran un aviso con enlace a la versión rápida hasta sus fases.)*
 3. **Jugador (½ día):** ficha de personaje, inventario de certificaciones y misiones.
 4. **Biblioteca (1–2 días):** rejilla con filtros, ficha de juego y diagramas de arquitectura en SVG.
 5. **Pulido (½ día):** CRT, sonidos, rendimiento en celular, accesibilidad y metaetiquetas para compartir.
 
 Buen candidato para probar el flujo de Atenea: Claude escribe el plan de cada fase con criterios de aceptación, Antigravity (Gemini) programa y Claude revisa antes de aceptar.
 
-## Por decidir
+## Decisiones
 
-- ¿Ablaze entra a la biblioteca?
-- Nombre de la consola (propuesta: "JMO").
-- Arte: ¿retrato y carátulas hechos a mano, generados con IA y retocados, o una mezcla?
+- Ablaze entra a la biblioteca (ya es público en `projects.html`).
+- Nombre de la consola: "JMO".
+- Arte: pixel art propio, generado y retocado a mano; el logo del arranque se dibuja por código.
+- `/jugar` sin build (ver Tecnología).
