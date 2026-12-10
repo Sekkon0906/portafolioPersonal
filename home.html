@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
   <title>Juan Felipe Medina — Portfolio</title>
+  <script>(function(){var d=document.documentElement,off=false;try{if(localStorage.getItem('jfd_theme')==='light')d.setAttribute('data-theme','light');off=localStorage.getItem('jfd_skipBuildAnim')==='1';}catch(e){}if(!off&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('swarm-boot');var s=document.createElement('style');s.textContent='html.swarm-boot body{visibility:hidden}';document.head.appendChild(s);setTimeout(function(){d.classList.remove('swarm-boot')},4000);}})();</script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* ─── VARIABLES ──────────────────────────── */
@@ -69,63 +70,68 @@ nav {
 .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
 .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--white);}
 
-/* ─── HERO ─ DESKTOP ─────────────────────── */
-#hero {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1fr 380px;
-  align-items:center;
-  gap:4rem;
-  padding:0 4rem;
-  position:relative;
-  z-index:1;
+/* ─── HERO ─ PROFUNDIDAD: palabra detrás, persona delante ─── */
+#hero{
+  position:relative;z-index:1;
+  height:100vh;min-height:620px;
+  overflow:hidden;
 }
-.hero-left{max-width:640px;}
-
-/* foto solo en desktop */
-.hero-mobile-photo{display:none;}
-
+.depth-word{
+  position:absolute;left:50%;top:15vh;
+  transform:translate3d(-50%,0,0);
+  margin:0;white-space:nowrap;
+  font-size:clamp(4.5rem,17vw,17rem);font-weight:800;
+  line-height:.82;letter-spacing:-.06em;
+  color:var(--white);
+  z-index:1;pointer-events:none;user-select:none;
+  will-change:transform;
+}
+.depth-word .outline{color:transparent;-webkit-text-stroke:2px var(--white);}
+.depth-person{
+  position:absolute;left:50%;bottom:0;
+  height:82vh;max-height:880px;width:auto;
+  transform:translate3d(-50%,0,0);
+  z-index:2;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  filter:drop-shadow(0 24px 60px rgba(0,0,0,.55));
+  will-change:transform;
+}
+.depth-glow{
+  position:absolute;left:50%;bottom:-10vh;z-index:0;
+  width:70vw;height:70vh;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(225,6,0,.16),transparent);
+  pointer-events:none;
+}
+.depth-info{
+  position:absolute;left:4rem;bottom:4.5rem;z-index:3;
+  max-width:330px;
+}
+.depth-actions{
+  position:absolute;right:4rem;bottom:4.5rem;z-index:3;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;
+}
 .hero-tag{
-  font-family:var(--mono);font-size:.65rem;color:var(--gray);
-  letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.6rem;
-  display:flex;align-items:center;gap:.75rem;
-  opacity:0;animation:fadeUp .8s .3s forwards;
+  font-family:var(--mono);font-size:.62rem;color:var(--white2);
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
 }
-.hero-tag::before{content:'';width:36px;height:1px;background:var(--dgray);}
 .status-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;box-shadow:0 0 8px rgba(225,6,0,.5);}
 .hero-name{
-  font-size:clamp(3.2rem,6.5vw,5.8rem);
-  font-weight:800;line-height:.93;letter-spacing:-.04em;margin-bottom:1.3rem;
-  opacity:0;animation:fadeUp .8s .5s forwards;
+  font-size:clamp(1.8rem,2.6vw,2.4rem);
+  font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:.8rem;
 }
-.hero-name .outline{color:transparent;-webkit-text-stroke:1px rgba(237,233,224,.22);}
 .hero-role{
-  font-family:var(--mono);font-size:.92rem;color:var(--gray);
-  margin-bottom:2.5rem;height:1.4em;
-  opacity:0;animation:fadeUp .8s .7s forwards;
+  font-family:var(--mono);font-size:.8rem;color:var(--white2);
+  height:1.4em;
 }
 .typed-cursor{display:inline-block;width:2px;height:.85em;background:var(--white);margin-left:3px;vertical-align:middle;animation:blink 1s infinite;}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards;}
-
-/* panel foto desktop */
-.hero-photo-panel{
-  position:relative;display:flex;align-items:flex-end;justify-content:center;
-  opacity:0;animation:fadeIn 1s .7s forwards;padding-top:6rem;
-}
-.photo-frame{position:relative;width:300px;flex-shrink:0;}
-.photo-frame img{width:100%;display:block;filter:grayscale(100%) contrast(1.08);transition:filter .5s;}
-.photo-frame:hover img{filter:grayscale(60%) contrast(1.05);}
-.photo-frame::before{content:'';position:absolute;top:-14px;left:-14px;right:14px;bottom:14px;border:1px solid var(--border2);pointer-events:none;z-index:2;}
-.photo-frame::after{content:'';position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;background:var(--bg3);z-index:-1;}
-.photo-tag{position:absolute;bottom:-2.2rem;left:0;right:0;text-align:center;font-family:var(--mono);font-size:.58rem;color:var(--dgray);letter-spacing:.16em;text-transform:uppercase;}
-
 .hero-scroll{
-  position:absolute;bottom:2rem;left:4rem;
+  position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);z-index:3;
   display:flex;align-items:center;gap:.75rem;
-  opacity:0;animation:fadeIn 1s 1.4s forwards;
 }
-.hero-scroll span{font-family:var(--mono);font-size:.58rem;color:var(--dgray);letter-spacing:.18em;text-transform:uppercase;}
-.scroll-line{width:48px;height:1px;background:linear-gradient(to right,var(--dgray),transparent);animation:scrollAnim 2s infinite;}
+.hero-scroll span{font-family:var(--mono);font-size:.58rem;color:var(--white2);letter-spacing:.18em;text-transform:uppercase;}
+.scroll-line{width:48px;height:1px;background:linear-gradient(to right,var(--white2),transparent);animation:scrollAnim 2s infinite;}
 
 /* ─── BUTTONS ────────────────────────────── */
 .btn-primary{
@@ -257,63 +263,32 @@ footer a{color:var(--white2);text-decoration:none;}
   color: var(--white);
 }
 
-  /* ── HERO MÓVIL ── */
-#hero {
-  display: flex !important;
-  flex-direction: column !important;
-
-  justify-content: center;   /* 🔥 centra vertical */
-  align-items: center;       /* 🔥 centra horizontal */
-
-  padding: 5.5rem 1.2rem 3rem !important;
-
-  min-height: 100vh;         /* 🔥 ocupa toda la pantalla */
-  text-align: center;        /* opcional, mejora estética */
-}
-
-.hero-mobile-photo {
-  display: block;
-  width: 250px;
-  height: 350px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-
-  margin: 0 auto 1.6rem auto; /* centra */
-
-  filter: none; /* sin gris */
-
-  border: 1px solid var(--border2);
-
-  opacity: 0;
-  animation: fadeIn .8s .2s forwards;
-}
-
-  /* Panel foto desktop: oculto */
-  .hero-photo-panel { display: none !important; }
-
-  .hero-name {
-    font-size: clamp(2.8rem, 13vw, 4.2rem) !important;
-    line-height: .9;
-    margin-bottom: 1rem;
-    /* evitar que el outline se corte */
-    overflow: visible;
-    width: 100%;
+  /* ── HERO MÓVIL: palabra arriba, persona encima, info debajo ── */
+  #hero {
+    height: auto; min-height: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6.5rem 1.2rem 3rem; text-align: center;
   }
-  .hero-tag { font-size: .58rem; margin-bottom: 1rem; }
-  .hero-role { font-size: .8rem; margin-bottom: 1.8rem; }
-  .hero-btns {
-    flex-direction: column;
-    gap: .65rem;
-    width: 100%;
+  .depth-word { position: relative; left: auto; top: auto; transform: none; font-size: 19vw; }
+  .depth-person {
+    position: relative; left: auto; transform: none;
+    height: 58vh; max-height: 520px; margin-top: -9vw;
   }
+  .depth-glow { bottom: 30%; width: 120vw; }
+  .depth-info, .depth-actions {
+    position: relative; left: auto; right: auto; bottom: auto;
+    max-width: 100%; width: 100%; align-items: center;
+  }
+  .depth-info { margin-top: -2.5rem; }
+  .depth-actions { margin-top: 1.6rem; }
+  .hero-tag { justify-content: center; }
   .btn-primary,
   .btn-ghost {
     text-align: center;
     width: 100%;
     padding: .85rem 1rem;
   }
-  .hero-scroll { left: 1.2rem; bottom: 1rem; }
+  .hero-scroll { display: none; }
 
   /* Secciones */
   #intro, #stack-preview, #projects-teaser { padding: 3.5rem 1.2rem; }
@@ -336,12 +311,40 @@ footer a{color:var(--white2);text-decoration:none;}
 
 @media (max-width: 420px) {
   nav { padding: .75rem .9rem; }
-  .hero-name { font-size: clamp(2.5rem, 15vw, 3.5rem) !important; }
   #intro, #stack-preview, #projects-teaser { padding: 3rem 1rem; }
 }
+
+/* ─── Preferencias — tema claro/oscuro + idioma ─── */
+.pref-toggles{display:flex;align-items:center;gap:.5rem;margin-left:1.2rem;}
+.pref-btn{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--gray);background:transparent;border:1px solid var(--border);padding:.35rem .6rem;cursor:none;transition:all .25s;}
+.pref-btn:hover{border-color:var(--border2);color:var(--white);}
+@media (max-width:768px){ .pref-toggles{margin-left:0;} }
+
+/* ─── Tema claro ─── */
+[data-theme="light"] {
+  --bg:      #f5f3ee;
+  --bg2:     #ece7dd;
+  --bg3:     #e2ddd0;
+  --bg4:     #d6d0bf;
+  --white:   #16140f;
+  --white2:  #433f38;
+  --gray:    #6b665d;
+  --dgray:   #a39d8f;
+  --border:  rgba(22,20,15,0.12);
+  --border2: rgba(22,20,15,0.26);
+  --glow:    0 0 36px rgba(22,20,15,0.08);
+}
+[data-theme="light"] nav { background: rgba(245,243,238,.92); }
+[data-theme="light"] .cursor-ring { border-color: rgba(22,20,15,.35); }
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(22,20,15,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,20,15,.04) 1px,transparent 1px);
+}
+[data-theme="light"] .hero-name .outline { -webkit-text-stroke-color: rgba(22,20,15,.22); }
   </style>
 </head>
-<body>
+<body data-swarm="nav, .build-item, .reveal">
   <div class="cursor"      id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <canvas id="canvas"></canvas>
@@ -354,60 +357,49 @@ footer a{color:var(--white2);text-decoration:none;}
   </button>
 
   <ul class="nav-links" id="navLinks">
-    <li><a href="home.html">Inicio</a></li>
-    <li><a href="about.html">Sobre mí</a></li>
-    <li><a href="skills.html">Stack</a></li>
-    <li><a href="projects.html">Proyectos</a></li>
-    <li><a href="contact.html">Contacto</a></li>
-    <li><a href="cv-juan-felipe-medina.html">CV</a></li>
-    <li><a href="index.html" style="color:var(--white2);">↗ Card</a></li>
+    <li><a href="home.html" data-i18n="nav.inicio">Inicio</a></li>
+    <li><a href="about.html" data-i18n="nav.about">Sobre mí</a></li>
+    <li><a href="skills.html" data-i18n="nav.stack">Stack</a></li>
+    <li><a href="projects.html" data-i18n="nav.proyectos">Proyectos</a></li>
+    <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+    <li><a href="cv-juan-felipe-medina-es.html" data-cv-link data-i18n="nav.cv">CV</a></li>
+    <li><a href="index.html" style="color:var(--white2);" data-i18n="nav.card">↗ Card</a></li>
+    <li class="pref-toggles">
+      <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+      <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+    </li>
   </ul>
 </nav>
 
   <!-- ═══ HERO ════════════════════════════════ -->
   <section id="hero">
     <div class="grid-bg"></div>
+    <div class="depth-glow"></div>
 
-    <div class="hero-left">
+    <div class="depth-word build-item" aria-hidden="true" data-i18n="home.bigWord">PORTAFOLIO</div>
 
-      <!-- Foto circular — solo visible en móvil via CSS -->
-      <img
-        src="assets/fotoCV.jpg"
-        alt="Juan Felipe Medina"
-        class="hero-mobile-photo"
-      />
+    <img src="assets/fotoCV-cutout.webp" alt="Juan Felipe Medina" class="depth-person build-item" fetchpriority="high" />
 
-      <div class="hero-tag">
+    <div class="depth-info">
+      <div class="hero-tag build-item">
         <div class="status-dot"></div>
-        Co-founder &amp; CEO @ Hytrex · Listo para contratar
+        <span data-i18n-html="home.tag">Ingeniero de software · Arquitectura en la nube · Listo para contratar</span>
       </div>
-
-      <h1 class="hero-name">
-        Juan<br>Felipe<br><span class="outline">Medina</span>
-      </h1>
-
-      <div class="hero-role">
+      <h1 class="hero-name build-item">Juan Felipe Medina</h1>
+      <div class="hero-role build-item">
         <span id="typed"></span><span class="typed-cursor"></span>
-      </div>
-
-      <div class="hero-btns">
-        <a href="projects.html" class="btn-primary">Ver proyectos</a>
-        <a href="contact.html"  class="btn-ghost">Contactar</a>
-        <a href="cv-juan-felipe-medina.html" class="btn-ghost">CV</a>
-        <a href="assets/cv/CV_Juan_Felipe_Medina_ES.pdf" class="btn-ghost" download>Descargar CV (PDF)</a>
       </div>
     </div>
 
-    <!-- Panel foto — solo desktop -->
-    <div class="hero-photo-panel">
-      <div class="photo-frame">
-        <img src="assets/fotoCV.jpg" alt="Juan Felipe Medina O." />
-        <span class="photo-tag">Colombia · he/him</span>
-      </div>
+    <div class="depth-actions">
+      <a href="projects.html" class="btn-primary build-item" data-i18n="home.btnProjects">Ver proyectos</a>
+      <a href="contact.html"  class="btn-ghost build-item" data-i18n="home.btnContact">Contactar</a>
+      <a href="cv-juan-felipe-medina-es.html" class="btn-ghost build-item" data-cv-link data-i18n="home.btnCV">CV</a>
+      <a href="assets/cv/CV_Juan_Felipe_Medina_ES.pdf" class="btn-ghost build-item" download data-cv-pdf data-i18n="home.btnDownloadCV">Descargar CV (PDF)</a>
     </div>
 
     <div class="hero-scroll">
-      <span>Scroll</span>
+      <span data-i18n="home.scroll">Scroll</span>
       <div class="scroll-line"></div>
     </div>
   </section>
@@ -416,12 +408,12 @@ footer a{color:var(--white2);text-decoration:none;}
   <section id="intro">
     <div class="section-header reveal">
       <span class="section-num">—</span>
-      <h2 class="section-title">Quién soy</h2>
+      <h2 class="section-title" data-i18n="home.introTitle">Quién soy</h2>
       <div class="section-line"></div>
     </div>
     <div class="intro-grid">
       <div class="intro-bio reveal">
-        <p>Soy <strong>Juan Felipe Medina</strong>, desarrollador <strong>full-stack</strong> con
+        <p data-i18n-html="home.introP1">Soy <strong>Juan Felipe Medina</strong>, desarrollador <strong>full-stack</strong> con
            más de 3 años construyendo productos propios y para clientes (desde 2023), listo para
            sumarme a un equipo y con ganas de seguir aprendiendo. Tengo experiencia certificada:
            con Develovers Group trabajé en <strong>GESTEK</strong>, que gestionó todo el proceso de
@@ -429,30 +421,30 @@ footer a{color:var(--white2);text-decoration:none;}
            emisión de boletas al control de acceso en puerta (4.485 boletas, 3.334 ingresos y
            1.555 personas en el día pico), y estuve a cargo de la plataforma del consultorio
            estético de la Dra. Julieth Medina.</p>
-        <p>Soy <strong>cofundador y CEO de Hytrex</strong>, el grupo de desarrollo de software que
+        <p data-i18n-html="home.introP2">Soy <strong>cofundador y CEO de Hytrex</strong>, el grupo de desarrollo de software que
            montamos en Colombia: convertimos ideas y problemas de negocio en productos que mueven
            el negocio, no que solo lucen bien en un demo.</p>
-        <p>Trabajo a diario con <strong>modelos de pago</strong> (Claude, OpenAI, Gemini) y
+        <p data-i18n-html="home.introP3">Trabajo a diario con <strong>modelos de pago</strong> (Claude, OpenAI, Gemini) y
            <strong>locales</strong> (Ollama con qwen3 en mi propia GPU), y construyo agentes con
            herramientas y <strong>servidores MCP dentro del producto</strong> para que un agente lo
            opere directamente, como el conector OAuth2 + MCP de GESTEK.</p>
-        <p>Mi entorno de desarrollo con IA lo alimento con <strong>skills propias para Claude
+        <p data-i18n-html="home.introP4">Mi entorno de desarrollo con IA lo alimento con <strong>skills propias para Claude
            Code</strong> (arquitectura, UX, elección de modelo, radar legal y memoria) y con una
            bóveda de Obsidian de unas 400 notas que funciona como grafo de conocimiento, para que
            el agente lea solo lo que necesita.</p>
         <div style="margin-top:1.8rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="about.html" class="btn-ghost">Leer más sobre mí →</a>
-          <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="btn-ghost">Hytrex ↗</a>
+          <a href="about.html" class="btn-ghost" data-i18n="home.readMore">Leer más sobre mí →</a>
+          <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" class="btn-ghost" data-i18n="home.hytrexLink">Hytrex ↗</a>
         </div>
       </div>
       <div class="reveal">
         <div class="intro-stats">
-          <div class="stat-card"><span class="stat-num">3+</span><span class="stat-label">Años construyendo productos</span></div>
-          <div class="stat-card"><span class="stat-num">4.485</span><span class="stat-label">Boletas en FESTECH Ibagué 2026</span></div>
-          <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">Experiencias certificadas</span></div>
-          <div class="stat-card"><span class="stat-num">1</span><span class="stat-label">Grupo de desarrollo cofundado</span></div>
+          <div class="stat-card"><span class="stat-num">3+</span><span class="stat-label" data-i18n="home.statYears">Años construyendo productos</span></div>
+          <div class="stat-card"><span class="stat-num">4.485</span><span class="stat-label" data-i18n="home.statBoletas">Boletas en FESTECH Ibagué 2026</span></div>
+          <div class="stat-card"><span class="stat-num">2</span><span class="stat-label" data-i18n="home.statCert">Experiencias certificadas</span></div>
+          <div class="stat-card"><span class="stat-num">1</span><span class="stat-label" data-i18n="home.statGrupo">Grupo de desarrollo cofundado</span></div>
         </div>
-        <a href="projects.html" class="btn-primary" style="display:inline-block;margin-top:0">
+        <a href="projects.html" class="btn-primary" style="display:inline-block;margin-top:0" data-i18n="home.viewAllProjects">
           Ver todos los proyectos →
         </a>
       </div>
@@ -463,12 +455,12 @@ footer a{color:var(--white2);text-decoration:none;}
   <section id="stack-preview">
     <div class="section-header reveal">
       <span class="section-num">—</span>
-      <h2 class="section-title">Tech Stack</h2>
+      <h2 class="section-title" data-i18n="home.stackTitle">Tech Stack</h2>
       <div class="section-line"></div>
     </div>
     <div class="stack-cols">
       <div class="reveal">
-        <div class="stack-col-title">Lenguajes</div>
+        <div class="stack-col-title" data-i18n="home.stackLang">Lenguajes</div>
         <div class="stack-list">
           <span class="stack-item">TypeScript</span>
           <span class="stack-item">JavaScript</span>
@@ -477,7 +469,7 @@ footer a{color:var(--white2);text-decoration:none;}
         </div>
       </div>
       <div class="reveal">
-        <div class="stack-col-title">Frontend</div>
+        <div class="stack-col-title" data-i18n="home.stackFront">Frontend</div>
         <div class="stack-list">
           <span class="stack-item">React 18 · 19</span>
           <span class="stack-item">Next.js 15 · 16</span>
@@ -486,18 +478,18 @@ footer a{color:var(--white2);text-decoration:none;}
         </div>
       </div>
       <div class="reveal">
-        <div class="stack-col-title">Backend · Datos</div>
+        <div class="stack-col-title" data-i18n="home.stackBack">Backend · Datos</div>
         <div class="stack-list">
           <span class="stack-item">Node.js · Express</span>
           <span class="stack-item">Fastify · Hono</span>
           <span class="stack-item">REST · JWT · OAuth2</span>
           <span class="stack-item">PostgreSQL · RLS</span>
           <span class="stack-item">Neon · Supabase</span>
-          <span class="stack-item">Railway · Vercel</span>
+          <span class="stack-item">AWS · Railway · Vercel</span>
         </div>
       </div>
       <div class="reveal">
-        <div class="stack-col-title">IA · Agentes</div>
+        <div class="stack-col-title" data-i18n="home.stackAI">IA · Agentes</div>
         <div class="stack-list">
           <span class="stack-item">Claude Code</span>
           <span class="stack-item">Ollama · modelos locales</span>
@@ -509,7 +501,7 @@ footer a{color:var(--white2);text-decoration:none;}
       </div>
     </div>
     <div style="margin-top:3rem;text-align:right;" class="reveal">
-      <a href="skills.html" class="btn-ghost">Ver stack completo →</a>
+      <a href="skills.html" class="btn-ghost" data-i18n="home.viewFullStack">Ver stack completo →</a>
     </div>
   </section>
 
@@ -518,51 +510,54 @@ footer a{color:var(--white2);text-decoration:none;}
     <div class="grid-bg"></div>
     <div class="section-header reveal">
       <span class="section-num">—</span>
-      <h2 class="section-title">Proyectos destacados</h2>
+      <h2 class="section-title" data-i18n="home.teaserTitle">Proyectos destacados</h2>
       <div class="section-line"></div>
     </div>
     <div class="teaser-grid">
       <a href="https://gestekeventost.dpdns.org/" target="_blank" rel="noopener" class="teaser-card reveal" style="border-color:rgba(225,6,0,.2); text-decoration:none; color:inherit; display:block;">
         <div class="teaser-dot" style="background:var(--accent);box-shadow:0 0 8px rgba(225,6,0,.5);"></div>
         <div class="teaser-name">GESTEK ↗</div>
-        <p class="teaser-desc">Plataforma de eventos de marca blanca. Gestionó FESTECH Ibagué 2026 de punta a punta: 4.485 boletas, 3.334 ingresos y picos de 67 ingresos en 5 minutos por una sola puerta.</p>
+        <p class="teaser-desc" data-i18n="home.teaserGestek">Plataforma de eventos de marca blanca. Gestionó FESTECH Ibagué 2026 de punta a punta: 4.485 boletas, 3.334 ingresos y picos de 67 ingresos en 5 minutos por una sola puerta.</p>
       </a>
-      <a href="https://consultorio-estetico-vm.vercel.app/" target="_blank" rel="noopener" class="teaser-card reveal" style="text-decoration:none; color:inherit; display:block;">
+      <a href="https://dravanessamedina.com/" target="_blank" rel="noopener" class="teaser-card reveal" style="text-decoration:none; color:inherit; display:block;">
         <div class="teaser-dot"></div>
         <div class="teaser-name">Consultorio Estético ↗</div>
-        <p class="teaser-desc">Plataforma clínica: agendamiento, consentimiento con firma electrónica, panel y copiloto de IA. Next.js 16 + Express, PostgreSQL en Neon y Cloudflare R2.</p>
+        <p class="teaser-desc" data-i18n="home.teaserConsultorio">Plataforma clínica: agendamiento, consentimiento con firma electrónica, panel y copiloto de IA. Next.js 16 + Express, PostgreSQL en Neon y Cloudflare R2.</p>
       </a>
       <div class="teaser-card reveal" style="border-color:rgba(225,6,0,.2);">
         <div class="teaser-dot" style="background:var(--accent);box-shadow:0 0 8px rgba(225,6,0,.5);"></div>
         <div class="teaser-name">New Blood Premium BARF</div>
-        <p class="teaser-desc">Panel de pedidos + "Diana", agente de ventas autónomo en WhatsApp, y aviso de recompra automatizado con n8n. Cliente real.</p>
+        <p class="teaser-desc" data-i18n="home.teaserBarf">Panel de pedidos + "Diana", agente de ventas autónomo en WhatsApp, y aviso de recompra automatizado con n8n. Cliente real.</p>
       </div>
       <a href="https://caballoscolombianosymas.com/" target="_blank" rel="noopener" class="teaser-card reveal" style="text-decoration:none; color:inherit; display:block;">
         <div class="teaser-dot"></div>
         <div class="teaser-name">SorteosCCM ↗</div>
-        <p class="teaser-desc">Rifas en línea para la comunidad del Caballo de Paso. Angular 21 + Supabase (RLS, Edge Functions, pg_cron), con dominio propio.</p>
+        <p class="teaser-desc" data-i18n="home.teaserSorteos">Rifas en línea para la comunidad del Caballo de Paso. Angular 21 + Supabase (RLS, Edge Functions, pg_cron), con dominio propio.</p>
       </a>
       <div class="teaser-card reveal">
         <div class="teaser-dot"></div>
         <div class="teaser-name">Atenea</div>
-        <p class="teaser-desc">Microservicio de agentes de IA para cualquier negocio: el agente ejecuta las herramientas de cada app por webhook firmado con HMAC. Node.js + Hono.</p>
+        <p class="teaser-desc" data-i18n="home.teaserAtenea">Microservicio de agentes de IA para cualquier negocio: el agente ejecuta las herramientas de cada app por webhook firmado con HMAC. Node.js + Hono.</p>
       </div>
       <div class="teaser-card reveal">
         <div class="teaser-dot"></div>
         <div class="teaser-name">MeDinero</div>
-        <p class="teaser-desc">PWA de finanzas personales: gastos por voz, foto del recibo (OCR) y avisos del banco, con asistente de voz y avatar 3D sobre Atenea.</p>
+        <p class="teaser-desc" data-i18n="home.teaserMedinero">PWA de finanzas personales: gastos por voz, foto del recibo (OCR) y avisos del banco, con asistente de voz y avatar 3D sobre Atenea.</p>
       </div>
     </div>
     <div style="text-align:center;" class="reveal">
-      <a href="projects.html" class="btn-primary">Ver proyectos completos →</a>
+      <a href="projects.html" class="btn-primary" data-i18n="home.viewAllProjects2">Ver proyectos completos →</a>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Juan Felipe Medina O. — Sekkon0906</p>
-    <p>Hecho desde <a href="contact.html">Colombia 🇨🇴</a></p>
+    <p data-i18n="footer.copy">© 2026 Juan Felipe Medina O. — Sekkon0906</p>
+    <p data-i18n-html="footer.made">Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
   </footer>
 
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/swarm.js"></script>
   <script>
   /* ── Cursor ── */
   const cur = document.getElementById('cursor');
@@ -616,9 +611,54 @@ footer a{color:var(--white2);text-decoration:none;}
   })();
 
   /* ── Typed ── */
+  /* ── Profundidad: la palabra se mueve menos que la persona ── */
+  (function depthParallax(){
+    const word = document.querySelector('.depth-word');
+    const person = document.querySelector('.depth-person');
+    if (!word || !person) return;
+
+    // La palabra ocupa ~94% del ancho, sea PORTAFOLIO o PORTFOLIO
+    function fitWord(){
+      word.style.fontSize = '100px';
+      const w = word.scrollWidth || 1;
+      word.style.fontSize = Math.min(300, 100 * innerWidth * .94 / w) + 'px';
+    }
+    fitWord();
+    addEventListener('resize', fitWord);
+    if (document.fonts) document.fonts.ready.then(fitWord);
+    new MutationObserver(fitWord).observe(word, { childList: true, characterData: true, subtree: true });
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const desktop = matchMedia('(min-width: 761px)');
+    let tx = 0, ty = 0, cx = 0, cy = 0, sy = 0;
+    addEventListener('mousemove', e => {
+      tx = e.clientX / innerWidth - .5;
+      ty = e.clientY / innerHeight - .5;
+    });
+    addEventListener('scroll', () => { sy = scrollY; }, { passive: true });
+    (function frame(){
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      if (desktop.matches && sy < innerHeight * 1.2) {
+        word.style.transform   = `translate3d(calc(-50% + ${-cx * 26}px), ${-cy * 14 + sy * .45}px, 0)`;
+        person.style.transform = `translate3d(calc(-50% + ${cx * 34}px), ${cy * 10 + sy * .12}px, 0)`;
+      } else if (!desktop.matches) {
+        word.style.transform = person.style.transform = '';
+      }
+      requestAnimationFrame(frame);
+    })();
+  })();
+
   const typedEl = document.getElementById('typed');
   if(typedEl){
-    const roles=['Co-founder & CEO @ Hytrex.','Full-Stack Developer.','AI Agents & MCP Servers.','Neon · Supabase · Cloudflare · Docker.','Ready to hire. Eager to learn.'];
+    const typedLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
+    const typedDict = (window.I18N && window.I18N[typedLang]) || {};
+    const roles=[
+      typedDict['home.heroRole1'] || 'Co-founder & CEO @ Hytrex.',
+      typedDict['home.heroRole2'] || 'Full-Stack Developer.',
+      typedDict['home.heroRole3'] || 'Agentes de IA y servidores MCP.',
+      typedDict['home.heroRole4'] || 'Neon · Supabase · Cloudflare · Docker.',
+      typedDict['home.heroRole5'] || 'Listo para contratar. Con ganas de aprender.'
+    ];
     let ri=0,ci=0,del=false;
     function type(){
       const c=roles[ri];

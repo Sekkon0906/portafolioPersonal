@@ -10,7 +10,7 @@ aquí con el nombre exacto.
 | Archivo            | Proyecto             | Sitio                                   |
 |--------------------|----------------------|-----------------------------------------|
 | `gestek.jpg`       | GESTEK Event OS      | gestor-eventos-frontend.vercel.app      |
-| `consultorio.jpg`  | Consultorio Estético | consultorio-estetico-vm.vercel.app      |
+| `consultorio.jpg`  | Consultorio Estético | dravanessamedina.com      |
 | `sorteosccm.jpg`   | SorteosCCM           | caballoscolombianosymas.com             |
 
 ## Generarlas con el script

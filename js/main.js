@@ -178,6 +178,20 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
      3. .preview-placeholder       — franjas + nombre del dominio
    Así basta con soltar el .jpg en assets/previews/ para que deje de
    depender de un servicio de terceros; no hay que tocar el HTML.       */
+/* Cada preview es una ventana de navegador: la barra muestra el dominio
+   y la captura es de página completa, que se recorre al pasar el mouse. */
+document.querySelectorAll('.project-preview').forEach(pv => {
+  const img = pv.querySelector('.preview-screenshot');
+  const label = pv.querySelector('.preview-placeholder-label');
+  let url = '';
+  if (img && img.dataset.live) {
+    try { url = new URL(img.dataset.live).hostname; } catch (e) {}
+  } else if (label) {
+    url = label.textContent.trim();
+  }
+  pv.setAttribute('data-url', url);
+});
+
 document.querySelectorAll('.preview-screenshot[data-shot]').forEach(img => {
   const local  = img.dataset.shot;
   const live   = img.dataset.live;
@@ -221,7 +235,9 @@ if (contactForm) {
 
     const btn = contactForm.querySelector('button[type="submit"]');
     const original = btn.textContent;
-    btn.textContent = 'Abriendo tu correo ✓';
+    const lang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es';
+    const dict = (window.I18N && window.I18N[lang]) || {};
+    btn.textContent = dict['contact.formSending'] || 'Abriendo tu correo ✓';
     btn.style.opacity = '0.7';
     setTimeout(() => {
       btn.textContent = original;

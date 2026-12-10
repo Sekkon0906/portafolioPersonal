@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://portafoliojmo.vercel.app/assets/fotoCV.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portafoliojmo.vercel.app/about.html" />
+  <script>(function(){var d=document.documentElement,off=false;try{if(localStorage.getItem('jfd_theme')==='light')d.setAttribute('data-theme','light');off=localStorage.getItem('jfd_skipBuildAnim')==='1';}catch(e){}if(!off&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('swarm-boot');var s=document.createElement('style');s.textContent='html.swarm-boot body{visibility:hidden}';document.head.appendChild(s);setTimeout(function(){d.classList.remove('swarm-boot')},4000);}})();</script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -27,21 +28,25 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="home.html">Inicio</a></li>
-      <li><a href="about.html">Sobre mí</a></li>
-      <li><a href="skills.html">Stack</a></li>
-      <li><a href="projects.html">Proyectos</a></li>
-      <li><a href="contact.html">Contacto</a></li>
-      <li><a href="cv-juan-felipe-medina.html">CV</a></li>
-      <li><a href="index.html" style="color:var(--white2);">↗ Card</a></li>
+      <li><a href="home.html" data-i18n="nav.inicio">Inicio</a></li>
+      <li><a href="about.html" data-i18n="nav.about">Sobre mí</a></li>
+      <li><a href="skills.html" data-i18n="nav.stack">Stack</a></li>
+      <li><a href="projects.html" data-i18n="nav.proyectos">Proyectos</a></li>
+      <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+      <li><a href="cv-juan-felipe-medina-es.html" data-cv-link data-i18n="nav.cv">CV</a></li>
+      <li><a href="index.html" style="color:var(--white2);" data-i18n="nav.card">↗ Card</a></li>
+      <li class="pref-toggles">
+        <button type="button" class="pref-btn" data-theme-toggle>☾ Oscuro</button>
+        <button type="button" class="pref-btn" data-lang-toggle>ES</button>
+      </li>
     </ul>
   </nav>
 
   <section id="about" style="padding-top:9rem;">
     <div class="grid-bg"></div>
     <div class="section-header reveal">
-      <span class="section-num">01 —</span>
-      <h2 class="section-title">Sobre mí</h2>
+      <span class="section-num" data-i18n="about.sectionNum">01 —</span>
+      <h2 class="section-title" data-i18n="about.sectionTitle">Sobre mí</h2>
       <div class="section-line"></div>
     </div>
     <div class="about-grid">
@@ -50,53 +55,53 @@
       <div class="about-info-panel reveal">
 
         <div class="role-block">
-          <div class="role-title">Co-founder &amp; CEO — Hytrex</div>
-          <div class="role-meta">Grupo de desarrollo de software · Colombia</div>
+          <div class="role-title" data-i18n-html="about.roleTitle">Co-founder &amp; CEO — Hytrex</div>
+          <div class="role-meta" data-i18n="about.roleMeta">Grupo de desarrollo de software · Colombia</div>
           <p>
-            Cofundé Hytrex para convertir ideas y problemas de negocio en tecnología de alto
+            <span data-i18n="about.roleP">Cofundé Hytrex para convertir ideas y problemas de negocio en tecnología de alto
             impacto: estrategia, diseño, ingeniería y entrega en un mismo lugar. Claridad,
-            propósito, impacto.
+            propósito, impacto.</span>
             <a href="https://hytrex-landing.vercel.app/" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">hytrex-landing.vercel.app ↗</a>
           </p>
         </div>
 
         <div class="info-chips">
           <div class="info-chip">
-            <span class="chip-label">Ubicación</span>
-            <span class="chip-val">Ibagué, Colombia 🇨🇴</span>
+            <span class="chip-label" data-i18n="about.chip.ubicacion.label">Ubicación</span>
+            <span class="chip-val" data-i18n="about.chip.ubicacion.val">Ibagué, Colombia 🇨🇴</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">Rol</span>
-            <span class="chip-val">Co-founder &amp; CEO @ Hytrex</span>
+            <span class="chip-label" data-i18n="about.chip.rol.label">Rol</span>
+            <span class="chip-val" data-i18n-html="about.chip.rol.val">Co-founder &amp; CEO @ Hytrex</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">Experiencia</span>
-            <span class="chip-val">Certificada · Develovers Group</span>
+            <span class="chip-label" data-i18n="about.chip.exp.label">Experiencia</span>
+            <span class="chip-val" data-i18n="about.chip.exp.val">Certificada · Develovers Group</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">Correo</span>
+            <span class="chip-label" data-i18n="about.chip.correo.label">Correo</span>
             <span class="chip-val">juan.medina@hytrex.co</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">LinkedIn</span>
+            <span class="chip-label" data-i18n="about.chip.linkedin.label">LinkedIn</span>
             <span class="chip-val">in/juan-medina-40b3ba269</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">GitHub</span>
+            <span class="chip-label" data-i18n="about.chip.github.label">GitHub</span>
             <span class="chip-val">github.com/Sekkon0906</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">Zona horaria</span>
-            <span class="chip-val">UTC −5 · COL</span>
+            <span class="chip-label" data-i18n="about.chip.tz.label">Zona horaria</span>
+            <span class="chip-val" data-i18n="about.chip.tz.val">UTC −5 · COL</span>
           </div>
           <div class="info-chip">
-            <span class="chip-label">Disponibilidad</span>
-            <span class="chip-val accent">Listo para contratar ●</span>
+            <span class="chip-label" data-i18n="about.chip.disp.label">Disponibilidad</span>
+            <span class="chip-val accent" data-i18n="about.chip.disp.val">Listo para contratar ●</span>
           </div>
         </div>
 
         <div class="quote-block">
-          <p>"Me importa el código mantenible, los sistemas que escalan más allá del demo,
+          <p data-i18n="about.quote">"Me importa el código mantenible, los sistemas que escalan más allá del demo,
              y entregar cosas que la gente realmente usa."</p>
           <cite>— Juan Felipe Medina O.</cite>
         </div>
@@ -105,28 +110,28 @@
       <!-- Panel derecho: bio + stats -->
       <div class="reveal">
         <div class="about-text">
-          <p>Soy <strong>Juan Felipe Medina</strong>, desarrollador de software
-             <strong>full-stack</strong> listo para sumarme a un equipo y con ganas de seguir
-             aprendiendo. Construyo aplicaciones con foco en arquitectura backend limpia e
+          <p data-i18n-html="about.p1">Soy <strong>Juan Felipe Medina</strong>, <strong>ingeniero de software</strong>
+             full-stack con énfasis en <strong>arquitectura en la nube</strong>, listo para sumarme
+             a un equipo y con ganas de seguir aprendiendo. Construyo aplicaciones con foco en arquitectura backend limpia e
              interfaces que no estorban, y las llevo hasta producción.</p>
-          <p>Mi experiencia está certificada: con <strong>Develovers Group</strong> trabajé en
+          <p data-i18n-html="about.p2">Mi experiencia está certificada: con <strong>Develovers Group</strong> trabajé en
              <strong>GESTEK</strong>, la plataforma de eventos de marca blanca que gestionó todo el
              proceso de <strong>FESTECH Ibagué 2026</strong> para la Alcaldía de Ibagué (17–19 sep.),
              desde el registro y la emisión de boletas hasta el control de acceso en puerta: 4.485
              boletas, 3.334 ingresos, 1.555 personas en el día pico y picos de 67 ingresos en 5
              minutos por una sola puerta. También estuve a cargo de la plataforma del
              <strong>consultorio estético de la Dra. Julieth Medina</strong> de 2023 a 2026.</p>
-          <p>Elijo la infraestructura por costo y portabilidad: he migrado proyectos de Supabase a
+          <p data-i18n-html="about.p3">Elijo la infraestructura por costo y portabilidad: he migrado proyectos de Supabase a
              Neon, Cloudflare R2 y Railway, y de Render y Vercel a un despliegue propio con GitHub
              Actions. Hoy también soy <strong>cofundador y CEO de Hytrex</strong>, el grupo de
              desarrollo de software que montamos en Colombia.</p>
         </div>
 
-        <h3 style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
+        <h3 data-i18n="about.h3.ia" style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
           IA dentro del flujo, no alrededor
         </h3>
         <div class="about-text">
-          <p>Trabajo a diario con <strong>modelos de pago</strong> (Claude, OpenAI, Gemini) y
+          <p data-i18n-html="about.ia.p1">Trabajo a diario con <strong>modelos de pago</strong> (Claude, OpenAI, Gemini) y
              <strong>locales</strong> (Ollama con qwen3 en mi propia GPU), y construyo agentes con
              herramientas y servidores MCP. Casi todo lo que construyo empieza por la pregunta de qué
              se puede automatizar, y cada vez más eso significa escribir <strong>servidores MCP
@@ -136,7 +141,7 @@
              solo un administrador puede autorizar y que pide confirmación antes de escribir.
              <strong>Atenea</strong> lleva esa idea a un microservicio de agentes que se adapta a
              cualquier negocio.</p>
-          <p>Mi <strong>entorno de desarrollo con IA</strong> lo alimento con skills propias para
+          <p data-i18n-html="about.ia.p2">Mi <strong>entorno de desarrollo con IA</strong> lo alimento con skills propias para
              Claude Code (arquitectura, UX, elección de modelo, radar legal y memoria) que uso en
              todos mis repos, y con una bóveda de Obsidian de unas 400 notas que funciona como
              <strong>grafo de conocimiento</strong>: un mapa por proyecto y un resumen e importancia
@@ -144,69 +149,69 @@
              sus decisiones, y las auditorías corren con flujos multiagente.</p>
         </div>
 
-        <h3 style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
+        <h3 data-i18n="about.h3.trayectoria" style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
           Trayectoria
         </h3>
         <div class="timeline">
           <div class="tl-item">
-            <span class="tl-date">2026 — Presente</span>
-            <div class="tl-title">Co-founder &amp; CEO · Hytrex</div>
-            <p class="tl-desc">Grupo de desarrollo de software en Colombia. Estrategia, diseño e ingeniería de producto de punta a punta.</p>
+            <span class="tl-date" data-i18n="about.tl1.date">2026 — Presente</span>
+            <div class="tl-title" data-i18n-html="about.tl1.title">Co-founder &amp; CEO · Hytrex</div>
+            <p class="tl-desc" data-i18n="about.tl1.desc">Grupo de desarrollo de software en Colombia. Estrategia, diseño e ingeniería de producto de punta a punta.</p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">Sep. 2026</span>
-            <div class="tl-title">FESTECH Ibagué 2026 · Alcaldía de Ibagué</div>
-            <p class="tl-desc">GESTEK gestionó todo el proceso del evento (17–19 sep.), del registro y la emisión de boletas al control de acceso en puerta: 4.485 boletas, 3.334 ingresos, 1.555 personas en el día pico y picos de 67 ingresos en 5 minutos por una sola puerta.</p>
+            <span class="tl-date" data-i18n="about.tl2.date">Sep. 2026</span>
+            <div class="tl-title" data-i18n="about.tl2.title">FESTECH Ibagué 2026 · Alcaldía de Ibagué</div>
+            <p class="tl-desc" data-i18n="about.tl2.desc">GESTEK gestionó todo el proceso del evento (17–19 sep.), del registro y la emisión de boletas al control de acceso en puerta: 4.485 boletas, 3.334 ingresos, 1.555 personas en el día pico y picos de 67 ingresos en 5 minutos por una sola puerta.</p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">Mar. 2026 — Jul. 2026</span>
-            <div class="tl-title">Desarrollador de software · Develovers Group S.A.S. <span style="opacity:.6">(certificada)</span></div>
-            <p class="tl-desc">GESTEK, plataforma de eventos de marca blanca: análisis, diseño, implementación e integración de funcionalidades con desarrollo agéntico supervisado.</p>
+            <span class="tl-date" data-i18n="about.tl3.date">Mar. 2026 — Jul. 2026</span>
+            <div class="tl-title" data-i18n-html="about.tl3.title">Desarrollador de software · Develovers Group S.A.S. <span style="opacity:.6">(certificada)</span></div>
+            <p class="tl-desc" data-i18n="about.tl3.desc">GESTEK, plataforma de eventos de marca blanca: análisis, diseño, implementación e integración de funcionalidades con desarrollo agéntico supervisado.</p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">2023 — 2026</span>
-            <div class="tl-title">Desarrollador full-stack · Consultorio Estético Dra. Julieth Medina <span style="opacity:.6">(certificada)</span></div>
-            <p class="tl-desc">Análisis, diseño, desarrollo, puesta en producción y mantenimiento de la plataforma clínica: agendamiento, consentimiento con firma electrónica, panel y analítica.</p>
+            <span class="tl-date" data-i18n="about.tl4.date">2023 — 2026</span>
+            <div class="tl-title" data-i18n-html="about.tl4.title">Desarrollador full-stack · Consultorio Estético Dra. Julieth Medina <span style="opacity:.6">(certificada)</span></div>
+            <p class="tl-desc" data-i18n="about.tl4.desc">Análisis, diseño, desarrollo, puesta en producción y mantenimiento de la plataforma clínica: agendamiento, consentimiento con firma electrónica, panel y analítica.</p>
           </div>
         </div>
 
-        <h3 id="certificaciones" style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
+        <h3 id="certificaciones" data-i18n="about.h3.certs" style="font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.22em;text-transform:uppercase;margin:2.6rem 0 1rem;">
           Certificaciones e insignias
         </h3>
         <div class="timeline">
           <div class="tl-item">
-            <span class="tl-date">Nov. 2026 · 40 horas</span>
-            <div class="tl-title">AWS Academy Graduate — Cloud Developing</div>
-            <p class="tl-desc">Amazon Web Services · <a href="https://www.credly.com/go/V1s0sIQN" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
+            <span class="tl-date" data-i18n="about.cert1.date">Nov. 2026 · 40 horas</span>
+            <div class="tl-title" data-i18n="about.cert1.title">AWS Academy Graduate — Cloud Developing</div>
+            <p class="tl-desc" data-i18n-html="about.cert1.desc">Amazon Web Services · <a href="https://www.credly.com/go/V1s0sIQN" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">Ago. 2025 · 6 horas</span>
-            <div class="tl-title">Introduction to Scrum Master Training</div>
-            <p class="tl-desc">Coursera · LearnQuest · <a href="https://coursera.org/verify/EB0KJ675QA3E" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Coursera ↗</a></p>
+            <span class="tl-date" data-i18n="about.cert2.date">Ago. 2025 · 6 horas</span>
+            <div class="tl-title" data-i18n="about.cert2.title">Introduction to Scrum Master Training</div>
+            <p class="tl-desc" data-i18n-html="about.cert2.desc">Coursera · LearnQuest · <a href="https://coursera.org/verify/EB0KJ675QA3E" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Coursera ↗</a></p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">Abr. 2025 · 20 horas</span>
-            <div class="tl-title">AWS Academy Graduate — Cloud Foundations</div>
-            <p class="tl-desc">Amazon Web Services · <a href="https://www.credly.com/go/rGBo51yY" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
+            <span class="tl-date" data-i18n="about.cert3.date">Abr. 2025 · 20 horas</span>
+            <div class="tl-title" data-i18n="about.cert3.title">AWS Academy Graduate — Cloud Foundations</div>
+            <p class="tl-desc" data-i18n-html="about.cert3.desc">Amazon Web Services · <a href="https://www.credly.com/go/rGBo51yY" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Verificar en Credly ↗</a></p>
           </div>
           <div class="tl-item">
-            <span class="tl-date">Abr. 2025</span>
-            <div class="tl-title">Google Cloud — 6 insignias de finalización</div>
-            <p class="tl-desc">Digital Transformation with Google Cloud · Exploring Data Transformation with Google Cloud · Innovating with Google Cloud Artificial Intelligence · Infrastructure and Application Modernization with Google Cloud · Trust and Security with Google Cloud · Scaling with Google Cloud Operations · <a href="https://www.skills.google/public_profiles/ca1e6001-8392-4f69-8495-a233333f2fcd" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Ver perfil público ↗</a></p>
+            <span class="tl-date" data-i18n="about.cert4.date">Abr. 2025</span>
+            <div class="tl-title" data-i18n="about.cert4.title">Google Cloud — 6 insignias de finalización</div>
+            <p class="tl-desc" data-i18n-html="about.cert4.desc">Digital Transformation with Google Cloud · Exploring Data Transformation with Google Cloud · Innovating with Google Cloud Artificial Intelligence · Infrastructure and Application Modernization with Google Cloud · Trust and Security with Google Cloud · Scaling with Google Cloud Operations · <a href="https://www.skills.google/public_profiles/ca1e6001-8392-4f69-8495-a233333f2fcd" target="_blank" rel="noopener" style="color:var(--accent-soft);text-decoration:none;">Ver perfil público ↗</a></p>
           </div>
         </div>
 
         <div class="stat-grid">
-          <div class="stat-card"><span class="stat-num">3+</span><span class="stat-label">Años construyendo productos</span></div>
-          <div class="stat-card"><span class="stat-num">4.485</span><span class="stat-label">Boletas en FESTECH Ibagué 2026</span></div>
-          <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">Experiencias certificadas</span></div>
-          <div class="stat-card"><span class="stat-num">1</span><span class="stat-label">Grupo de desarrollo cofundado</span></div>
+          <div class="stat-card"><span class="stat-num">3+</span><span class="stat-label" data-i18n="about.statYears">Años construyendo productos</span></div>
+          <div class="stat-card"><span class="stat-num">4.485</span><span class="stat-label" data-i18n="about.statBoletas">Boletas en FESTECH Ibagué 2026</span></div>
+          <div class="stat-card"><span class="stat-num">2</span><span class="stat-label" data-i18n="about.statCert">Experiencias certificadas</span></div>
+          <div class="stat-card"><span class="stat-num">1</span><span class="stat-label" data-i18n="about.statGrupo">Grupo de desarrollo cofundado</span></div>
         </div>
         <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="projects.html" class="btn-primary">Ver mis proyectos →</a>
-          <a href="skills.html" class="btn-ghost">Mi stack</a>
-          <a href="cv-juan-felipe-medina.html" class="btn-ghost">Ver CV</a>
-          <a href="assets/cv/CV_Juan_Felipe_Medina_ES.pdf" class="btn-ghost" download>Descargar CV (PDF)</a>
+          <a href="projects.html" class="btn-primary" data-i18n="about.btnProjects">Ver mis proyectos →</a>
+          <a href="skills.html" class="btn-ghost" data-i18n="about.btnStack">Mi stack</a>
+          <a href="cv-juan-felipe-medina-es.html" class="btn-ghost" data-cv-link data-i18n="about.btnCV">Ver CV</a>
+          <a href="assets/cv/CV_Juan_Felipe_Medina_ES.pdf" class="btn-ghost" download data-cv-pdf data-i18n="about.btnDownload">Descargar CV (PDF)</a>
         </div>
       </div>
 
@@ -214,9 +219,12 @@
   </section>
 
   <footer>
-    <p>© 2026 Juan Felipe Medina O. — Sekkon0906</p>
-    <p>Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
+    <p data-i18n="footer.copy">© 2026 Juan Felipe Medina O. — Sekkon0906</p>
+    <p data-i18n-html="footer.made">Hecho desde <a href="contact.html">Ibagué, Colombia 🇨🇴</a></p>
   </footer>
+  <script src="js/i18n-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/swarm.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
