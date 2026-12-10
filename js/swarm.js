@@ -85,25 +85,28 @@
   if (reduce || disabled) { root.classList.remove('swarm-boot'); done(); return; }
 
   const selector = document.body.getAttribute('data-swarm') || 'nav, .reveal';
-  const vw = window.innerWidth, vh = window.innerHeight;
-  const targets = Array.from(document.querySelectorAll(selector))
-    .filter(el => {
-      const r = el.getBoundingClientRect();
-      return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
-    })
-    .sort((a, b) => {
-      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-      return (ra.top - rb.top) || (ra.left - rb.left);
-    });
+  const vw = () => window.innerWidth, vh = () => window.innerHeight;
+  const byPosition = (a, b) => {
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    return (ra.top - rb.top) || (ra.left - rb.left);
+  };
+  const inView = r => r.bottom > 0 && r.top < vh() && r.right > 0 && r.left < vw();
 
-  targets.forEach(el => el.classList.add('swarm-pending'));
+  const all = Array.from(document.querySelectorAll(selector)).filter(el => {
+    const r = el.getBoundingClientRect();
+    return r.width > 4 && r.height > 4;
+  });
+  const first = all.filter(el => inView(el.getBoundingClientRect())).sort(byPosition);
+  const later = all.filter(el => !first.includes(el));
+
+  all.forEach(el => el.classList.add('swarm-pending'));
   root.classList.remove('swarm-boot');
-  if (!targets.length) { done(); return; }
+  if (!all.length) { done(); return; }
 
   const COLORS = ['#E10600', '#4a9eff', '#39d98a', '#f5a524'];
   const TAGS = ['layout', 'style', 'content', 'deploy'];
-  const n = Math.min(4, Math.max(2, Math.ceil(targets.length / 3)));
-  let aborted = false;
+  const live = new Set();
+  let aborted = false, squad = 0;
 
   function reveal(el) {
     el.style.transitionDelay = '0s';
@@ -113,8 +116,8 @@
   }
 
   const ease = p => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-  const clampX = x => Math.max(6, Math.min(vw - 6, x));
-  const clampY = y => Math.max(6, Math.min(vh - 6, y));
+  const clampX = x => Math.max(6, Math.min(vw() - 6, x));
+  const clampY = y => Math.max(6, Math.min(vh() - 6, y));
 
   function makeAgent(i) {
     const c = COLORS[i % COLORS.length];
@@ -129,11 +132,12 @@
     box.style.setProperty('--c', c);
     document.body.append(box, el);
 
-    // Entra desde un borde distinto según el índice
-    const edges = [[-40, vh * .3], [vw + 40, vh * .2], [vw * .3, vh + 40], [vw * .8, -40]];
+    const W = vw(), H = vh();
+    const edges = [[-40, H * .3], [W + 40, H * .2], [W * .3, H + 40], [W * .8, -40], [-40, H * .8], [W + 40, H * .75]];
     const [x, y] = edges[i % edges.length];
     const agent = { el, box, x, y, s: 1 };
     place(agent);
+    live.add(agent);
     return agent;
   }
 
@@ -171,12 +175,14 @@
     a.s = 1; place(a);
   }
 
-  async function build(a, target) {
+  async function build(a, target, fast) {
+    if (!target.classList.contains('swarm-pending')) return;
     const r = target.getBoundingClientRect();
+    if (!inView(r)) { reveal(target); return; }
     const x0 = clampX(r.left), y0 = clampY(r.top);
     const x1 = clampX(r.right), y1 = clampY(r.bottom);
 
-    await fly(a, x0, y0, 260);
+    await fly(a, x0, y0, fast ? 180 : 260);
     if (aborted) return;
     await click(a);
 
@@ -187,7 +193,7 @@
     a.box.style.opacity = '1';
 
     const area = (x1 - x0) * (y1 - y0);
-    await fly(a, x1, y1, 240 + Math.min(260, Math.sqrt(area) * .35), (cx, cy) => {
+    await fly(a, x1, y1, (fast ? 180 : 240) + Math.min(240, Math.sqrt(area) * .3), (cx, cy) => {
       a.box.style.width = Math.max(0, cx - x0) + 'px';
       a.box.style.height = Math.max(0, cy - y0) + 'px';
     });
@@ -195,34 +201,65 @@
 
     reveal(target);
     a.box.style.opacity = '0';
-    await wait(70);
+    await wait(60);
   }
 
   async function exit(a) {
-    const out = a.x < vw / 2 ? -60 : vw + 60;
+    const out = a.x < vw() / 2 ? -60 : vw() + 60;
     await fly(a, out, a.y + (Math.random() * 120 - 60), 300);
     a.el.remove();
     a.box.remove();
+    live.delete(a);
   }
 
-  const agents = Array.from({ length: n }, (_, i) => makeAgent(i));
-  const lanes = agents.map(() => []);
-  targets.forEach((el, i) => lanes[i % n].push(el));
+  // Un escuadrón construye una tanda de bloques en paralelo y se retira
+  function dispatch(batch, fast) {
+    const n = Math.min(4, Math.max(fast ? 1 : 2, Math.ceil(batch.length / (fast ? 2 : 3))));
+    const base = squad;
+    squad += n;
+    const agents = Array.from({ length: n }, (_, i) => makeAgent(base + i));
+    const lanes = agents.map(() => []);
+    batch.forEach((el, i) => lanes[i % n].push(el));
+    return Promise.all(agents.map(async (a, i) => {
+      await wait(i * 80);
+      for (const el of lanes[i]) {
+        if (aborted) break;
+        await build(a, el, fast);
+      }
+      if (!aborted) await exit(a);
+    }));
+  }
 
-  Promise.all(agents.map(async (a, i) => {
-    await wait(i * 90);
-    for (const el of lanes[i]) {
-      if (aborted) break;
-      await build(a, el);
+  // Zonas nuevas: lo que entra en pantalla al hacer scroll se construye al llegar
+  let queue = [], timer = null;
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      queue.push(e.target);
+    });
+    if (queue.length && !timer) {
+      timer = setTimeout(() => {
+        const batch = queue.sort(byPosition);
+        queue = []; timer = null;
+        if (!aborted) dispatch(batch, true);
+      }, 120);
     }
-    if (!aborted) await exit(a);
-  })).then(done);
+  }, { threshold: .18 });
+
+  dispatch(first, false).then(() => {
+    done();
+    if (io) later.forEach(el => io.observe(el));
+    else later.forEach(reveal);
+  });
 
   function skip() {
     if (aborted) return;
     aborted = true;
-    targets.forEach(el => { if (el.classList.contains('swarm-pending')) reveal(el); });
-    agents.forEach(a => { a.el.remove(); a.box.remove(); });
+    if (io) io.disconnect();
+    all.forEach(el => { if (el.classList.contains('swarm-pending')) reveal(el); });
+    live.forEach(a => { a.el.remove(); a.box.remove(); });
+    live.clear();
     done();
   }
   if (skipBtn) skipBtn.addEventListener('click', skip);

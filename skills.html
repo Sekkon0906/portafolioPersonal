@@ -119,6 +119,19 @@
           <span class="badge">GitHub Actions</span>
         </div>
       </div>
+      <div class="reveal">
+        <div class="group-label" data-i18n="skills.group.aws">AWS · formación certificada</div>
+        <div class="badges">
+          <span class="badge">EC2</span>
+          <span class="badge">S3</span>
+          <span class="badge">Lambda</span>
+          <span class="badge">API Gateway</span>
+          <span class="badge">RDS · DynamoDB</span>
+          <span class="badge">VPC · IAM</span>
+          <span class="badge">CloudFront</span>
+          <span class="badge">CloudWatch</span>
+        </div>
+      </div>
     </div>
 
     <h3 class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">B —</span><span data-i18n="skills.h3.b">Otras herramientas que he usado</span></h3>
@@ -218,6 +231,116 @@
       </div>
     </div>
 
+    <h3 id="arquitecturas" class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1rem;"><span class="section-num" style="margin-right:.8rem;">D —</span><span data-i18n="skills.h3.d">Arquitecturas en la nube</span></h3>
+    <p class="skills-subtitle reveal" data-i18n="arch.intro">Cómo despliego hoy y hacia dónde voy. Elige una arquitectura y pasa el mouse (o toca) cada pieza para ver qué hace.</p>
+
+    <div class="arch reveal">
+      <div class="arch-tabs" role="tablist">
+        <button class="arch-tab active" role="tab" data-arch="aws">AWS <small data-i18n="arch.tag.ref">referencia</small></button>
+        <button class="arch-tab" role="tab" data-arch="consultorio">Vercel · Railway · Neon <small data-i18n="arch.tag.prod">producción</small></button>
+        <button class="arch-tab" role="tab" data-arch="devup">Cloudflare · Railway <small data-i18n="arch.tag.dev">en desarrollo</small></button>
+        <button class="arch-tab" role="tab" data-arch="gestek">cPanel · Supabase <small data-i18n="arch.tag.prod">producción</small></button>
+      </div>
+
+      <div class="arch-panel active" data-arch="aws">
+        <p class="arch-note" data-i18n="arch.aws.note">Diseño de referencia que estudié en AWS Academy (Cloud Foundations y Cloud Developing). Todavía no tengo un proyecto propio en producción sobre AWS: es el siguiente paso de la ruta.</p>
+        <div class="arch-flow">
+          <button class="arch-node" data-key="arch.n.user"><b data-i18n="arch.user">Usuario</b><span>web · móvil</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.aws.cf"><b>CloudFront</b><span>CDN</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.aws.s3"><b>S3</b><span>frontend</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.aws.apigw"><b>API Gateway</b><span>REST</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.aws.lambda"><b>Lambda</b><span>Node.js</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.aws.rds"><b>RDS</b><span>PostgreSQL</span></button>
+        </div>
+        <div class="arch-side">
+          <button class="arch-node mini" data-key="arch.aws.cognito"><b>Cognito</b><span>auth</span></button>
+          <button class="arch-node mini" data-key="arch.aws.iam"><b>IAM · VPC</b><span>seguridad</span></button>
+          <button class="arch-node mini" data-key="arch.aws.cw"><b>CloudWatch</b><span>logs</span></button>
+        </div>
+      </div>
+
+      <div class="arch-panel" data-arch="consultorio">
+        <p class="arch-note" data-i18n="arch.consultorio.note">En producción: Consultorio Estético. Unos 5 USD/mes, sin SDK de proveedor y portable.</p>
+        <div class="arch-flow">
+          <button class="arch-node" data-key="arch.n.user"><b data-i18n="arch.user">Usuario</b><span>web · móvil</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.c.next"><b>Next.js 16</b><span>Vercel</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.c.api"><b>API Express</b><span>Railway</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.c.neon"><b>PostgreSQL 18</b><span>Neon</span></button>
+        </div>
+        <div class="arch-side">
+          <button class="arch-node mini" data-key="arch.c.r2"><b>Cloudflare R2</b><span>archivos</span></button>
+          <button class="arch-node mini" data-key="arch.c.auth"><b>Auth propia</b><span>JWT · argon2id</span></button>
+          <button class="arch-node mini" data-key="arch.c.mcp"><b>MCP</b><span>copiloto IA</span></button>
+        </div>
+      </div>
+
+      <div class="arch-panel" data-arch="devup">
+        <p class="arch-note" data-i18n="arch.devup.note">En desarrollo: DevUP, multi-organización con aislamiento por RLS.</p>
+        <div class="arch-flow">
+          <button class="arch-node" data-key="arch.n.user"><b data-i18n="arch.user">Usuario</b><span>web · móvil</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.d.web"><b>Next.js 15</b><span>Cloudflare Workers</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.d.api"><b>Fastify + WS</b><span>Railway</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.d.db"><b>PostgreSQL 17</b><span>RLS</span></button>
+        </div>
+        <div class="arch-side">
+          <button class="arch-node mini" data-key="arch.d.s3"><b>S3 · MinIO</b><span>storage</span></button>
+          <button class="arch-node mini" data-key="arch.d.rtc"><b>WebRTC</b><span>voz · video</span></button>
+          <button class="arch-node mini" data-key="arch.d.docker"><b>Docker</b><span>local · CI</span></button>
+        </div>
+      </div>
+
+      <div class="arch-panel" data-arch="gestek">
+        <p class="arch-note" data-i18n="arch.gestek.note">En producción: GESTEK, la plataforma que operó FESTECH Ibagué 2026.</p>
+        <div class="arch-flow">
+          <button class="arch-node" data-key="arch.n.user"><b data-i18n="arch.user">Usuario</b><span>web · móvil</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.g.spa"><b>React 18 PWA</b><span>Vite</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.g.api"><b>API Express</b><span>cPanel</span></button>
+          <i class="arch-link"></i>
+          <button class="arch-node" data-key="arch.g.db"><b>PostgreSQL</b><span>Supabase</span></button>
+        </div>
+        <div class="arch-side">
+          <button class="arch-node mini" data-key="arch.g.gha"><b>GitHub Actions</b><span>build · deploy</span></button>
+          <button class="arch-node mini" data-key="arch.g.rt"><b>Realtime · RLS</b><span>Supabase</span></button>
+          <button class="arch-node mini" data-key="arch.g.mcp"><b>OAuth2 + MCP</b><span>agentes</span></button>
+        </div>
+      </div>
+
+      <div class="arch-detail" aria-live="polite" data-i18n="arch.hint">Pasa el mouse o toca una pieza para ver qué hace.</div>
+    </div>
+
+    <h3 id="ruta" class="reveal" style="font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:4rem 0 1.8rem;"><span class="section-num" style="margin-right:.8rem;">E —</span><span data-i18n="skills.h3.e">Ruta: lo que viene</span></h3>
+    <ol class="roadmap reveal">
+      <li class="done">
+        <span class="rm-date" data-i18n="rm.1.date">Abr. 2025</span>
+        <span class="rm-title">AWS Academy — Cloud Foundations</span>
+      </li>
+      <li class="done">
+        <span class="rm-date" data-i18n="rm.2.date">Nov. 2026</span>
+        <span class="rm-title">AWS Academy — Cloud Developing</span>
+      </li>
+      <li class="next">
+        <span class="rm-date" data-i18n="rm.next">Próximo</span>
+        <span class="rm-title">AWS Certified Solutions Architect — Associate</span>
+      </li>
+      <li class="next">
+        <span class="rm-date" data-i18n="rm.next">Próximo</span>
+        <span class="rm-title" data-i18n="rm.4.title">Llevar un proyecto propio a AWS con la arquitectura de referencia</span>
+      </li>
+    </ol>
+
     <div style="margin-top:4rem; display:flex; gap:1rem; flex-wrap:wrap;" class="reveal">
       <a href="projects.html" class="btn-primary" data-i18n="skills.btnProjects">Ver proyectos →</a>
       <a href="about.html" class="btn-ghost" data-i18n="skills.btnAbout">Sobre mí</a>
@@ -232,5 +355,6 @@
   <script src="js/i18n.js"></script>
   <script src="js/swarm.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/arch.js"></script>
 </body>
 </html>
