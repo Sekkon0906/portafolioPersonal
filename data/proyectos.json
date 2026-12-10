@@ -15,11 +15,19 @@
       "stack": ["React 18", "Vite", "Express 5", "Supabase", "PostgreSQL", "cPanel", "GitHub Actions", "Sentry", "MCP · OAuth2", "Mercado Pago", "Turnstile", "Playwright"],
       "logros": [
         "4.485 boletas en FESTECH Ibagué 2026",
-        "3.334 ingresos",
+        "Más de 7.000 ingresos en los 3 días",
         "1.555 personas en el día pico",
         "Picos de 67 ingresos en 5 minutos por una sola puerta",
         "Más de 1.800 pruebas automatizadas",
         "Verificación de JWT local: ahorro de más de 100.000 llamadas diarias"
+      ],
+      "logros_en": [
+        "4,485 tickets at FESTECH Ibagué 2026",
+        "More than 7,000 check-ins over the 3 days",
+        "1,555 people on the peak day",
+        "Peaks of 67 check-ins in 5 minutes through a single gate",
+        "More than 1,800 automated tests",
+        "Local JWT verification: more than 100,000 daily calls saved"
       ],
       "arquitectura": {
         "resumen": "SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → PostgreSQL en Supabase (Auth, Storage, Realtime, RLS). Build en GitHub Actions publicado a una rama deploy. Antes: Vercel + Render (hasta sep. 2026).",
@@ -43,6 +51,10 @@
       "logros": [
         "Auditoría de seguridad con 4 fallos críticos corregidos",
         "Infraestructura por ~5 USD/mes"
+      ],
+      "logros_en": [
+        "Security audit with 4 critical issues fixed",
+        "Infrastructure for about $5 USD/month"
       ],
       "arquitectura": {
         "resumen": "Next.js 16 en Vercel → API Express en Railway → PostgreSQL 18 en Neon con SQL directo (sin SDK de proveedor) + archivos en Cloudflare R2. Auth propia: JWT en memoria, refresh rotativo en cookie httpOnly, argon2id y Google OAuth. Antes: Supabase (base, auth y storage) hasta sep. 2026.",
@@ -178,6 +190,7 @@
       "rol": null,
       "stack": ["Expo", "React 19", "SQLite WASM · OPFS", "Express 5", "Zod", "Drizzle", "PostgreSQL", "PWA"],
       "logros": ["Catálogo de 136 ejercicios"],
+      "logros_en": ["136-exercise catalog"],
       "arquitectura": {
         "resumen": "Expo Router con salida web + React 19 → SQLite WASM sobre OPFS como fuente de verdad (\"el teléfono manda, la nube copia\") → API Express 5 + Zod → PostgreSQL como copia. Esquema en Drizzle para los dos dialectos, verificado con db:check.",
         "diagrama": null

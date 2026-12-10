@@ -1,6 +1,9 @@
 import { sound } from './audio.js';
 import { runBoot } from './boot.js';
 import { startBackground } from './background.js';
+import { startHeroes } from './sprite.js';
+import { initJugador } from './jugador.js';
+import { initBiblioteca } from './biblioteca.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -40,84 +43,121 @@ function paintCv() {
 paintCv();
 document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', paintCv));
 
-/* ---------- Navegación entre pantallas ---------- */
+/* ---------- Navegación ----------
+   Rutas: #jugador, #contacto, #biblioteca y #biblioteca/<id> (un juego). */
 let current = 'boot';
+let param = null;
+
+const visible = el => el.getClientRects().length > 0;   // también sirve para nodos SVG
 
 function items(name = current) {
-  return [...screens[name].querySelectorAll('[data-item]')];
+  return [...screens[name].querySelectorAll('[data-item]')].filter(visible);
 }
 
 function select(el, { silent } = {}) {
-  const list = items();
-  list.forEach(i => i.classList.toggle('is-sel', i === el));
-  if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+  if (!el) return;
+  items().forEach(i => i.classList.toggle('is-sel', i === el));
+  if (document.activeElement !== el) el.focus({ preventScroll: false });
   if (!silent) sound.move();
 }
 
-function show(name, { fromHash } = {}) {
-  if (!screens[name]) name = 'menu';
+function parse(route) {
+  const [name, p] = (route || 'menu').split('/');
+  return { name: screens[name] ? name : 'menu', p: p || null };
+}
+
+function show(route, { fromHash } = {}) {
+  const { name, p } = parse(route);
+  const changed = name !== current;
   Object.entries(screens).forEach(([k, el]) => {
     el.classList.toggle('active', k === name);
     el.toggleAttribute('hidden', k !== name);
   });
-  screens[name].classList.remove('entering');
-  void screens[name].offsetWidth;
-  screens[name].classList.add('entering');
+  if (changed) {
+    screens[name].classList.remove('entering');
+    void screens[name].offsetWidth;
+    screens[name].classList.add('entering');
+  }
   current = name;
+  param = p;
+
+  if (name === 'jugador') jugador.enter();
+  if (name === 'biblioteca') biblioteca.route(p);
 
   const first = items(name)[0];
   if (first) select(first, { silent: true });
 
-  const title = screens[name].querySelector('h1, h2');
+  const title = [...screens[name].querySelectorAll('h1, h2')].find(visible);
   if (title && live) live.textContent = title.textContent;
 
   if (!fromHash && name !== 'boot') {
-    const hash = name === 'menu' ? '' : '#' + name;
+    const hash = name === 'menu' ? '' : '#' + name + (p ? '/' + p : '');
     if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
   }
   document.body.dataset.screen = name;
+  heroes.refresh();
 }
 
 function back() {
   if (current === 'menu' || current === 'boot') return;
   sound.back();
+  if (current === 'biblioteca' && param) {
+    const id = param;
+    show('biblioteca');
+    biblioteca.focusCard(id, el => select(el, { silent: true }));
+    return;
+  }
   show('menu');
 }
 
-/* Ratón y toque: pasar por encima selecciona; clic/tap activa */
-document.querySelectorAll('[data-item]').forEach(el => {
-  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') select(el); });
-  el.addEventListener('focus', () => items().forEach(i => i.classList.toggle('is-sel', i === el)));
+/* Ratón y toque: pasar por encima selecciona; clic/tap activa.
+   Delegado: también vale para lo que se genera después (medallas, juegos). */
+document.addEventListener('pointerover', e => {
+  const el = e.target.closest('[data-item]');
+  if (el && e.pointerType === 'mouse' && !el.classList.contains('is-sel')) select(el);
 });
-document.querySelectorAll('[data-go]').forEach(el => {
-  el.addEventListener('click', () => { sound.select(); show(el.dataset.go); });
+document.addEventListener('focusin', e => {
+  const el = e.target.closest('[data-item]');
+  if (el) items().forEach(i => i.classList.toggle('is-sel', i === el));
 });
-document.querySelectorAll('[data-back]').forEach(el => el.addEventListener('click', back));
-document.querySelectorAll('a[data-item]').forEach(el => el.addEventListener('click', () => sound.select()));
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { sound.select(); show(go.dataset.go); return; }
+  if (e.target.closest('[data-back]')) { back(); return; }
+  if (e.target.closest('a[data-item]')) sound.select();
+});
 
-/* Teclado */
+/* Teclado: ↑↓ siempre; ←→ en las rejillas (contacto y biblioteca) */
 addEventListener('keydown', e => {
   if (current === 'boot') return;
+  const grid = current === 'contacto' || current === 'biblioteca';
   const list = items();
   const idx = list.indexOf(document.activeElement);
   const k = e.key;
-  if (['ArrowDown', 's', 'S'].includes(k) || (k === 'ArrowRight' && current === 'contacto')) {
+  if (['ArrowDown', 's', 'S'].includes(k) || (k === 'ArrowRight' && grid)) {
     e.preventDefault();
     select(list[(idx + 1 + list.length) % list.length]);
-  } else if (['ArrowUp', 'w', 'W'].includes(k) || (k === 'ArrowLeft' && current === 'contacto')) {
+  } else if (['ArrowUp', 'w', 'W'].includes(k) || (k === 'ArrowLeft' && grid)) {
     e.preventDefault();
     select(list[(idx - 1 + list.length) % list.length]);
   } else if (k === 'Escape' || k === 'Backspace') {
     if (current !== 'menu') { e.preventDefault(); back(); }
+  } else if ((k === 'Enter' || k === ' ') && document.activeElement && document.activeElement.matches('g[data-item]')) {
+    e.preventDefault();
+    document.activeElement.dispatchEvent(new Event('click', { bubbles: true }));
   }
 });
 
-addEventListener('popstate', () => {
-  const name = location.hash.slice(1) || 'menu';
-  show(screens[name] ? name : 'menu', { fromHash: true });
-});
+addEventListener('popstate', () => show(location.hash.slice(1) || 'menu', { fromHash: true }));
 
 /* ---------- Arranque ---------- */
+const heroes = startHeroes({ reduced });
+const jugador = initJugador({ onMove: el => select(el) });
+const biblioteca = initBiblioteca({
+  reduced,
+  open: id => { sound.select(); show('biblioteca/' + id); },
+  onMove: el => select(el),
+});
 startBackground($('#bg'), { reduced });
 
 const target = location.hash.slice(1);
@@ -125,8 +165,9 @@ let booted = false;
 try { booted = sessionStorage.getItem('jmo_booted') === '1'; } catch (e) {}
 
 async function start() {
-  if (booted || screens[target]) {
-    show(screens[target] ? target : 'menu', { fromHash: true });
+  await biblioteca.ready;
+  if (booted || screens[parse(target).name] && target) {
+    show(target || 'menu', { fromHash: true });
     return;
   }
   show('boot', { fromHash: true });
