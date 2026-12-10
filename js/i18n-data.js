@@ -252,6 +252,7 @@ window.I18N = {
     'projects.barf.status': 'Producción · Clientes reales',
     'projects.barf.title': 'New Blood Premium BARF — Panel admin + agente de ventas IA',
     'projects.barf.desc': 'Automatización de punta a punta para una empresa colombiana de alimentación canina natural. Panel administrativo con métricas en tiempo real, ciclo de vida completo del pedido (pendiente → pagado → enviado → entregado), descuento automático de stock al despachar, etiquetas de envío en PDF y export CSV. <strong>"Diana"</strong>, agente autónomo en WhatsApp, cierra ventas de punta a punta: saludo, cálculo de ración, cotización, confirmación y verificación de pago. Un flujo diario en n8n calcula el agotamiento estimado por pedido y avisa 3 días antes.',
+    "projects.barf.arch": "<b>Arquitectura:</b> panel admin (SPA estática en Vercel) → módulos JS por área (pedidos, inventario, clientes, pagos, estadísticas) → Supabase (PostgreSQL y login con correo). Cuando un pedido cambia de estado se disparan webhooks de n8n (por ejemplo, al despacharlo); el agente «Diana» atiende por WhatsApp con Whapi.cloud, LangChain y GPT-4.1.",
     'projects.barf.noLink': 'Proyecto privado · Cliente real en Colombia',
 
     'projects.sorteos.badge': 'En producción',
@@ -266,6 +267,7 @@ window.I18N = {
     'projects.atenea.status': 'Repo privado · Primer cliente: MeDinero',
     'projects.atenea.title': 'Atenea — Microservicio de agentes de IA para cualquier negocio',
     'projects.atenea.desc': 'Asistente conversacional que se adapta a cada negocio: la app cliente define perfil, contexto y herramientas, y el agente las ejecuta por <strong>webhook firmado con HMAC</strong>, sin tocar la base del negocio. Modelo de respaldo, notas de voz con Whisper, cupo de tokens por cliente, historial por usuario y panel para elegir modelo y apariencia. Primer cliente: <strong>MeDinero</strong>.',
+    "projects.atenea.arch": "<b>Arquitectura:</b> app cliente (perfil, contexto y herramientas, con su API key) → API Hono <code>/v1/conversar</code> en Railway → modelo (Groq por defecto, Ollama o Claude) → webhook firmado con HMAC hacia la app cliente. Un PostgreSQL opcional guarda clientes, llaves, cupo de tokens y auditoría; las notas de voz se transcriben con Whisper en Groq y hay un panel de administración propio.",
     'projects.atenea.noLink': 'Repositorio privado · Sin URL pública',
 
     'projects.medinero.noDeploy': 'Sin URL pública',
@@ -273,6 +275,7 @@ window.I18N = {
     'projects.medinero.status': 'Repo privado · Asistente sobre Atenea',
     'projects.medinero.title': 'MeDinero — App de finanzas personales con asistente de IA',
     'projects.medinero.desc': 'PWA para iPhone que registra gastos por voz (Siri), a mano, con foto del recibo y desde los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y lee desprendibles de nómina. Aislamiento por usuario con <strong>RLS</strong>. Asistente con voz y <strong>avatar 3D</strong> sobre Atenea.',
+    "projects.medinero.arch": "<b>Arquitectura:</b> PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Atenea y vuelve por webhook HMAC a <code>/api/herramientas</code>; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.",
     'projects.medinero.noLink': 'Repositorio privado · Sin URL pública',
 
     'projects.devup.badge': 'En desarrollo · uso interno',
@@ -315,18 +318,21 @@ window.I18N = {
     'projects.viba.status': 'Público · API desplegada',
     'projects.viba.title': 'ViBa — Backend para videojuegos',
     'projects.viba.desc': 'API REST modular para videojuegos bajo <em>Screaming Architecture</em>: el código se organiza por módulos de dominio (auth, inventario, progreso) y no por capas técnicas. Autenticación JWT, inventario con ítems únicos y apilables, historial de niveles y puntaje, respuestas JSON estandarizadas y documentación Swagger/OpenAPI.',
+    "projects.viba.arch": "<b>Arquitectura:</b> API Express en Vercel (función serverless) → módulos auth, inventario y progreso (rutas, controlador, servicio y modelo) → MongoDB con Mongoose (la conexión se reutiliza entre llamadas). JWT en un middleware y documentación Swagger en <code>/api/docs</code>.",
 
     'projects.mail.noDeploy': 'Sin uso en producción',
     'projects.mail.id': 'PRJ — 013 · Node.js · Docker · 2026',
     'projects.mail.status': 'Prototipo · GESTEK',
     'projects.mail.title': 'GESTEK Mail — Microservicio de correo',
     'projects.mail.desc': 'Servicio independiente que renderiza y envía las plantillas de correo diseñadas dentro de GESTEK. El backend delega vía clave compartida (<code>x-gestek-key</code>) y el servicio resuelve plantilla + entrega SMTP. Campañas segmentadas por equipo o tipo de boleta, healthcheck <code>/healthz</code> y diagnóstico SMTP para evitar bucles de reinicio en Render cuando el proveedor de correo falla. Hoy GESTEK envía el correo desde su propio backend (SMTP con reparto entre buzones), así que este servicio quedó como prototipo.',
+    "projects.mail.arch": "<b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee eventos y destinatarios de Supabase; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.",
 
     'projects.piel.noDeploy': 'Sin deploy público',
     'projects.piel.id': 'PRJ — 014 · Vue 3 · Node.js · 2026',
     'projects.piel.status': 'Público · En desarrollo',
     'projects.piel.title': 'Piel Canela Store — Inventario para boutique',
     'projects.piel.desc': 'Plataforma de gestión de inventario para la boutique Piel Canela, construida sobre Clean Architecture: backend Node/Express con MongoDB y frontend Vue 3 separados, para que el dominio no dependa del framework.',
+    "projects.piel.arch": "<b>Arquitectura:</b> interfaz Vue 3 → repositorios de API (fetch) → API Express → casos de uso y dominio (Clean Architecture) → MongoDB con Mongoose. Las dependencias se conectan en un contenedor; todavía sin despliegue público.",
 
     /* ---- contact.html ---- */
     'contact.sectionNum': '04 —',
@@ -668,6 +674,7 @@ window.I18N = {
     'projects.barf.status': 'Production · Real clients',
     'projects.barf.title': 'New Blood Premium BARF — Admin panel + AI sales agent',
     'projects.barf.desc': 'End-to-end automation for a Colombian natural dog food company. Admin panel with real-time metrics, full order lifecycle (pending → paid → shipped → delivered), automatic stock deduction on dispatch, PDF shipping labels and CSV export. <strong>"Diana,"</strong> an autonomous WhatsApp agent, closes sales end to end: greeting, portion calculation, quote, confirmation and payment verification. A daily n8n flow estimates when stock will run out per order and alerts 3 days ahead.',
+    "projects.barf.arch": "<b>Architecture:</b> admin panel (static SPA on Vercel) → JS modules per area (orders, inventory, customers, payments, stats) → Supabase (PostgreSQL and email login). When an order changes state, n8n webhooks fire (for example, on dispatch); the agent “Diana” handles WhatsApp through Whapi.cloud, LangChain and GPT-4.1.",
     'projects.barf.noLink': 'Private project · Real client in Colombia',
 
     'projects.sorteos.badge': 'In production',
@@ -682,6 +689,7 @@ window.I18N = {
     'projects.atenea.status': 'Private repo · First client: MeDinero',
     'projects.atenea.title': 'Atenea — AI agent microservice for any business',
     'projects.atenea.desc': 'A conversational assistant that adapts to each business: the client app defines the profile, context and tools, and the agent runs them through an <strong>HMAC-signed webhook</strong> without touching the business\'s own database. Fallback model, voice notes with Whisper, per-client token quota, per-user history, and a panel to pick model and personality. First client: <strong>MeDinero</strong>.',
+    "projects.atenea.arch": "<b>Architecture:</b> client app (profile, context and tools, with its API key) → Hono API <code>/v1/conversar</code> on Railway → model (Groq by default, Ollama or Claude) → HMAC-signed webhook back to the client app. An optional PostgreSQL stores clients, keys, token quota and audit logs; voice notes are transcribed with Whisper on Groq, and there is a built-in admin panel.",
     'projects.atenea.noLink': 'Private repository · No public URL',
 
     'projects.medinero.noDeploy': 'No public URL',
@@ -689,6 +697,7 @@ window.I18N = {
     'projects.medinero.status': 'Private repo · Assistant on top of Atenea',
     'projects.medinero.title': 'MeDinero — Personal finance app with an AI assistant',
     'projects.medinero.desc': 'An iPhone PWA that logs expenses by voice (Siri), by hand, from a receipt photo, and from bank alerts; it handles cards, debts and installments, calculates cost of living and goals, and reads payroll statements. Per-user isolation with <strong>RLS</strong>. A voice assistant with a <strong>3D avatar</strong> built on top of Atenea.',
+    "projects.medinero.arch": "<b>Architecture:</b> Next.js 15 PWA on Railway → API routes (voice and Wallet shortcuts with a token) → PostgreSQL on Railway with RLS (every query runs as the user). The assistant goes through Atenea and comes back via HMAC webhook to <code>/api/herramientas</code>; Better Auth, Tesseract.js OCR, Web Push alerts from a Railway cron, and a three.js 3D avatar.",
     'projects.medinero.noLink': 'Private repository · No public URL',
 
     'projects.devup.badge': 'In development · internal use',
@@ -731,18 +740,21 @@ window.I18N = {
     'projects.viba.status': 'Public · Deployed API',
     'projects.viba.title': 'ViBa — Backend for video games',
     'projects.viba.desc': 'A modular REST API for video games under <em>Screaming Architecture</em>: the code is organized by domain modules (auth, inventory, progress) rather than technical layers. JWT auth, unique and stackable inventory items, level and score history, standardized JSON responses, and Swagger/OpenAPI docs.',
+    "projects.viba.arch": "<b>Architecture:</b> Express API on Vercel (serverless function) → auth, inventory and progress modules (routes, controller, service and model) → MongoDB with Mongoose (the connection is reused between calls). JWT in a middleware and Swagger docs at <code>/api/docs</code>.",
 
     'projects.mail.noDeploy': 'Not used in production',
     'projects.mail.id': 'PRJ — 013 · Node.js · Docker · 2026',
     'projects.mail.status': 'Prototype · GESTEK',
     'projects.mail.title': 'GESTEK Mail — Email microservice',
     'projects.mail.desc': 'A standalone service that renders and sends the email templates designed inside GESTEK. The backend delegates through a shared key (<code>x-gestek-key</code>), and the service resolves template + SMTP delivery. Campaigns segmented by team or ticket type, a <code>/healthz</code> health check, and SMTP diagnostics to avoid restart loops on Render when the email provider fails. GESTEK now sends email straight from its own backend (SMTP split across mailboxes), so this service ended up as a prototype.',
+    "projects.mail.arch": "<b>Architecture:</b> GESTEK backend (<code>x-gestek-key</code> header) → Express service in Docker on Render → per-event templates → SMTP with nodemailer. It reads events and recipients from Supabase; <code>/healthz</code> always answers for Render and <code>/salud</code> actually tests SMTP.",
 
     'projects.piel.noDeploy': 'No public deploy',
     'projects.piel.id': 'PRJ — 014 · Vue 3 · Node.js · 2026',
     'projects.piel.status': 'Public · In development',
     'projects.piel.title': 'Piel Canela Store — Boutique inventory',
     'projects.piel.desc': 'An inventory management platform for the Piel Canela boutique, built on Clean Architecture: a separate Node/Express + MongoDB backend and Vue 3 frontend, so the domain doesn\'t depend on the framework.',
+    "projects.piel.arch": "<b>Architecture:</b> Vue 3 UI → API repositories (fetch) → Express API → use cases and domain (Clean Architecture) → MongoDB with Mongoose. Dependencies are wired in a container; no public deploy yet.",
 
     'contact.sectionNum': '04 —',
     'contact.sectionTitle': 'Contact',

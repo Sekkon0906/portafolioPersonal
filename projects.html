@@ -492,6 +492,9 @@
             cotización, confirmación y verificación de pago. Un flujo diario en n8n calcula el
             agotamiento estimado por pedido y avisa 3 días antes.
           </p>
+          <p class="project-arch" data-i18n-html="projects.barf.arch">
+            <b>Arquitectura:</b> panel admin (SPA estática en Vercel) → módulos JS por área (pedidos, inventario, clientes, pagos, estadísticas) → Supabase (PostgreSQL y login con correo). Cuando un pedido cambia de estado se disparan webhooks de n8n (por ejemplo, al despacharlo); el agente «Diana» atiende por WhatsApp con Whapi.cloud, LangChain y GPT-4.1.
+          </p>
           <div class="project-tags">
             <span class="project-tag">React</span>
             <span class="project-tag">Supabase</span>
@@ -581,6 +584,9 @@
             tokens por cliente, historial por usuario y panel para elegir modelo y apariencia.
             Primer cliente: <strong>MeDinero</strong>.
           </p>
+          <p class="project-arch" data-i18n-html="projects.atenea.arch">
+            <b>Arquitectura:</b> app cliente (perfil, contexto y herramientas, con su API key) → API Hono <code>/v1/conversar</code> en Railway → modelo (Groq por defecto, Ollama o Claude) → webhook firmado con HMAC hacia la app cliente. Un PostgreSQL opcional guarda clientes, llaves, cupo de tokens y auditoría; las notas de voz se transcriben con Whisper en Groq y hay un panel de administración propio.
+          </p>
           <div class="project-tags">
             <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">Node.js</span>
@@ -621,6 +627,9 @@
             los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y
             lee desprendibles de nómina. Aislamiento por usuario con <strong>RLS</strong>. Asistente
             con voz y <strong>avatar 3D</strong> sobre Atenea.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.medinero.arch">
+            <b>Arquitectura:</b> PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Atenea y vuelve por webhook HMAC a <code>/api/herramientas</code>; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.
           </p>
           <div class="project-tags">
             <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
@@ -885,6 +894,9 @@
             Autenticación JWT, inventario con ítems únicos y apilables, historial de niveles y
             puntaje, respuestas JSON estandarizadas y documentación Swagger/OpenAPI.
           </p>
+          <p class="project-arch" data-i18n-html="projects.viba.arch">
+            <b>Arquitectura:</b> API Express en Vercel (función serverless) → módulos auth, inventario y progreso (rutas, controlador, servicio y modelo) → MongoDB con Mongoose (la conexión se reutiliza entre llamadas). JWT en un middleware y documentación Swagger en <code>/api/docs</code>.
+          </p>
           <div class="project-tags">
             <span class="project-tag">Node.js 18</span>
             <span class="project-tag">Express</span>
@@ -926,6 +938,9 @@
             reinicio en Render cuando el proveedor de correo falla. Hoy GESTEK envía el correo desde su
             propio backend (SMTP con reparto entre buzones), así que este servicio quedó como prototipo.
           </p>
+          <p class="project-arch" data-i18n-html="projects.mail.arch">
+            <b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee eventos y destinatarios de Supabase; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.
+          </p>
           <div class="project-tags">
             <span class="project-tag">Node.js</span>
             <span class="project-tag">Docker</span>
@@ -961,6 +976,9 @@
             Plataforma de gestión de inventario para la boutique Piel Canela, construida sobre
             Clean Architecture: backend Node/Express con MongoDB y frontend Vue 3 separados, para
             que el dominio no dependa del framework.
+          </p>
+          <p class="project-arch" data-i18n-html="projects.piel.arch">
+            <b>Arquitectura:</b> interfaz Vue 3 → repositorios de API (fetch) → API Express → casos de uso y dominio (Clean Architecture) → MongoDB con Mongoose. Las dependencias se conectan en un contenedor; todavía sin despliegue público.
           </p>
           <div class="project-tags">
             <span class="project-tag">Vue 3</span>
