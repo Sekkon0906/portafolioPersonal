@@ -22,7 +22,23 @@ const L = {
   brow:  { none: null, up: D.BROW_UP, focus: D.BROW_FOCUS, sad: D.BROW_SAD },
   mouth: { none: null, smile: D.MOUTH_SMILE, talk1: D.MOUTH_TALK1, talk2: D.MOUTH_TALK2, ooh: D.MOUTH_OOH, smirk: D.MOUTH_SMIRK },
 };
-const RGB = PAL.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+/* El hoodie original es morado: todo tono frío (morado/azul/gris) pasa a
+   rojo oscuro conservando su luz; la piel y los blancos no se tocan. */
+function toRed(h) {
+  let [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let hue = 0;
+  if (d) hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  hue = (hue * 60 + 360) % 360;
+  const skin = hue >= 10 && hue <= 50 && l > .45;
+  if (skin || l > .82 || l < .015) return [r, g, b].map(v => Math.round(v * 255));
+  const sat = Math.min(.85, .45 + (d / (1 - Math.abs(2 * l - 1) || 1)) * .6);
+  const L = Math.min(.6, l * 1.08), H = 356 / 60;
+  const C = (1 - Math.abs(2 * L - 1)) * sat, X = C * (1 - Math.abs(H % 2 - 1)), m = L - C / 2;
+  const [R, G, B] = H >= 5 ? [C, 0, X] : [C, X, 0];
+  return [R + m, G + m, B + m].map(v => Math.round(v * 255));
+}
+const RGB = PAL.map(toRed);
 
 /* Cuadro = base + pose + mirada + ojos + cejas + boca, luego giro de cara y
    cabeceo como transformaciones. Cada combinación se hornea una sola vez. */

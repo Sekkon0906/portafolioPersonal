@@ -208,9 +208,9 @@ window.I18N = {
     "arch.d.docker": "entorno local reproducible y migraciones con checksum.",
     "arch.g.spa": "PWA de boletería, puerta y escarapelas.",
     "arch.g.api": "API Express en Node 20: QR firmado, aforo atómico y pagos.",
-    "arch.g.db": "Auth, Storage, Realtime y RLS sobre PostgreSQL.",
+    "arch.g.db": "MySQL 8 en el mismo cPanel: datos, sesiones y archivos sin depender de un proveedor externo.",
     "arch.g.gha": "build y publicación automática a una rama de deploy.",
-    "arch.g.rt": "ingresos en puerta en tiempo real con políticas por fila.",
+    "arch.g.rt": "autenticación propia con JWT, también para las boletas con QR firmado.",
     "arch.g.mcp": "conector OAuth2 (PKCE) + MCP para operar la plataforma desde un asistente de IA.",
 
     /* ---- projects.html ---- */
@@ -238,7 +238,7 @@ window.I18N = {
     'projects.gestek.title': 'GESTEK — Plataforma de eventos de marca blanca',
     'projects.gestek.highlight': '<b>Experiencia más destacada — FESTECH Ibagué 2026:</b> GESTEK gestionó todo el proceso del evento de la Alcaldía de Ibagué (17–19 sep.), desde el registro y la emisión de boletas hasta el control de acceso en puerta: <b>4.485 boletas</b>, <b>más de 7.000 ingresos</b>, <b>1.555 personas en el día pico</b> y picos de <b>67 ingresos en 5 minutos</b> por una sola puerta.',
     'projects.gestek.desc': '<strong>Mi rol:</strong> análisis técnico, diseño, implementación e integración de funcionalidades con flujos de desarrollo agéntico supervisados, definiendo la arquitectura según las necesidades de crecimiento del producto. La plataforma organiza eventos de punta a punta: página pública por organizador, boletas con QR firmado (JWT), control de puerta con reingreso y motivos de rechazo, prellenado del registro por cédula, impresión de escarapelas, carné digital, equipos con roles, pagos con Mercado Pago y registro embebible por iframe. Corregí una condición de carrera en el aforo con contadores atómicos en PostgreSQL y pasé la verificación de JWT a local para evitar más de 100.000 llamadas diarias. Un conector OAuth2 (PKCE) + MCP permite operarla desde un asistente de IA, y la respaldan más de 1.800 pruebas automatizadas.',
-    'projects.gestek.arch': '<b>Arquitectura:</b> SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → PostgreSQL en Supabase (Auth, Storage, Realtime, RLS). Build en GitHub Actions publicado a una rama <code>deploy</code>. <b>Antes:</b> Vercel + Render (hasta sep. 2026). Salida de Supabase a una base propia en curso.',
+    'projects.gestek.arch': '<b>Arquitectura:</b> SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → MySQL 8 en cPanel. Autenticación propia con JWT y archivos en el propio servidor. Build en GitHub Actions publicado a una rama <code>deploy</code>. <b>Antes:</b> Vercel + Render (hasta sep. 2026) y Supabase para base, auth y archivos (hasta dic. 2026).',
 
     'projects.consultorio.badge': 'En producción',
     'projects.consultorio.id': 'PRJ — 002 · Next.js 16 · TypeScript · 2023–2026 · Experiencia certificada',
@@ -325,7 +325,7 @@ window.I18N = {
     'projects.mail.status': 'Prototipo · GESTEK',
     'projects.mail.title': 'GESTEK Mail — Microservicio de correo',
     'projects.mail.desc': 'Servicio independiente que renderiza y envía las plantillas de correo diseñadas dentro de GESTEK. El backend delega vía clave compartida (<code>x-gestek-key</code>) y el servicio resuelve plantilla + entrega SMTP. Campañas segmentadas por equipo o tipo de boleta, healthcheck <code>/healthz</code> y diagnóstico SMTP para evitar bucles de reinicio en Render cuando el proveedor de correo falla. Hoy GESTEK envía el correo desde su propio backend (SMTP con reparto entre buzones), así que este servicio quedó como prototipo.',
-    "projects.mail.arch": "<b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee eventos y destinatarios de Supabase; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.",
+    "projects.mail.arch": "<b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee los eventos y destinatarios de la base de GESTEK; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.",
 
     'projects.piel.noDeploy': 'Sin deploy público',
     'projects.piel.id': 'PRJ — 014 · Vue 3 · Node.js · 2026',
@@ -682,9 +682,9 @@ window.I18N = {
     "arch.d.docker": "reproducible local environment and checksummed migrations.",
     "arch.g.spa": "PWA for ticketing, gate control and badges.",
     "arch.g.api": "Express API on Node 20: signed QR, atomic capacity and payments.",
-    "arch.g.db": "Auth, Storage, Realtime and RLS on PostgreSQL.",
+    "arch.g.db": "MySQL 8 on the same cPanel: data, sessions and files without depending on an outside provider.",
     "arch.g.gha": "automatic build and publish to a deploy branch.",
-    "arch.g.rt": "real-time gate check-ins with row-level policies.",
+    "arch.g.rt": "custom JWT authentication, also used for the signed QR tickets.",
     "arch.g.mcp": "OAuth2 (PKCE) + MCP connector to operate the platform from an AI assistant.",
 
     'projects.sectionNum': '03 —',
@@ -711,7 +711,7 @@ window.I18N = {
     'projects.gestek.title': 'GESTEK — White-label event platform',
     'projects.gestek.highlight': '<b>Flagship experience — FESTECH Ibagué 2026:</b> GESTEK ran the entire city-government event (Sep. 17–19), from registration and ticket issuance to gate access control: <b>4,485 tickets</b>, <b>more than 7,000 check-ins</b>, <b>1,555 people on the peak day</b> and peaks of <b>67 check-ins in 5 minutes</b> through a single gate.',
     'projects.gestek.desc': '<strong>My role:</strong> technical analysis, design, implementation and feature integration with supervised agentic development flows, defining the architecture to match the product\'s growth needs. The platform runs events end to end: a public page per organizer, signed-QR tickets (JWT), gate control with re-entry and rejection reasons, registration pre-filled by national ID, badge printing, digital ID cards, role-based staff, Mercado Pago payments and embeddable iframe registration. I fixed a capacity race condition with atomic counters in PostgreSQL and moved JWT verification local to avoid more than 100,000 daily calls. An OAuth2 (PKCE) + MCP connector lets it be operated from an AI assistant, backed by more than 1,800 automated tests.',
-    'projects.gestek.arch': '<b>Architecture:</b> React 18 + Vite SPA (PWA) → Express API (Node 20) on cPanel → PostgreSQL on Supabase (Auth, Storage, Realtime, RLS). Build on GitHub Actions published to a <code>deploy</code> branch. <b>Before:</b> Vercel + Render (until Sep. 2026). Migration off Supabase to a self-hosted database in progress.',
+    'projects.gestek.arch': '<b>Architecture:</b> React 18 + Vite SPA (PWA) → Express API (Node 20) on cPanel → MySQL 8 on cPanel. Custom JWT authentication and files on the server itself. Build on GitHub Actions published to a <code>deploy</code> branch. <b>Before:</b> Vercel + Render (until Sep 2026) and Supabase for database, auth and files (until Dec 2026).',
 
     'projects.consultorio.badge': 'In production',
     'projects.consultorio.id': 'PRJ — 002 · Next.js 16 · TypeScript · 2023–2026 · Certified experience',
@@ -798,7 +798,7 @@ window.I18N = {
     'projects.mail.status': 'Prototype · GESTEK',
     'projects.mail.title': 'GESTEK Mail — Email microservice',
     'projects.mail.desc': 'A standalone service that renders and sends the email templates designed inside GESTEK. The backend delegates through a shared key (<code>x-gestek-key</code>), and the service resolves template + SMTP delivery. Campaigns segmented by team or ticket type, a <code>/healthz</code> health check, and SMTP diagnostics to avoid restart loops on Render when the email provider fails. GESTEK now sends email straight from its own backend (SMTP split across mailboxes), so this service ended up as a prototype.',
-    "projects.mail.arch": "<b>Architecture:</b> GESTEK backend (<code>x-gestek-key</code> header) → Express service in Docker on Render → per-event templates → SMTP with nodemailer. It reads events and recipients from Supabase; <code>/healthz</code> always answers for Render and <code>/salud</code> actually tests SMTP.",
+    "projects.mail.arch": "<b>Architecture:</b> GESTEK backend (<code>x-gestek-key</code> header) → Express service in Docker on Render → per-event templates → SMTP with nodemailer. It reads events and recipients from GESTEK\'s database; <code>/healthz</code> always answers for Render and <code>/salud</code> actually tests SMTP.",
 
     'projects.piel.noDeploy': 'No public deploy',
     'projects.piel.id': 'PRJ — 014 · Vue 3 · Node.js · 2026',
