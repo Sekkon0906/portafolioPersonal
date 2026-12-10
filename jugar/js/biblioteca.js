@@ -10,7 +10,8 @@ const KEY = {
   sorteosccm: 'sorteos', sekkon: 'sekkon', medinero: 'medinero', devup: 'devup', wallnut: 'wallnut',
   ablaze: 'ablaze', 'ardy-ia': 'ardy', coffeeops: 'coffeeops', viba: 'viba', 'gestek-mail': 'mail',
   'piel-canela-store': 'piel',
-  "atenea": 'atenea', "trackit": 'trackit', "k-crunch-pos": 'kcrunch', "andruss-pos": 'andruss', "mesarol": 'mesarol', "hytrex-landing": 'hytrex', "regalo-flor": 'flor', "taller-arquitectura": 'taller', "microservices-app": 'micro',
+  "thinkin": 'thinkin',
+  "atenea": 'atenea', "trackit": 'trackit', "k-crunch-pos": 'kcrunch', "mesarol": 'mesarol', "hytrex-landing": 'hytrex', "taller-arquitectura": 'taller', "microservices-app": 'micro',
 };
 const SHOTS = { gestek: '../assets/previews/gestek.jpg' };
 const FILTERS = ['all', 'prod', 'ia', 'web', 'movil', 'back'];
