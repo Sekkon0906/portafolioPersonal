@@ -192,17 +192,18 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 @media (max-width: 900px) { .menu-hero { display: none; } }
 .hero-wrap { position: relative; display: grid; justify-items: center; }
 .bubble {
-  position: absolute; top: -.2rem; left: calc(50% + 2.2rem); white-space: nowrap;
+  position: absolute; top: -.2rem; left: calc(50% + 3rem); white-space: nowrap;
   font-family: var(--pixel); font-size: .55rem; color: #0b0b0b; background: var(--ink);
   padding: .5rem .6rem;
   box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
-  animation: bubble 2.4s steps(1) infinite;
+  opacity: 0; transform: translateY(4px) scale(.9);
+  transition: opacity .12s steps(2), transform .12s steps(2);
 }
+.hero-wrap.waving .bubble { opacity: 1; transform: none; }
 .bubble::after {
   content: ''; position: absolute; left: -3px; bottom: -9px; width: 6px; height: 6px;
   background: var(--ink); box-shadow: -3px 3px 0 0 var(--ink);
 }
-@keyframes bubble { 0%, 8% { opacity: 0; transform: translateY(4px); } 10%, 80% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; } }
 
 /* ---- Ficha de jugador ---- */
 .player { align-content: start; overflow-y: auto; padding-top: 4.6rem; padding-bottom: 6.5rem; }
