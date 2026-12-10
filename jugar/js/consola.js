@@ -35,6 +35,23 @@ soundBtn.addEventListener('click', () => {
 });
 paintSound();
 
+/* ---------- CRT (encendido por defecto, se recuerda) ---------- */
+const crtBtn = $('#crtBtn');
+let crtOn = true;
+try { crtOn = localStorage.getItem('jmo_crt') !== '0'; } catch (e) {}
+function paintCrt() {
+  document.body.classList.toggle('crt-off', !crtOn);
+  crtBtn.setAttribute('aria-pressed', String(crtOn));
+  $('#crtState').textContent = crtOn ? 'ON' : 'OFF';
+}
+crtBtn.addEventListener('click', () => {
+  crtOn = !crtOn;
+  try { crtOn ? localStorage.removeItem('jmo_crt') : localStorage.setItem('jmo_crt', '0'); } catch (e) {}
+  paintCrt();
+  sound.tab();
+});
+paintCrt();
+
 /* ---------- CV según idioma (rutas relativas a /jugar/) ---------- */
 function paintCv() {
   const en = document.documentElement.getAttribute('lang') === 'en';
@@ -124,6 +141,7 @@ document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
   if (go) { sound.select(); show(go.dataset.go); return; }
   if (e.target.closest('[data-back]')) { back(); return; }
+  if (e.target.closest('[data-filter], .tab')) { sound.tab(); return; }
   if (e.target.closest('a[data-item]')) sound.select();
 });
 
@@ -155,7 +173,7 @@ const heroes = startHeroes({ reduced });
 const jugador = initJugador({ onMove: el => select(el) });
 const biblioteca = initBiblioteca({
   reduced,
-  open: id => { sound.select(); show('biblioteca/' + id); },
+  open: id => { sound.open(); show('biblioteca/' + id); },
   onMove: el => select(el),
 });
 startBackground($('#bg'), { reduced });

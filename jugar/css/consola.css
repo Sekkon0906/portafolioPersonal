@@ -41,6 +41,24 @@ body[data-screen="boot"] #bg { opacity: 0; }
     var(--px) 0 0 0 var(--c, var(--ink));
 }
 
+/* ---- CRT: líneas de barrido, viñeta y parpadeo suave ---- */
+.crt { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.crt::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+.crt::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.55) 100%);
+  animation: flicker 4s steps(1) infinite;
+}
+@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: .9; } 48% { opacity: 1; } 83% { opacity: .94; } 84% { opacity: 1; } }
+body.crt-off .crt { display: none; }
+#crtBtn[aria-pressed="true"] b { color: var(--green); }
+.noscript { position: fixed; inset: auto 1rem 1rem; z-index: 100; font-size: .8rem; color: var(--ink); background: var(--panel); padding: 1rem; }
+.noscript a { color: var(--amber); }
+
 /* ---- HUD superior ---- */
 .hud {
   position: fixed; top: 0; left: 0; right: 0; z-index: 20;

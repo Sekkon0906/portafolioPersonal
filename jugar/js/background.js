@@ -63,8 +63,14 @@ export function startBackground(canvas, { reduced }) {
     ctx.globalAlpha = 1;
   }
 
+  // ~30 fps: la escena es lenta y así gasta la mitad en celulares.
+  // Durante el arranque no se dibuja (la pantalla de boot la tapa).
+  let last = 0;
   function loop(now) {
-    draw(now);
+    if (now - last >= 33 && document.body.dataset.screen !== 'boot') {
+      last = now;
+      draw(now);
+    }
     raf = requestAnimationFrame(loop);
   }
 
