@@ -6,6 +6,20 @@
   <title>JMO — Consola · Juan Felipe Medina</title>
   <meta name="description" content="Portafolio dinámico de Juan Felipe Medina: una consola propia en pixel art con ficha de jugador, biblioteca de proyectos y contacto." />
   <meta name="theme-color" content="#07070d" />
+  <meta name="author" content="Juan Felipe Medina Orjuela" />
+  <link rel="canonical" href="https://portafoliojmo.vercel.app/jugar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Juan Felipe Medina" />
+  <meta property="og:title" content="JMO — El portafolio de Juan Felipe Medina en modo consola" />
+  <meta property="og:description" content="Ingeniero de software con énfasis en arquitectura en la nube. Enciende la consola: ficha de jugador, 20 medallas y una biblioteca de proyectos en pixel art." />
+  <meta property="og:url" content="https://portafoliojmo.vercel.app/jugar/" />
+  <meta property="og:image" content="https://portafoliojmo.vercel.app/jugar/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Juan Felipe Medina en pixel art con capucha y portátil junto al logo JMO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JMO — El portafolio de Juan Felipe Medina en modo consola" />
+  <meta name="twitter:image" content="https://portafoliojmo.vercel.app/jugar/og.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Cpath d='M6 7h5v13a5 5 0 0 1-5 5v-4a1 1 0 0 0 1-1z' fill='%23ede9e0'/%3E%3Crect x='14' y='7' width='12' height='4' fill='%23E10600'/%3E%3Crect x='14' y='14' width='9' height='4' fill='%23E10600'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +27,10 @@
   <link rel="stylesheet" href="css/consola.css" />
 </head>
 <body data-screen="boot">
+  <noscript>
+    <p class="noscript">La consola necesita JavaScript. <a href="../home.html">Ir a la versión rápida</a> · This console needs JavaScript. <a href="../home.html">Go to the fast version</a></p>
+  </noscript>
+  <div class="crt" aria-hidden="true"></div>
   <canvas id="bg" aria-hidden="true"></canvas>
   <p id="announce" class="sr-only" aria-live="polite"></p>
 
@@ -20,6 +38,7 @@
     <span class="hud-logo" aria-hidden="true">JM<span>O</span></span>
     <div class="hud-actions">
       <button type="button" id="soundBtn" class="hud-btn" aria-pressed="false"><span data-i18n="jugar.sound">Sonido</span> <b id="soundState">OFF</b></button>
+      <button type="button" id="crtBtn" class="hud-btn" aria-pressed="true">CRT <b id="crtState">ON</b></button>
       <button type="button" class="hud-btn" data-lang-toggle>ES</button>
       <a class="hud-btn" href="../home.html" data-i18n="jugar.fast">Ir a la versión rápida</a>
     </div>
@@ -73,14 +92,14 @@
       </div>
 
       <div class="card-body">
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab" role="tab" data-item data-tab="attr" aria-selected="true" data-i18n="jugar.p.tab.attr">Atributos</button>
-          <button type="button" class="tab" role="tab" data-item data-tab="inv" aria-selected="false" data-i18n="jugar.p.tab.inv">Medallas</button>
-          <button type="button" class="tab" role="tab" data-item data-tab="mis" aria-selected="false" data-i18n="jugar.p.tab.mis">Misiones</button>
-          <button type="button" class="tab" role="tab" data-item data-tab="lang" aria-selected="false" data-i18n="jugar.p.tab.lang">Idiomas</button>
+        <div class="tabs" role="tablist" aria-label="Ficha">
+          <button type="button" class="tab" role="tab" id="tab-attr" aria-controls="panel-attr" data-item data-tab="attr" aria-selected="true" data-i18n="jugar.p.tab.attr">Atributos</button>
+          <button type="button" class="tab" role="tab" id="tab-inv" aria-controls="panel-inv" data-item data-tab="inv" aria-selected="false" data-i18n="jugar.p.tab.inv">Medallas</button>
+          <button type="button" class="tab" role="tab" id="tab-mis" aria-controls="panel-mis" data-item data-tab="mis" aria-selected="false" data-i18n="jugar.p.tab.mis">Misiones</button>
+          <button type="button" class="tab" role="tab" id="tab-lang" aria-controls="panel-lang" data-item data-tab="lang" aria-selected="false" data-i18n="jugar.p.tab.lang">Idiomas</button>
         </div>
 
-        <div class="tabpanel active" data-panel="attr" role="tabpanel">
+        <div class="tabpanel active" data-panel="attr" role="tabpanel" id="panel-attr" aria-labelledby="tab-attr">
           <ul class="stats">
             <li><span data-i18n="jugar.p.s.arch">Arquitectura</span><span class="bar" data-v="9"></span></li>
             <li><span>Backend</span><span class="bar" data-v="9"></span></li>
@@ -91,12 +110,12 @@
           </ul>
         </div>
 
-        <div class="tabpanel" data-panel="inv" role="tabpanel" hidden>
+        <div class="tabpanel" data-panel="inv" role="tabpanel" id="panel-inv" aria-labelledby="tab-inv" hidden>
           <p class="medal-sum" id="medalSum"></p>
           <ul class="medals" id="medals"></ul>
         </div>
 
-        <div class="tabpanel" data-panel="mis" role="tabpanel" hidden>
+        <div class="tabpanel" data-panel="mis" role="tabpanel" id="panel-mis" aria-labelledby="tab-mis" hidden>
           <ol class="missions">
             <li class="mission active">
               <span class="m-state" data-i18n="jugar.p.active">En curso</span>
@@ -125,7 +144,7 @@
           </ol>
         </div>
 
-        <div class="tabpanel" data-panel="lang" role="tabpanel" hidden>
+        <div class="tabpanel" data-panel="lang" role="tabpanel" id="panel-lang" aria-labelledby="tab-lang" hidden>
           <ul class="stats">
             <li><span><span data-i18n="jugar.p.l.es">Español</span> · <em data-i18n="jugar.p.l.native">Nativo</em></span><span class="bar" data-v="10"></span></li>
             <li><span><span data-i18n="jugar.p.l.en">Inglés</span> · <em>B1</em></span><span class="bar" data-v="5"></span></li>
