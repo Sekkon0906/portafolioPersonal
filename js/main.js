@@ -196,7 +196,7 @@ document.querySelectorAll('.preview-screenshot[data-shot]').forEach(img => {
   const local  = img.dataset.shot;
   const live   = img.dataset.live;
   const remoto = live
-    ? 'https://image.thum.io/get/width/900/crop/1500/' + live
+    ? 'https://image.thum.io/get/width/680/crop/382/' + live
     : null;
 
   const fallar = () => {

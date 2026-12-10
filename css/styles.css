@@ -914,23 +914,3 @@ input:focus-visible, textarea:focus-visible {
   @keyframes packetY { from { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 6px); opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .arch-link::after { animation: none; opacity: 0; } }
-
-/* ---- Ruta ---- */
-.roadmap {
-  list-style: none; max-width: 1040px; position: relative;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; padding-top: 1.8rem;
-}
-.roadmap::before {
-  content: ''; position: absolute; top: .45rem; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--accent) 0 50%, var(--border2) 50% 100%);
-}
-.roadmap li { position: relative; display: flex; flex-direction: column; gap: .35rem; }
-.roadmap li::before {
-  content: ''; position: absolute; top: -1.75rem; left: 0; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 10px rgba(225,6,0,.5);
-}
-.roadmap li.next::before { background: var(--bg); border: 2px solid var(--accent); animation: pulse 2s infinite; }
-.rm-date { font-family: var(--mono); font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); }
-.roadmap li.next .rm-date { color: var(--accent-soft); }
-.rm-title { font-size: .88rem; font-weight: 700; line-height: 1.35; }
-@media (max-width: 720px) { .roadmap { grid-template-columns: 1fr 1fr; row-gap: 2.6rem; } }
