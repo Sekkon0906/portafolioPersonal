@@ -103,8 +103,8 @@
       "codigo": null
     },
     {
-      "id": "atenea",
-      "titulo": "Atenea — Microservicio de agentes de IA para cualquier negocio",
+      "id": "sekkon",
+      "titulo": "Sekkon — Microservicio de agentes de IA para cualquier negocio",
       "grupo": "proyecto",
       "genero": ["IA", "Agentes"],
       "estado": "Repo privado · Primer cliente: MeDinero",
@@ -125,14 +125,14 @@
       "titulo": "MeDinero — App de finanzas personales con asistente de IA",
       "grupo": "proyecto",
       "genero": ["Web", "IA", "PWA"],
-      "estado": "Repo privado · Asistente sobre Atenea",
+      "estado": "Repo privado · Asistente sobre Sekkon",
       "anio": "2026",
       "cliente": null,
-      "sinopsis": "PWA para iPhone que registra gastos por voz (Siri), a mano, con foto del recibo y desde los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y lee desprendibles de nómina. Aislamiento por usuario con RLS. Asistente con voz y avatar 3D sobre Atenea.",
+      "sinopsis": "PWA para iPhone que registra gastos por voz (Siri), a mano, con foto del recibo y desde los avisos del banco; maneja tarjetas, deudas y cuotas, calcula costo de vida y metas, y lee desprendibles de nómina. Aislamiento por usuario con RLS. Asistente con voz y avatar 3D sobre Sekkon.",
       "rol": null,
       "stack": ["Next.js 15", "Tailwind v4", "PostgreSQL · RLS", "Better Auth", "Tesseract.js · OCR", "three.js", "PWA", "Railway"],
       "logros": [],
-      "arquitectura": { "resumen": "PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Atenea y vuelve por webhook HMAC a /api/herramientas; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.", "diagrama": null },
+      "arquitectura": { "resumen": "PWA Next.js 15 en Railway → rutas API (atajos de voz y Wallet con token) → PostgreSQL en Railway con RLS (cada consulta corre como el usuario). El asistente pasa por Sekkon y vuelve por webhook HMAC a /api/herramientas; Better Auth, OCR con Tesseract.js, avisos Web Push con un cron de Railway y avatar 3D en three.js.", "diagrama": null },
       "caratula": null,
       "demo": null,
       "codigo": null,
@@ -289,6 +289,280 @@
       "caratula": null,
       "demo": null,
       "codigo": "https://github.com/Sekkon0906/pielCanelaStore"
+    },
+    {
+      "id": "atenea",
+      "titulo": "Atenea — Asistente personal de IA en tu PC",
+      "grupo": "proyecto",
+      "genero": [
+        "IA",
+        "Agentes",
+        "Escritorio"
+      ],
+      "estado": "Repo privado · En desarrollo",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Asistente de escritorio que corre en local: conversa por voz, abre tu entorno de trabajo, lleva agenda y sprints y delega tareas a agentes de código como Claude Code o Codex. El modelo corre en la propia máquina con Ollama, y la voz con Whisper y Piper.",
+      "rol": null,
+      "stack": [
+        "Electron",
+        "TypeScript",
+        "Ollama",
+        "Whisper",
+        "Piper",
+        "Python",
+        "SSE"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "voz (Whisper) → ventana Electron con el orbe → servidor local de Atenea → Ollama (gemma). Un proceso de voz aparte en Python (Whisper y Piper) y sus «manos» (apps, git, bóveda y agentes) envían paneles en vivo por SSE.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": null,
+      "nota": "Repositorio privado · App de escritorio"
+    },
+    {
+      "id": "trackit",
+      "titulo": "TrackIt — Calendario y registro de tiempo",
+      "grupo": "proyecto",
+      "genero": [
+        "Web",
+        "Productividad"
+      ],
+      "estado": "Repo privado · Desplegado",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Calendario privado para planear el día y la semana, reunir las actividades de DevUP y registrar el tiempo por área. Las actividades se agregan escribiendo o dictando en español, en lenguaje natural.",
+      "rol": null,
+      "stack": [
+        "Next.js 15",
+        "React 19",
+        "Tailwind 4",
+        "PostgreSQL · RLS",
+        "rrule",
+        "Vercel"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "navegador → Next.js 15 (App Router) → intérprete de lenguaje natural → PostgreSQL con RLS. Acceso por enlace mágico de un solo uso (15 min), sesión de 30 días y eventos recurrentes con rrule; desplegado en Vercel.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": "https://trackit-sage-eta.vercel.app",
+      "codigo": null
+    },
+    {
+      "id": "k-crunch-pos",
+      "titulo": "K-Crunch POS — Caja, cocina e inventario",
+      "grupo": "proyecto",
+      "genero": [
+        "Producción",
+        "Web",
+        "PWA"
+      ],
+      "estado": "En producción · Repo privado",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Punto de venta en producción para K-Crunch: pedidos, cocina, caja, inventario y turnos, con ingreso por PIN según el rol. Sigue funcionando sin internet: los pedidos quedan en cola en el navegador y se envían cuando vuelve la conexión.",
+      "rol": null,
+      "stack": [
+        "Node.js 22",
+        "Express",
+        "PostgreSQL",
+        "PWA",
+        "Docker",
+        "Railway"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "PWA (caja y cocina) → API Express → PostgreSQL → respaldo diario. Cola sin conexión en el navegador que reintenta lo pendiente; corre en Docker sobre Railway.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": null,
+      "nota": "Repositorio privado · Uso interno del cliente"
+    },
+    {
+      "id": "andruss-pos",
+      "titulo": "Andruss POS — Punto de venta de pizzería",
+      "grupo": "proyecto",
+      "genero": [
+        "Web",
+        "POS"
+      ],
+      "estado": "Repo privado · Para un cliente",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Punto de venta para la Pizzería Andruss con vistas para meseros, cocina y administración: salón por mesas, comandas en vivo en la cocina, inventario, un QR para que el cliente deje su opinión y exportación a Excel y PDF.",
+      "rol": null,
+      "stack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "PGlite",
+        "Railway"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "mesero → API Express (valida rol y PIN) → cocina (avisos en vivo) → PostgreSQL. En local usa PGlite y en la nube PostgreSQL en Railway.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": null,
+      "nota": "Repositorio privado · Sin URL pública"
+    },
+    {
+      "id": "mesarol",
+      "titulo": "MesaRol — Taberna 3D para partidas de rol",
+      "grupo": "proyecto",
+      "genero": [
+        "Web",
+        "Backend",
+        "Juego"
+      ],
+      "estado": "Público · Proyecto académico",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Taberna en 3D donde la directora de juego publica partidas y los jugadores reservan su cupo; incluye un encuentro táctico por turnos para practicar. Inicio de sesión con Keycloak y despliegue preparado para Docker Compose y Kubernetes con CI/CD.",
+      "rol": null,
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "Keycloak",
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "navegador (escena 3D) → API Spring Boot (Java 21) → Keycloak (OIDC) → base de datos. Manifiestos de Kubernetes, Docker Compose y CI en GitHub Actions.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": "https://github.com/Sekkon0906/dungeonAndDragons"
+    },
+    {
+      "id": "hytrex-landing",
+      "titulo": "Hytrex — Landing del estudio",
+      "grupo": "proyecto",
+      "genero": [
+        "Producción",
+        "Web"
+      ],
+      "estado": "Público · En línea",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Sitio de Hytrex, el estudio de ingeniería digital que cofundé: portada con el orbe de la marca animado, un pasillo con el equipo y una ficha por integrante.",
+      "rol": null,
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind 4",
+        "motion",
+        "Vercel"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "portada → pasillo del equipo → ficha de cada integrante. Next.js 16 con React 19 y animaciones con motion, desplegado en Vercel.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": "https://hytrex-landing.vercel.app",
+      "codigo": "https://github.com/Sekkon0906/Hytrex-landing"
+    },
+    {
+      "id": "regalo-flor",
+      "titulo": "Regalo Flor — Girasoles en 3D",
+      "grupo": "proyecto",
+      "genero": [
+        "Producción",
+        "Web",
+        "Creativo"
+      ],
+      "estado": "Público · En línea",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Página de regalo de cumpleaños: un campo de girasoles en 3D, un guion que se cuenta paso a paso y un minijuego para sembrar recuerdos en orden. Todo el contenido se cambia desde un solo archivo de configuración.",
+      "rol": null,
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "3D",
+        "Vercel"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "bienvenida → guion → minijuego → felicitación. HTML, CSS y JavaScript sin frameworks, en Vercel.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": "https://regalo-flor.vercel.app",
+      "codigo": "https://github.com/Sekkon0906/regaloFlor"
+    },
+    {
+      "id": "taller-arquitectura",
+      "titulo": "Taller de Arquitectura — API con Clean Architecture",
+      "grupo": "proyecto",
+      "genero": [
+        "Backend",
+        "API"
+      ],
+      "estado": "Público · Académico",
+      "anio": "2026",
+      "cliente": null,
+      "sinopsis": "Taller de clase: API de ejemplo para manejar puntos de juego (Riot Points y Radianite) separando controladores, casos de uso y repositorios según Clean Architecture.",
+      "rol": null,
+      "stack": [
+        "Node.js",
+        "Express 5",
+        "MongoDB · Mongoose",
+        "Clean Architecture"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "controlador → caso de uso → repositorio → MongoDB. Express 5 con Mongoose.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": "https://github.com/Sekkon0906/TallerArquitectura"
+    },
+    {
+      "id": "microservices-app",
+      "titulo": "Microservices App — Usuarios y pedidos",
+      "grupo": "proyecto",
+      "genero": [
+        "Backend",
+        "API"
+      ],
+      "estado": "Público · Académico",
+      "anio": "2025",
+      "cliente": null,
+      "sinopsis": "Trabajo académico: dos microservicios, usuarios con JWT y pedidos, cada uno con su propia interfaz web y su base de datos, orquestados con Docker Compose y Kubernetes.",
+      "rol": null,
+      "stack": [
+        "Python",
+        "Flask",
+        "Jinja2",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes"
+      ],
+      "logros": [],
+      "arquitectura": {
+        "resumen": "interfaz Jinja → servicio de usuarios o de pedidos (Flask) → PostgreSQL. Docker Compose en local y manifiestos de Kubernetes.",
+        "diagrama": null
+      },
+      "caratula": null,
+      "demo": null,
+      "codigo": "https://github.com/Sekkon0906/microservices-app"
     }
   ]
 }
