@@ -223,25 +223,41 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
 .bar i.f { background: rgba(225,6,0,.15); transition: background .01s; }
 .bar.on i.f { background: var(--red); box-shadow: inset 0 3px 0 rgba(255,255,255,.18); }
 
-.inv { list-style: none; display: grid; gap: .9rem; }
-.item {
-  --c: rgba(237,233,224,.2);
-  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .9rem;
-  background: var(--panel); padding: .8rem .9rem;
+.medals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; padding: 4px; }
+.medal {
+  --c: rgba(237,233,224,.2); --coin: #c98b4e; --coin-hi: #f0b878; --rib1: var(--green); --rib2: #1f7a4f;
+  display: grid; justify-items: center; align-content: start; gap: .5rem; text-align: center;
+  background: var(--panel); padding: 1rem .8rem .9rem;
   box-shadow: 0 -3px 0 0 var(--c), 0 3px 0 0 var(--c), -3px 0 0 0 var(--c), 3px 0 0 0 var(--c);
 }
-.item.epic { --c: #a970ff; } .item.rare { --c: var(--blue); }
-.item-icon {
-  width: 42px; height: 42px; display: grid; place-items: center;
-  font-family: var(--pixel); font-size: .5rem; color: #0b0b0b; background: var(--amber);
-  box-shadow: inset -4px -4px 0 rgba(0,0,0,.25), inset 4px 4px 0 rgba(255,255,255,.3);
+.medal.epic   { --c: #a970ff; --coin: #e0a81c; --coin-hi: #ffe27a; --rib1: #a970ff; --rib2: #5b2fb0; }
+.medal.common { --c: #b07a45; }
+.medal.rare   { --c: var(--blue); --coin: #9aa6b8; --coin-hi: #e9eef7; --rib1: var(--blue); --rib2: #1d4f8f; }
+.medal-art { position: relative; display: grid; justify-items: center; width: 64px; height: 76px; }
+.ribbon {
+  width: 34px; height: 26px;
+  background: repeating-linear-gradient(90deg, var(--rib1) 0 6px, var(--rib2) 6px 12px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
 }
-.item-icon.gc { background: var(--blue); } .item-icon.sm { background: var(--green); }
-.item-main { display: grid; gap: .3rem; min-width: 0; }
-.item-main b { font-size: .78rem; line-height: 1.4; }
-.item-main small { font-size: .65rem; color: var(--dim); }
+.coin {
+  position: relative; overflow: hidden; margin-top: -8px;
+  width: 52px; height: 52px; display: grid; place-items: center;
+  font-family: var(--pixel); font-size: .55rem; font-weight: 400; color: #1a1206;
+  background: var(--coin);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  box-shadow: inset 0 0 0 4px var(--coin-hi), inset -6px -6px 0 rgba(0,0,0,.22);
+}
+.coin::after {
+  content: ''; position: absolute; top: -20%; left: -60%; width: 30%; height: 140%;
+  background: rgba(255,255,255,.55); transform: skewX(-20deg); opacity: 0;
+}
+.medal:hover .coin::after, .medal:has(.is-sel) .coin::after, .medal:has(:focus-visible) .coin::after { animation: shine .7s steps(7); }
+@keyframes shine { from { left: -60%; opacity: 1; } to { left: 130%; opacity: 1; } }
+.medal .item-main { display: grid; gap: .3rem; }
+.medal .item-main b { font-size: .74rem; line-height: 1.4; }
+.medal .item-main small { font-size: .62rem; color: var(--dim); }
 .rarity { font-family: var(--pixel); font-size: .45rem; color: var(--c); }
-.verify { font-family: var(--pixel); font-size: .45rem; color: var(--ink); text-decoration: none; border: 2px solid rgba(237,233,224,.25); padding: .5rem .55rem; white-space: nowrap; }
+.verify { font-family: var(--pixel); font-size: .45rem; color: var(--ink); text-decoration: none; border: 2px solid rgba(237,233,224,.25); padding: .5rem .55rem; white-space: nowrap; margin-top: .2rem; }
 .verify.is-sel, .verify:focus-visible, .verify:hover { border-color: var(--green); color: var(--green); outline: none; }
 
 .missions { list-style: none; display: grid; gap: 1rem; }
@@ -260,8 +276,7 @@ body[data-screen="boot"] .hud-logo { visibility: hidden; }
   .card-hero { grid-template-columns: auto 1fr; align-items: center; }
   .hero.big { width: 104px; }
   .stats li { grid-template-columns: 1fr; gap: .4rem; }
-  .item { grid-template-columns: auto 1fr; }
-  .rarity, .verify { grid-column: 2; justify-self: start; }
+  .medals { gap: .8rem; }
 }
 
 /* Pista de controles */
