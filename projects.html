@@ -373,18 +373,14 @@
             respaldan más de 1.800 pruebas automatizadas.
           </p>
           <p class="project-arch" data-i18n-html="projects.gestek.arch">
-            <b>Arquitectura:</b> SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel →
-            PostgreSQL en Supabase (Auth, Storage, Realtime, RLS). Build en GitHub Actions publicado a
-            una rama <code>deploy</code>. <b>Antes:</b> Vercel + Render (hasta sep. 2026). Salida de
-            Supabase a una base propia en curso.
+            <b>Arquitectura:</b> SPA React 18 + Vite (PWA) → API Express (Node 20) en cPanel → MySQL 8 en cPanel. Autenticación propia con JWT y archivos en el propio servidor. Build en GitHub Actions publicado a una rama <code>deploy</code>. <b>Antes:</b> Vercel + Render (hasta sep. 2026) y Supabase para base, auth y archivos (hasta dic. 2026).
           </p>
           <div class="project-tags">
             <span class="tags-label" data-i18n="projects.tagsLabel">Herramientas</span>
             <span class="project-tag">React 18 · Vite</span>
             <span class="project-tag">Express 5</span>
-            <span class="project-tag">Supabase</span>
-            <span class="project-tag">PostgreSQL</span>
-            <span class="project-tag">cPanel</span>
+            <span class="project-tag">MySQL 8</span>
+                        <span class="project-tag">cPanel</span>
             <span class="project-tag">GitHub Actions</span>
             <span class="project-tag">Sentry</span>
             <span class="project-tag">MCP · OAuth2</span>
@@ -939,7 +935,7 @@
             propio backend (SMTP con reparto entre buzones), así que este servicio quedó como prototipo.
           </p>
           <p class="project-arch" data-i18n-html="projects.mail.arch">
-            <b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee eventos y destinatarios de Supabase; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.
+            <b>Arquitectura:</b> backend de GESTEK (clave <code>x-gestek-key</code>) → servicio Express en Docker sobre Render → plantillas de cada evento → SMTP con nodemailer. Lee los eventos y destinatarios de la base de GESTEK; <code>/healthz</code> responde siempre para Render y <code>/salud</code> prueba el SMTP de verdad.
           </p>
           <div class="project-tags">
             <span class="project-tag">Node.js</span>

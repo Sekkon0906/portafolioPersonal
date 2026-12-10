@@ -430,7 +430,29 @@ body[data-screen="boot"] .controls { visibility: hidden; }
 /* Perrita del menú, a la derecha (misma escala de píxel que el personaje) */
 .menu-dog {
   position: absolute; right: max(4vw, calc(50% - 560px)); bottom: 3.6rem;
-  width: calc(clamp(130px, 14vw, 190px) * 150 / 70);
+  width: calc(clamp(130px, 14vw, 190px) * 170 / 70);
   image-rendering: pixelated;
 }
 @media (max-width: 900px) { .menu-dog { display: none; } }
+
+/* Volver siempre a mano (fuera del menú y del arranque) */
+.hud-left { display: flex; align-items: center; gap: 1rem; }
+.hud-back { display: none; }
+body[data-screen]:not([data-screen="menu"]):not([data-screen="boot"]) .hud-back { display: inline-flex; gap: .4rem; align-items: center; }
+.hud-back span[aria-hidden] { color: var(--red); }
+
+/* Subtítulo bajo el logo */
+.logo-sub {
+  font-family: var(--pixel); font-size: clamp(.55rem, 1.1vw, .8rem); letter-spacing: .35em;
+  color: var(--amber); text-transform: uppercase; margin: -.6rem 0 .4rem; text-shadow: 2px 2px 0 #3a0d10;
+}
+
+/* Ficha: el personaje se queda fijo mientras bajas por medallas o misiones,
+   y lo que sube se desvanece bajo el HUD en vez de cortarse en seco */
+@media (min-width: 761px) {
+  .card-hero { position: sticky; top: 4.4rem; }
+}
+.player {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 4.2rem, #000 calc(100% - 4rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 4.2rem, #000 calc(100% - 4rem), transparent 100%);
+}

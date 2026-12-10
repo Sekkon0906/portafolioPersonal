@@ -116,6 +116,8 @@ function show(route, { fromHash } = {}) {
   heroes.refresh();
 }
 
+document.getElementById('hudBack').addEventListener('click', () => back());
+
 function back() {
   if (current === 'menu' || current === 'boot') return;
   sound.back();
