@@ -89,7 +89,7 @@ Un solo archivo `data/proyectos.json` alimenta las dos versiones (estática y di
 
 1. **Base (½ día):** `data/proyectos.json`, puerta de entrada con las dos opciones y la estática leyendo los datos. *(Hecha.)*
 2. **Consola y menú (1 día):** arranque, menú principal, controles de teclado y toque, botón de saltar y de sonido. *(Hecha: además incluye la pantalla de Contacto "Guardar partida"; Jugador y Biblioteca muestran un aviso con enlace a la versión rápida hasta sus fases.)*
-3. **Jugador (½ día):** ficha de personaje, inventario de certificaciones y misiones.
+3. **Jugador (½ día):** ficha de personaje, inventario de certificaciones y misiones. *(Hecha: personaje propio en pixel art con capucha y hoodie negro, dibujado por código en `jugar/js/sprite-data.js`, que cambia de animación según la pantalla: teclea en el menú y en Biblioteca, respira y parpadea en la ficha, y saluda en Contacto. Nivel = años desde 2023, se actualiza solo. Los valores de las barras de atributos son una autoevaluación y se ajustan en `jugar/index.html`.)*
 4. **Biblioteca (1–2 días):** rejilla con filtros, ficha de juego y diagramas de arquitectura en SVG.
 5. **Pulido (½ día):** CRT, sonidos, rendimiento en celular, accesibilidad y metaetiquetas para compartir.
 

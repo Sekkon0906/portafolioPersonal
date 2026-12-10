@@ -52,14 +52,122 @@
         <small data-i18n="jugar.opt.contactSub">Guardar partida</small>
       </button>
     </nav>
+    <canvas class="hero menu-hero" data-hero="type" aria-hidden="true"></canvas>
   </section>
 
-  <!-- Jugador (Fase 3) -->
-  <section id="jugador" class="screen sub" hidden>
+  <!-- Jugador: ficha de personaje -->
+  <section id="jugador" class="screen sub player" hidden>
     <h2 class="sub-title" data-i18n="jugar.opt.player">Jugador</h2>
-    <div class="panel">
-      <p class="panel-text" data-i18n="jugar.soon.player">La ficha de jugador se está construyendo. Mientras tanto, conoce quién soy en la versión rápida.</p>
-      <div class="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="card">
+      <div class="card-hero">
+        <canvas class="hero big" data-hero="idle" role="img" aria-label="Juan Felipe Medina"></canvas>
+        <div class="plate">
+          <b class="plate-name">JUAN FELIPE MEDINA</b>
+          <span class="plate-class" data-i18n="jugar.p.class">Ingeniero de software · Arquitectura en la nube</span>
+          <div class="lvl">
+            <span class="lvl-n"><span data-i18n="jugar.p.lvl">NV.</span> <b id="lvl">3</b></span>
+            <span class="xp" aria-hidden="true"><i id="xpFill"></i></span>
+          </div>
+          <small class="xp-text" id="xpText"></small>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" role="tab" data-item data-tab="attr" aria-selected="true" data-i18n="jugar.p.tab.attr">Atributos</button>
+          <button type="button" class="tab" role="tab" data-item data-tab="inv" aria-selected="false" data-i18n="jugar.p.tab.inv">Inventario</button>
+          <button type="button" class="tab" role="tab" data-item data-tab="mis" aria-selected="false" data-i18n="jugar.p.tab.mis">Misiones</button>
+          <button type="button" class="tab" role="tab" data-item data-tab="lang" aria-selected="false" data-i18n="jugar.p.tab.lang">Idiomas</button>
+        </div>
+
+        <div class="tabpanel active" data-panel="attr" role="tabpanel">
+          <ul class="stats">
+            <li><span data-i18n="jugar.p.s.arch">Arquitectura</span><span class="bar" data-v="8"></span></li>
+            <li><span>Backend</span><span class="bar" data-v="9"></span></li>
+            <li><span>Frontend</span><span class="bar" data-v="7"></span></li>
+            <li><span data-i18n="jugar.p.s.ai">IA aplicada</span><span class="bar" data-v="8"></span></li>
+            <li><span data-i18n="jugar.p.s.cloud">Nube y DevOps</span><span class="bar" data-v="7"></span></li>
+            <li><span data-i18n="jugar.p.s.data">Datos</span><span class="bar" data-v="7"></span></li>
+          </ul>
+        </div>
+
+        <div class="tabpanel" data-panel="inv" role="tabpanel" hidden>
+          <ul class="inv">
+            <li class="item epic">
+              <span class="item-icon" aria-hidden="true">AWS</span>
+              <span class="item-main">
+                <b data-i18n="about.cert1.title">AWS Academy Graduate — Cloud Developing</b>
+                <small data-i18n="about.cert1.date">Nov. 2026 · 40 horas</small>
+              </span>
+              <span class="rarity" data-i18n="jugar.p.r.epic">Épico</span>
+              <a class="verify" data-item href="https://www.credly.com/go/V1s0sIQN" target="_blank" rel="noopener" data-i18n="jugar.p.verify">Verificar ↗</a>
+            </li>
+            <li class="item rare">
+              <span class="item-icon" aria-hidden="true">AWS</span>
+              <span class="item-main">
+                <b data-i18n="about.cert3.title">AWS Academy Graduate — Cloud Foundations</b>
+                <small data-i18n="about.cert3.date">Abr. 2025 · 20 horas</small>
+              </span>
+              <span class="rarity" data-i18n="jugar.p.r.rare">Raro</span>
+              <a class="verify" data-item href="https://www.credly.com/go/rGBo51yY" target="_blank" rel="noopener" data-i18n="jugar.p.verify">Verificar ↗</a>
+            </li>
+            <li class="item rare">
+              <span class="item-icon gc" aria-hidden="true">GC</span>
+              <span class="item-main">
+                <b data-i18n="about.cert4.title">Google Cloud — 6 insignias de finalización</b>
+                <small data-i18n="about.cert4.date">Abr. 2025</small>
+              </span>
+              <span class="rarity" data-i18n="jugar.p.r.rare">Raro</span>
+              <a class="verify" data-item href="https://www.skills.google/public_profiles/ca1e6001-8392-4f69-8495-a233333f2fcd" target="_blank" rel="noopener" data-i18n="jugar.p.verify">Verificar ↗</a>
+            </li>
+            <li class="item common">
+              <span class="item-icon sm" aria-hidden="true">SM</span>
+              <span class="item-main">
+                <b data-i18n="about.cert2.title">Introduction to Scrum Master Training</b>
+                <small data-i18n="about.cert2.date">Ago. 2025 · 6 horas</small>
+              </span>
+              <span class="rarity" data-i18n="jugar.p.r.common">Común</span>
+              <a class="verify" data-item href="https://coursera.org/verify/EB0KJ675QA3E" target="_blank" rel="noopener" data-i18n="jugar.p.verify">Verificar ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tabpanel" data-panel="mis" role="tabpanel" hidden>
+          <ol class="missions">
+            <li class="mission active">
+              <span class="m-state" data-i18n="jugar.p.active">En curso</span>
+              <b data-i18n-html="about.tl1.title">Co-founder &amp; CEO · Hytrex</b>
+              <small data-i18n="about.tl1.date">2026 — Presente</small>
+              <p data-i18n="about.tl1.desc">Grupo de desarrollo de software en Colombia. Estrategia, diseño e ingeniería de producto de punta a punta.</p>
+            </li>
+            <li class="mission boss">
+              <span class="m-state" data-i18n="jugar.p.done">Completada</span>
+              <b data-i18n="about.tl2.title">FESTECH Ibagué 2026 · Alcaldía de Ibagué</b>
+              <small data-i18n="about.tl2.date">Sep. 2026</small>
+              <p data-i18n="about.tl2.desc">GESTEK gestionó todo el proceso del evento (17–19 sep.), del registro y la emisión de boletas al control de acceso en puerta: 4.485 boletas, 3.334 ingresos, 1.555 personas en el día pico y picos de 67 ingresos en 5 minutos por una sola puerta.</p>
+            </li>
+            <li class="mission">
+              <span class="m-state" data-i18n="jugar.p.done">Completada</span>
+              <b data-i18n-html="about.tl3.title">Desarrollador de software · Develovers Group S.A.S. <span style="opacity:.6">(certificada)</span></b>
+              <small data-i18n="about.tl3.date">Mar. 2026 — Jul. 2026</small>
+              <p data-i18n="about.tl3.desc">GESTEK, plataforma de eventos de marca blanca: análisis, diseño, implementación e integración de funcionalidades con desarrollo agéntico supervisado.</p>
+            </li>
+            <li class="mission">
+              <span class="m-state" data-i18n="jugar.p.done">Completada</span>
+              <b data-i18n-html="about.tl4.title">Desarrollador full-stack · Consultorio Estético Dra. Julieth Medina <span style="opacity:.6">(certificada)</span></b>
+              <small data-i18n="about.tl4.date">2023 — 2026</small>
+              <p data-i18n="about.tl4.desc">Análisis, diseño, desarrollo, puesta en producción y mantenimiento de la plataforma clínica: agendamiento, consentimiento con firma electrónica, panel y analítica.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tabpanel" data-panel="lang" role="tabpanel" hidden>
+          <ul class="stats">
+            <li><span><span data-i18n="jugar.p.l.es">Español</span> · <em data-i18n="jugar.p.l.native">Nativo</em></span><span class="bar" data-v="10"></span></li>
+            <li><span><span data-i18n="jugar.p.l.en">Inglés</span> · <em>B1</em></span><span class="bar" data-v="5"></span></li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="sub-actions">
       <a class="pix-btn" href="../about.html" data-item data-i18n="jugar.goAbout">Ver “Sobre mí” ↗</a>
@@ -70,6 +178,7 @@
   <!-- Biblioteca (Fase 4) -->
   <section id="biblioteca" class="screen sub" hidden>
     <h2 class="sub-title" data-i18n="jugar.opt.library">Biblioteca</h2>
+    <canvas class="hero mid" data-hero="type" aria-hidden="true"></canvas>
     <div class="panel">
       <p class="panel-text" data-i18n="jugar.soon.library">Cada proyecto será un juego con su carátula, su mapa de arquitectura y sus logros. Mientras tanto, la lista completa está en la versión rápida.</p>
       <div class="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -82,6 +191,7 @@
 
   <!-- Contacto: Guardar partida -->
   <section id="contacto" class="screen sub" hidden>
+    <canvas class="hero mid" data-hero="wave" aria-hidden="true"></canvas>
     <h2 class="sub-title" data-i18n="jugar.saveTitle">Guardar partida</h2>
     <p class="menu-sub" data-i18n="jugar.saveSub">Elige una ranura para escribirme</p>
     <div class="slots">

@@ -1,6 +1,8 @@
 import { sound } from './audio.js';
 import { runBoot } from './boot.js';
 import { startBackground } from './background.js';
+import { startHeroes } from './sprite.js';
+import { initJugador } from './jugador.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -44,7 +46,8 @@ document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener(
 let current = 'boot';
 
 function items(name = current) {
-  return [...screens[name].querySelectorAll('[data-item]')];
+  // solo lo visible: las pestañas ocultas de la ficha no cuentan
+  return [...screens[name].querySelectorAll('[data-item]')].filter(el => el.offsetParent !== null);
 }
 
 function select(el, { silent } = {}) {
@@ -76,6 +79,8 @@ function show(name, { fromHash } = {}) {
     if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
   }
   document.body.dataset.screen = name;
+  if (name === 'jugador') jugador.enter();
+  heroes.refresh();
 }
 
 function back() {
@@ -118,6 +123,8 @@ addEventListener('popstate', () => {
 });
 
 /* ---------- Arranque ---------- */
+const heroes = startHeroes({ reduced });
+const jugador = initJugador({ onMove: el => select(el) });
 startBackground($('#bg'), { reduced });
 
 const target = location.hash.slice(1);
