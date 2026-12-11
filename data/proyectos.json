@@ -386,37 +386,6 @@
       "nota": "Repositorio privado · Uso interno del cliente"
     },
     {
-      "id": "mesarol",
-      "titulo": "MesaRol — Taberna 3D para partidas de rol",
-      "grupo": "proyecto",
-      "genero": [
-        "Web",
-        "Backend",
-        "Juego"
-      ],
-      "estado": "Público · Proyecto académico",
-      "anio": "2026",
-      "cliente": null,
-      "sinopsis": "Taberna en 3D donde la directora de juego publica partidas y los jugadores reservan su cupo; incluye un encuentro táctico por turnos para practicar. Inicio de sesión con Keycloak y despliegue preparado para Docker Compose y Kubernetes con CI/CD.",
-      "rol": null,
-      "stack": [
-        "Java 21",
-        "Spring Boot",
-        "Keycloak",
-        "Docker",
-        "Kubernetes",
-        "GitHub Actions"
-      ],
-      "logros": [],
-      "arquitectura": {
-        "resumen": "navegador (escena 3D) → API Spring Boot (Java 21) → Keycloak (OIDC) → base de datos. Manifiestos de Kubernetes, Docker Compose y CI en GitHub Actions.",
-        "diagrama": null
-      },
-      "caratula": null,
-      "demo": null,
-      "codigo": "https://github.com/Sekkon0906/dungeonAndDragons"
-    },
-    {
       "id": "hytrex-landing",
       "titulo": "Hytrex — Landing del estudio",
       "grupo": "proyecto",

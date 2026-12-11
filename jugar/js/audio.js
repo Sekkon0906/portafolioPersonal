@@ -78,12 +78,15 @@ function click() {
   if (!on) return;
   const a = audio(); if (!a || a.state !== 'running') return;
   const t = a.currentTime;
-  const len = Math.floor(a.sampleRate * .018), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-  const n = a.createBufferSource(), g = a.createGain(), hp = a.createBiquadFilter();
-  n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 2200 + Math.random() * 1800;
-  g.gain.value = .22 + Math.random() * .1;
-  n.connect(hp).connect(g).connect(master); n.start(t);
+  // golpe corto y apagado: senoidal grave que cae, con un roce mínimo de ruido
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(1300 + Math.random() * 250, t);
+  o.frequency.exponentialRampToValueAtTime(500, t + .012);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(.035, t + .002);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .022);
+  o.connect(g).connect(master); o.start(t); o.stop(t + .03);
 }
 
 export const sound = {

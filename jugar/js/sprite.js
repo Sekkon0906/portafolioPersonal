@@ -195,7 +195,7 @@ function render(canvas, st, mode, t) {
   } else if (typing) {
     f.pose = ['base', 'typeB', 'typeC', 'typeB'][Math.floor(t / 110) % 4];
     const beat = Math.floor(t / 110);                 // un clic de tecla por golpe, con pausas
-    if (beat !== st.lastBeat) { st.lastBeat = beat; if (Math.random() < .7) sound.key(); }
+    if (beat !== st.lastBeat) { st.lastBeat = beat; if (Math.random() < .45) sound.key(); }
     f.gaze = 'r1'; f.brow = 'focus';
   }
   if (!typing && !waving) Object.assign(f, look(st, canvas, t));
