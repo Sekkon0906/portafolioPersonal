@@ -11,7 +11,7 @@ const KEY = {
   ablaze: 'ablaze', 'ardy-ia': 'ardy', coffeeops: 'coffeeops', viba: 'viba', 'gestek-mail': 'mail',
   'piel-canela-store': 'piel',
   "thinkin": 'thinkin',
-  "atenea": 'atenea', "trackit": 'trackit', "k-crunch-pos": 'kcrunch', "mesarol": 'mesarol', "hytrex-landing": 'hytrex', "taller-arquitectura": 'taller', "microservices-app": 'micro',
+  "atenea": 'atenea', "trackit": 'trackit', "k-crunch-pos": 'kcrunch', "hytrex-landing": 'hytrex', "taller-arquitectura": 'taller', "microservices-app": 'micro',
 };
 const SHOTS = { gestek: '../assets/previews/gestek.jpg' };
 const FILTERS = ['all', 'prod', 'ia', 'web', 'movil', 'back'];
