@@ -36,7 +36,7 @@ const EMBLEM = {
   sekkon: 'chip', medinero: 'coin', devup: 'window', wallnut: 'phone', ablaze: 'flame', 'ardy-ia': 'bubble',
   coffeeops: 'cup', viba: 'pad', 'gestek-mail': 'mail', 'piel-canela-store': 'tag',
   "thinkin": 'bubble',
-  "atenea": 'bubble', "trackit": 'window', "k-crunch-pos": 'coin', "mesarol": 'dice', "hytrex-landing": 'sparkle', "taller-arquitectura": 'pad', "microservices-app": 'window',
+  "atenea": 'bubble', "trackit": 'window', "k-crunch-pos": 'coin', "hytrex-landing": 'sparkle', "taller-arquitectura": 'pad', "microservices-app": 'window',
 };
 
 // Paleta por género principal: [fondo oscuro, fondo medio, acento]
