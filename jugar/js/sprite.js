@@ -7,6 +7,7 @@
    = ojos felices; elegir algo en la consola = asiente; cursor que llega rápido
    = cejas arriba y "¡oh!"; sin actividad = mira alrededor, guiña, se aburre. */
 import * as D from './sprite-data.js';
+import { sound } from './audio.js';
 
 const { W, H, CH, PAL, BASE, FACE } = D;
 const PAD_TOP = 22;
@@ -193,6 +194,8 @@ function render(canvas, st, mode, t) {
     f.pose = ['waveA', 'waveC', 'waveB', 'waveC'][Math.floor(t / 150) % 4];
   } else if (typing) {
     f.pose = ['base', 'typeB', 'typeC', 'typeB'][Math.floor(t / 110) % 4];
+    const beat = Math.floor(t / 110);                 // un clic de tecla por golpe, con pausas
+    if (beat !== st.lastBeat) { st.lastBeat = beat; if (Math.random() < .7) sound.key(); }
     f.gaze = 'r1'; f.brow = 'focus';
   }
   if (!typing && !waving) Object.assign(f, look(st, canvas, t));

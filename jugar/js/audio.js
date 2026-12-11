@@ -50,7 +50,45 @@ function tone(freq, dur, { type = 'square', vol = 0.16, at = 0, slide = 0 } = {}
   osc.stop(t + dur + 0.02);
 }
 
+/* Ladrido: dos golpes de onda áspera que caen de tono, con un poco de ruido
+   filtrado para la "rasposidad". */
+function woof(at = 0, pitch = 1) {
+  if (!on) return;
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + at;
+  const osc = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(420 * pitch, t);
+  osc.frequency.exponentialRampToValueAtTime(190 * pitch, t + .13);
+  f.type = 'lowpass'; f.frequency.value = 1500; f.Q.value = 6;
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(.32, t + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .16);
+  osc.connect(f).connect(g).connect(master);
+  osc.start(t); osc.stop(t + .18);
+  const len = Math.floor(a.sampleRate * .09), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const n = a.createBufferSource(), ng = a.createGain(), bp = a.createBiquadFilter();
+  n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 1.2; ng.gain.value = .12;
+  n.connect(bp).connect(ng).connect(master); n.start(t);
+}
+
+/* Tecla: un clic corto de ruido agudo, cada uno un poco distinto. */
+function click() {
+  if (!on) return;
+  const a = audio(); if (!a || a.state !== 'running') return;
+  const t = a.currentTime;
+  const len = Math.floor(a.sampleRate * .018), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const n = a.createBufferSource(), g = a.createGain(), hp = a.createBiquadFilter();
+  n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 2200 + Math.random() * 1800;
+  g.gain.value = .22 + Math.random() * .1;
+  n.connect(hp).connect(g).connect(master); n.start(t);
+}
+
 export const sound = {
+  key() { click(); },
+  bark() { woof(0, 1); woof(.2, 1.08); },
   get on() { return on; },
   set(value) {
     on = value;
